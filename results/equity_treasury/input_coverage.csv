@@ -1,0 +1,7 @@
+symbol,source,series_id,versions,first_observation,last_observation,first_actual_availability,verified_pit_rows,source_response_ids
+XLY,yahoo,XLY.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:13,0,[382]
+XLI,yahoo,XLI.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:05,0,[378]
+XLB,yahoo,XLB.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:03,0,[377]
+XLP,yahoo,XLP.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:07,0,[379]
+XLV,yahoo,XLV.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:11,0,[381]
+XLU,yahoo,XLU.adj_close,7015,1998-12-22,2026-11-11,2026-11-11 19:10:09,0,[380]

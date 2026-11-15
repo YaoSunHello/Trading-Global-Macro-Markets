@@ -63,6 +63,7 @@ Recorded in machine-readable form in `ref_provider_series.selection_notes` (from
 | Scheduled/intermeeting policy events | Official Fed calendar, historical indexes, statements/minutes, monetary-policy feed | Numeric target changes alone cannot establish scheduled holds | Historical missing clocks are explicitly reconstructed |
 | ECI private-industry wages; nonfarm productivity | FRED/BLS ECIWAG, OPHNFB | BLS direct files | Preserve quarterly vintages and methodology/rebasing changes |
 | Long-term modeled expected CPI inflation | FRED/Cleveland Fed EXPINF10YR | Existing T5YIFR history has ingestion-only availability | Model-based, not a pure survey; stored historical vintage archive starts October 2021 despite earlier backcast observations |
+| Cyclical/defensive sector total-return proxies | Yahoo adj_close: XLY/XLI/XLB; XLP/XLV/XLU | Book's Bloomberg index definitions unavailable | Actual ETF history starts December 1998; distributions/splits restated; no historical availability archive. Personal-use terms; no raw-price redistribution. Source ingestion remains distinct from assumed historical market-close timing. |
 | ECB reference EURUSD, HICP, MRO | ECB | FRED `DEXUSEU` is the Fed H.10 noon rate — a *different* variable, deliberately not substituted | no vintages |
 | SPY, S&P 500 | Yahoo (optional) → Stooq (alt) | IG (needs account) | unofficial/personal-use; Stooq blocked |
 

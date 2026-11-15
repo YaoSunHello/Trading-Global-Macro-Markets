@@ -79,3 +79,25 @@ providers:
     limitations: >
       Document/event ingestion, not scalar series. Historical missing announcement clocks remain flagged.
       Policy events require centrally ingested FRED target levels; recent documents revalidate at most daily.
+
+  - provider_id: french
+    name: Kenneth French Data Library
+    adapter: macrodb.providers.french.FrenchAdapter
+    base_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp
+    auth_type: none
+    rate_limit_per_min: 20
+    has_vintages: false
+    enabled: false
+    licence_note: Public academic research data; retain French library attribution and check redistribution terms.
+    limitations: Historical returns are revised; no vintages. Disabled pending successful live download (connection reset).
+
+  - provider_id: oecd
+    name: OECD Data Explorer
+    adapter: macrodb.providers.oecd.OecdAdapter
+    base_url: https://sdmx.oecd.org/public/rest/v1/data
+    auth_type: none
+    rate_limit_per_min: 10
+    has_vintages: false
+    enabled: true
+    licence_note: OECD data terms apply; retain attribution and dataset-specific notices.
+    limitations: Full history refreshed to capture revisions. No historical vintages or release timestamps.

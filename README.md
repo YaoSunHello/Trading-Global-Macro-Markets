@@ -80,3 +80,25 @@ Findings and frozen inputs: `results/hiking_cycles/`.
 ```bash
 PYTHONPATH=src:. python3 -m research.hiking_cycles
 ```
+
+## Equity relative strength and Treasury outcomes
+
+`research/equity_treasury/` tests one fixed 42-session cyclical/defensive sector total-return
+feature against forward Treasury excess returns and yield changes. SYN8Y/three months is primary;
+other targets, horizons and subgroup results are exploratory. Definitions and input hashes freeze
+before outcomes, with the existing reserved-cycle split and whole-cycle uncertainty gate.
+The [methodology](docs/EQUITY_TREASURY.md) documents the proxy, reconstructed market availability
+and data gaps; [findings](results/equity_treasury/FINDINGS.md) distinguish weak descriptive
+associations from validated leading information. The feature is a candidate in
+`research/signal_pool.yaml`; portfolio allocation rules are unchanged.
+
+```bash
+PYTHONPATH=src:. python3 -m research.equity_treasury.run --freeze-only
+PYTHONPATH=src:. python3 -m research.equity_treasury
+```
+
+## Systematic Trading appendix data sources
+
+Appendix A's eight sources were audited; see [source status and refresh commands](docs/SYSTEMATIC_TRADING_SOURCES.md).
+OECD US composite leading indicators are connected and loaded. Kenneth French monthly factor mappings and
+an adapter are available but disabled pending a successful download from this environment.

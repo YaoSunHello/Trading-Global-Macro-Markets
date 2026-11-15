@@ -1,0 +1,14 @@
+signals:
+  - signal_id: cyclical_defensive_42_v1
+    status: candidate_unvalidated
+    definition_version: "1.0.0"
+    definition: research/equity_treasury/spec.py::FEATURE
+    implementation: research/equity_treasury/feature.py
+    provenance: macrodb Yahoo adjusted closes, Bronze IDs and raw-response hashes
+    inputs: [XLY.adj_close, XLI.adj_close, XLB.adj_close, XLP.adj_close, XLV.adj_close, XLU.adj_close]
+    economic_rationale: discretionary demand, investment and materials versus staples, health care and utilities
+    output: continuous trailing 42-session cyclical/defensive total-return ratio change
+    historical_availability: reconstructed market-close convention; actual ingestion retained; not verified historical vintages
+    methodology: docs/EQUITY_TREASURY.md
+    findings: results/equity_treasury/FINDINGS.md
+    portfolio_use: none

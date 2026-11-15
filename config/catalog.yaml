@@ -11,6 +11,11 @@ datasets:
   - {dataset_id: fomc_policy_documents, provider: fomc, name: FOMC calendars and policy announcements,
      url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm}
 
+  - {dataset_id: french_factors, provider: french, name: Fama-French monthly research factors,
+     url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library.html}
+  - {dataset_id: oecd_cli, provider: oecd, name: OECD composite leading indicators,
+     url: https://data-explorer.oecd.org}
+
 series:
   - series_id: US.CPI.ALL_ITEMS.SA
     name: CPI-U, All Items, US City Average (seasonally adjusted)
@@ -311,7 +316,142 @@ series:
          priority: 1, pit_support: vintage,
          notes: "Cleveland Fed model using yields, inflation swaps and surveys; not a direct survey or pure expectations measure. Historical backcasts become usable only at their actual ALFRED vintage date."}
 
+  - series_id: US.FF.RF.M
+    name: Fama-French US Risk-free return (monthly)
+    category: equity_factors
+    frequency: M
+    unit: pct
+    outlier_method: none
+    sources:
+      - provider: french
+        source_series_id: F-F_Research_Data_Factors.RF
+        dataset: french_factors
+        native_unit: pct
+        pit_support: ingestion_only
+        params: {file: F-F_Research_Data_Factors_CSV.zip, column: 'RF'}
+        notes: Monthly return in percent, not a price or annualised rate. Revised history; ingestion-time availability only.
+
+  - series_id: US.FF.HML.M
+    name: Fama-French US Value factor (monthly)
+    category: equity_factors
+    frequency: M
+    unit: pct
+    outlier_method: none
+    sources:
+      - provider: french
+        source_series_id: F-F_Research_Data_Factors.HML
+        dataset: french_factors
+        native_unit: pct
+        pit_support: ingestion_only
+        params: {file: F-F_Research_Data_Factors_CSV.zip, column: 'HML'}
+        notes: Monthly return in percent, not a price or annualised rate. Revised history; ingestion-time availability only.
+
+  - series_id: US.FF.SMB.M
+    name: Fama-French US Size factor (monthly)
+    category: equity_factors
+    frequency: M
+    unit: pct
+    outlier_method: none
+    sources:
+      - provider: french
+        source_series_id: F-F_Research_Data_Factors.SMB
+        dataset: french_factors
+        native_unit: pct
+        pit_support: ingestion_only
+        params: {file: F-F_Research_Data_Factors_CSV.zip, column: 'SMB'}
+        notes: Monthly return in percent, not a price or annualised rate. Revised history; ingestion-time availability only.
+
+  - series_id: US.FF.MKT_RF.M
+    name: Fama-French US Market excess return (monthly)
+    category: equity_factors
+    frequency: M
+    unit: pct
+    outlier_method: none
+    sources:
+      - provider: french
+        source_series_id: F-F_Research_Data_Factors.Mkt-RF
+        dataset: french_factors
+        native_unit: pct
+        pit_support: ingestion_only
+        params: {file: F-F_Research_Data_Factors_CSV.zip, column: 'Mkt-RF'}
+        notes: Monthly return in percent, not a price or annualised rate. Revised history; ingestion-time availability only.
+
+  - series_id: US.OECD.CLI.AMPLITUDE
+    name: US OECD composite leading indicator (amplitude adjusted)
+    category: leading_indicators
+    frequency: M
+    unit: index
+    sources:
+      - provider: oecd
+        source_series_id: OECD.SDD.STES,DSD_STES@DF_CLI/USA.M.LI.IX._Z.AA.IX._Z.H
+        dataset: oecd_cli
+        native_unit: index
+        pit_support: ingestion_only
+        params:
+          dimensions: {REF_AREA: USA, FREQ: M, MEASURE: LI, UNIT_MEASURE: IX, UNIT_MULT: '0', ADJUSTMENT: AA, TRANSFORMATION: IX, METHODOLOGY: H}
+        notes: Appendix A of Systematic Trading; current OECD API replaces stats.oecd.org. Revised history, not real-time vintage data.
+
 instruments:
+  - instrument_id: XLY
+    name: Consumer Discretionary Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLY, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive research proxy v1: cyclical sector, not the book's unidentified index. Adjusted close is a restated total-return proxy; no historical availability archive. Personal research only."}
+  - instrument_id: XLI
+    name: Industrial Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLI, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive proxy v1: cyclical sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
+  - instrument_id: XLB
+    name: Materials Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLB, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive proxy v1: cyclical sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
+  - instrument_id: XLP
+    name: Consumer Staples Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLP, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive proxy v1: defensive sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
+  - instrument_id: XLV
+    name: Health Care Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLV, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive proxy v1: defensive sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
+  - instrument_id: XLU
+    name: Utilities Select Sector SPDR Fund
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [close, adj_close]
+    sources:
+      - {provider: yahoo, source_series_id: XLU, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Cyclical/defensive proxy v1: defensive sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
   - instrument_id: SPY
     name: SPDR S&P 500 ETF Trust
     asset_class: etf

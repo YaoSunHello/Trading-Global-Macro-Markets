@@ -1,0 +1,26 @@
+{
+  "run_at": "2026-11-11T19:16:55.053408+00:00",
+  "spec_sha256": "d79be03c879890433a1e73b95b7859aad8cc8d0679a97ec3575682ac27fcce81",
+  "first_market_session": "1994-02-01",
+  "last_market_session": "2026-11-09",
+  "feature_months": 333,
+  "strict_pit_feature_months": 0,
+  "reserved_note": "reserved whole cycles, not pristine out-of-sample: prior exposure to their outcomes",
+  "input_hashes": {
+    "XLY": "901af57c4e89c05fd6d5bd58a6fd34b78a33da3dde51cc575eb25b766c873ef0",
+    "XLI": "26d3a9efee1a574fc1f561ab7ce85db36a99105acd3a6c235cb4bc668dc694cd",
+    "XLB": "35ec8663e195d58ceb772836bfaeb2472e46a67b3793e02b57cf5d2c893765ab",
+    "XLP": "fa75c6373161ecd2ff24bc0e2b19e7f482c0376b1d8674fdfaf32dcb195fbb2c",
+    "XLV": "40d371aa06dcdaacc8d45da076faff962e7ab146eca78fc754c8bc86d76d06af",
+    "XLU": "1c25e881e5b59e823a05ed74e81fc2ef74d72226dbeb09450128652fbecabe6b",
+    "y2": "228565a0b22cb30ec30369c358fa937bfa4c28ff491879777932509b15dc69f2",
+    "y5": "900fd420e00ceeee0a70f556581e04bd3327d9215f6e92bc201eec06c7be8e46",
+    "y10": "55ca918e99f644e651dfab3b0cb50e699981ce9fcf13a2a18a6521613bc48495",
+    "bills": "b56777268223ded01a930158df9dae2030bea488db7f22e2161a2aa817dbb661",
+    "equity_calendar": "04394cf6daa71a7d8d5a07ee54142e69f1c13d61768f44fa0561031014c18dcd",
+    "cpi_versions": "dcaa9244b67ab239d8cef2c408fe90f7db666c18446b661a21ac02b6da97e7b8",
+    "policy_events": "eac74b5e09b888d900b47c0bdbf0685145182ad95a18a7bba238e63309b856b3",
+    "source_manifest": "88804669283a66324ac7cc15b0022554cf1ea5c5ed85e29c7f4315a8abf9e35b",
+    "signal_pool": "7c7f4fa88862b5ff35fa4af90ef61c89f97d8f9f3f3824e686369e7c28f0b701"
+  }
+}
