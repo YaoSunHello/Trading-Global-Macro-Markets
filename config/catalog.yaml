@@ -1,6 +1,8 @@
 # Canonical series and their provider mappings. Adding a series = adding an entry here
 # (see docs/ONBOARDING.md). Mappings record the provider choice, alternatives and limitations.
 datasets:
+  - {dataset_id: etoro_daily, provider: etoro, name: eToro daily candles,
+     url: https://public-api.etoro.com/api/v1/market-data}
   - {dataset_id: fred_series_observations, provider: fred, name: FRED/ALFRED series observations,
      url: https://fred.stlouisfed.org/docs/api/fred/series_observations.html}
   - {dataset_id: ecb_sdmx, provider: ecb, name: ECB Data Portal SDMX data, url: https://data.ecb.europa.eu}
@@ -17,6 +19,33 @@ datasets:
      url: https://data-explorer.oecd.org}
 
 series:
+  - series_id: GBP.CASH.SONIA
+    name: Sterling Overnight Index Average
+    category: interest_rate
+    frequency: D
+    unit: pct
+    sources:
+      - {provider: fred, source_series_id: IUDSOIA, dataset: fred_series_observations, native_unit: pct,
+         priority: 1, pit_support: ingestion_only, params: {current_only: true},
+         notes: "Owner convention v1.3 GBP cash. Historical publication reconstructed explicitly; no vintage claim."}
+  - series_id: EUR.CASH.EONIA
+    name: Euro overnight index average through 2021
+    category: interest_rate
+    frequency: D
+    unit: pct
+    sources:
+      - {provider: ecb, source_series_id: EON/D.EONIA_TO.RATE, dataset: ecb_sdmx, native_unit: pct,
+         priority: 1, pit_support: ingestion_only,
+         notes: "Convention v1.3 EUR cash through 2021-12-31; no index/share-class history splicing."}
+  - series_id: EUR.CASH.ESTR
+    name: Euro short-term rate
+    category: interest_rate
+    frequency: D
+    unit: pct
+    sources:
+      - {provider: ecb, source_series_id: EST/B.EU000A2X2A25.WT, dataset: ecb_sdmx, native_unit: pct,
+         priority: 1, pit_support: ingestion_only,
+         notes: "Convention v1.3 EUR cash from 2022-01-01; overnight tenor versus USD three-month bill disclosed."}
   - series_id: US.CPI.ALL_ITEMS.SA
     name: CPI-U, All Items, US City Average (seasonally adjusted)
     category: inflation
@@ -28,6 +57,68 @@ series:
          priority: 1, pit_support: vintage,
          notes: "Official BLS data via FRED/ALFRED (vintages). Alternative: BLS Public Data API (v2 needs free key; no vintages). Index 1982-84=100."}
 
+  - series_id: OIL.BRENT.SPOT
+    name: Europe Brent spot crude oil price (dollars per barrel)
+    category: commodity
+    frequency: D
+    unit: usd
+    outlier_method: logret
+    sources:
+      - {provider: fred, source_series_id: DCOILBRENTEU, dataset: fred_series_observations, native_unit: usd,
+         priority: 1, pit_support: vintage,
+         notes: "EIA spot price, not a total-return asset. Market-regime v1.2 uses a disclosed seven-calendar-day availability reconstruction only when vintages are unavailable. No WTI substitution."}
+
+  - series_id: US.CREDIT.BAA10Y.SPREAD
+    name: Moody's seasoned Baa corporate bond yield minus ten-year Treasury yield
+    category: credit
+    frequency: D
+    unit: pct
+    sources:
+      - {provider: fred, source_series_id: BAA10Y, dataset: fred_series_observations, native_unit: pct,
+         priority: 1, pit_support: vintage,
+         notes: "Investment-grade Baa spread, not high-yield OAS. Approved market-regime stress proxy; current-only fallback is not PIT-reliable."}
+
+  - series_id: US.CREDIT.HY.OAS
+    name: ICE BofA US high-yield option-adjusted spread
+    category: credit
+    frequency: D
+    unit: pct
+    sources:
+      - {provider: fred, source_series_id: BAMLH0A0HYM2, dataset: fred_series_observations, native_unit: pct,
+         priority: 1, pit_support: vintage,
+         notes: "Context only in market-regime v1.2; verify actual licensed history length. ICE terms apply; do not silently replace BAA10Y in the detector."}
+
+  - series_id: US.FINANCIAL_CONDITIONS.NFCI
+    name: Chicago Fed National Financial Conditions Index
+    category: financial_conditions
+    frequency: W
+    unit: index
+    sources:
+      - {provider: fred, source_series_id: NFCI, dataset: fred_series_observations, native_unit: index,
+         priority: 1, pit_support: vintage,
+         notes: "Revised weekly series. Market-regime context only; use actual ALFRED vintages, never reconstruct publication from observation dates."}
+
+  - series_id: USD.BROAD.INDEX
+    name: Nominal broad US dollar trade-weighted index
+    category: fx
+    frequency: D
+    unit: index
+    outlier_method: logret
+    sources:
+      - {provider: fred, source_series_id: DTWEXBGS, dataset: fred_series_observations, native_unit: index,
+         priority: 1, pit_support: vintage,
+         notes: "Broad trade-weighted dollar, not DXY. Alternative context series under predeclared Yahoo data checks; no classification role."}
+
+  - series_id: US.RECESSION.NBER
+    name: NBER US recession indicator (retrospective monthly chronology)
+    category: retrospective_reference
+    frequency: M
+    unit: fraction
+    outlier_method: none
+    sources:
+      - {provider: fred, source_series_id: USREC, dataset: fred_series_observations, native_unit: fraction,
+         priority: 1, pit_support: ingestion_only, params: {current_only: true},
+         notes: "Retrospective plot shading only. Recession dates are determined after the fact and must never enter market-regime labels or predictive features."}
   - series_id: US.UNEMPLOYMENT.RATE.SA
     name: Civilian Unemployment Rate (seasonally adjusted)
     category: labour
@@ -392,13 +483,96 @@ series:
         notes: Appendix A of Systematic Trading; current OECD API replaces stats.oecd.org. Revised history, not real-time vintage data.
 
 instruments:
+  - instrument_id: IXIC
+    name: Nasdaq Composite Index
+    asset_class: equity_index
+    currency: USD
+    exchange: INDEX
+    price_unit: index_points
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: "^IXIC", dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Nontradable growth input. Latest Yahoo market history; reconstructed availability is explicitly not PIT-reliable."}
+  - instrument_id: DXY
+    name: US Dollar Index
+    asset_class: fx_index
+    currency: USD
+    exchange: ICE
+    price_unit: index_points
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: DX-Y.NYB, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         params: {observation_timezone: America/New_York},
+         notes: "Preferred context index only if live coverage and finality checks pass. Not the broad trade-weighted dollar; source sessions differ from XNYS."}
+  - instrument_id: HG
+    name: Yahoo continuous copper front future
+    asset_class: commodity_future
+    currency: USD
+    exchange: COMEX
+    price_unit: usd
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: "HG=F", dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         params: {observation_timezone: America/New_York},
+         notes: "Unadjusted continuous future with roll gaps; use only the copper/gold ratio trend, never a futures return strategy. Yahoo source-session dates retained."}
+  - instrument_id: GC
+    name: Yahoo continuous gold front future
+    asset_class: commodity_future
+    currency: USD
+    exchange: COMEX
+    price_unit: usd
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: "GC=F", dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         params: {observation_timezone: America/New_York},
+         notes: "Unadjusted continuous future with roll gaps; quote units differ from copper, but fixed ratio scaling cancels in trend distance. Reconstructed availability, not PIT."}
+  - instrument_id: VIX
+    name: Cboe Volatility Index (30-day)
+    asset_class: volatility_index
+    currency: USD
+    exchange: INDEX
+    price_unit: index_points
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: "^VIX", dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Nontradable signal input. VIX/VIX3M maturity slope is a proxy, not VIX futures roll yield. Historical closing-clock availability must be reconstructed explicitly."}
+  - instrument_id: VIX3M
+    name: Cboe S&P 500 3-Month Volatility Index
+    asset_class: volatility_index
+    currency: USD
+    exchange: INDEX
+    price_unit: index_points
+    fields: [close]
+    sources:
+      - {provider: yahoo, source_series_id: "^VIX3M", dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "Nontradable 3-month implied-volatility signal input; not a futures price. Yahoo historical availability is ingestion-only."}
+  - instrument_id: XOP
+    name: State Street SPDR S&P Oil & Gas Exploration & Production ETF
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [open, high, low, close, adj_close, volume]
+    sources:
+      - {provider: yahoo, source_series_id: XOP, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "User-selected oil and gas exploration/production equity proxy, not crude oil spot or futures. Restated adjusted-price history; personal research only."}
+  - instrument_id: XAR
+    name: State Street SPDR S&P Aerospace & Defense ETF
+    asset_class: etf
+    currency: USD
+    exchange: NYSE Arca
+    price_unit: usd
+    fields: [open, high, low, close, adj_close, volume]
+    sources:
+      - {provider: yahoo, source_series_id: XAR, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
+         notes: "User-selected aerospace and defense equity proxy. Restated adjusted-price history; personal research only."}
   - instrument_id: XLY
     name: Consumer Discretionary Select Sector SPDR Fund
     asset_class: etf
     currency: USD
     exchange: NYSE Arca
     price_unit: usd
-    fields: [close, adj_close]
+    fields: [open, high, low, close, adj_close, volume]
     sources:
       - {provider: yahoo, source_series_id: XLY, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
          notes: "Cyclical/defensive research proxy v1: cyclical sector, not the book's unidentified index. Adjusted close is a restated total-return proxy; no historical availability archive. Personal research only."}
@@ -428,7 +602,7 @@ instruments:
     currency: USD
     exchange: NYSE Arca
     price_unit: usd
-    fields: [close, adj_close]
+    fields: [open, high, low, close, adj_close, volume]
     sources:
       - {provider: yahoo, source_series_id: XLP, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
          notes: "Cyclical/defensive proxy v1: defensive sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
@@ -438,7 +612,7 @@ instruments:
     currency: USD
     exchange: NYSE Arca
     price_unit: usd
-    fields: [close, adj_close]
+    fields: [open, high, low, close, adj_close, volume]
     sources:
       - {provider: yahoo, source_series_id: XLV, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
          notes: "Cyclical/defensive proxy v1: defensive sector. Dividend-adjusted, retrospectively restated history; no historical vintages. Personal research only."}
@@ -482,7 +656,7 @@ instruments:
     currency: USD
     exchange: NASDAQ
     price_unit: usd
-    fields: [close, adj_close]
+    fields: [open, high, low, close, adj_close, volume]
     sources:
       - {provider: yahoo, source_series_id: IEF, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
          notes: "Treasury ETF PROXY (7-10y), not a Treasury index. Total return via Yahoo adj_close (dividend adjusted); personal-use terms."}
@@ -506,3 +680,770 @@ instruments:
     sources:
       - {provider: yahoo, source_series_id: GOVT, dataset: yahoo_chart, priority: 1, pit_support: ingestion_only,
          notes: "Broad Treasury ETF PROXY (all maturities); inception 2012."}
+
+  - instrument_id: UCITS_ETF01
+    name: iShares Core S&P 500 UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: CSPX.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF02
+    name: State Street SPDR Russell 2000 U.S. Small Cap UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: R2US.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF03
+    name: iShares Core MSCI Europe UCITS ETF EUR (Dist)
+    asset_class: ucits_etf
+    currency: GBp
+    exchange: London Stock Exchange
+    price_unit: gbp_pence
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IMEU.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF04
+    name: iShares Core MSCI EM IMI UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: EIMI.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF05
+    name: iShares Core MSCI Japan IMI UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IJPA.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF06
+    name: iShares Core MSCI World UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: GBp
+    exchange: London Stock Exchange
+    price_unit: gbp_pence
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SWDA.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF08
+    name: Invesco EQQQ NASDAQ-100 UCITS ETF Dist
+    asset_class: ucits_etf
+    currency: GBp
+    exchange: London Stock Exchange
+    price_unit: gbp_pence
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: EQQQ.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF09
+    name: iShares Edge MSCI World Value Factor UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IWVL.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF10
+    name: State Street SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: USDV.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF11
+    name: iShares Edge MSCI World Quality Factor UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IWQU.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF12
+    name: iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IWMO.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF13
+    name: iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: MVOL.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF14
+    name: State Street SPDR S&P U.S. Technology Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLK.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF15
+    name: iShares MSCI Global Semiconductors UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SEMI.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF16
+    name: State Street SPDR S&P U.S. Financials Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLF.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF17
+    name: State Street SPDR S&P U.S. Health Care Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLV.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF18
+    name: State Street SPDR S&P U.S. Industrials Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLI.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF19
+    name: State Street SPDR S&P U.S. Energy Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLE.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF20
+    name: State Street SPDR S&P U.S. Materials Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLB.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF21
+    name: State Street SPDR S&P U.S. Consumer Staples Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLP.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF22
+    name: State Street SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF
+      (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLY.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF23
+    name: State Street SPDR S&P U.S. Utilities Select Sector UCITS ETF (Acc)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SXLU.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF24
+    name: iShares US Property Yield UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: GBp
+    exchange: London Stock Exchange
+    price_unit: gbp_pence
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IUSP.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF25
+    name: iShares $ Treasury Bond 1-3yr UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IBTS.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF26
+    name: iShares $ Treasury Bond 7-10yr UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IBTM.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF27
+    name: iShares $ Treasury Bond 20+yr UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IDTL.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF28
+    name: iShares $ TIPS UCITS ETF USD (Acc)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: ITPS.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF29
+    name: "iShares \u20AC Govt Bond 1-3yr UCITS ETF EUR (Dist)"
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IBGS.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF30
+    name: "iShares \u20AC Govt Bond 15-30yr UCITS ETF EUR (Dist)"
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IBGL.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF31
+    name: iShares Global Govt Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IGLO.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF32
+    name: iShares J.P. Morgan $ EM Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IEMB.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF33
+    name: iShares J.P. Morgan EM Local Govt Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SEML.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF34
+    name: iShares $ Corp Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: LQDE.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF35
+    name: "iShares Core \u20AC Corp Bond UCITS ETF EUR (Dist)"
+    asset_class: ucits_etf
+    currency: EUR
+    exchange: London Stock Exchange
+    price_unit: eur
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IEAC.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF36
+    name: iShares $ High Yield Corp Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IHYU.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF37
+    name: iShares $ Short Duration Corp Bond UCITS ETF USD (Dist)
+    asset_class: ucits_etf
+    currency: USD
+    exchange: London Stock Exchange
+    price_unit: usd
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: SDIG.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF38
+    name: "iShares \u20AC Corp Bond Financials UCITS ETF EUR (Dist)"
+    asset_class: ucits_etf
+    currency: EUR
+    exchange: Xetra
+    price_unit: eur
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: IS3B.DE
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/Berlin
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - instrument_id: UCITS_ETF39
+    name: "iShares \u20AC Corp Bond ex-Financials UCITS ETF EUR (Dist)"
+    asset_class: ucits_etf
+    currency: GBP
+    exchange: London Stock Exchange
+    price_unit: gbp
+    fields:
+    - close
+    - adj_close
+    sources:
+    - provider: yahoo
+      source_series_id: EEXF.L
+      dataset: yahoo_chart
+      priority: 1
+      pit_support: ingestion_only
+      params:
+        observation_timezone: Europe/London
+      notes: Owner-authorized proposed research scope. Actual trading-line quotes; adjusted
+        history is restated/non-PIT. Not investment approval or eToro eligibility.
+  - {instrument_id: ETORO_1, name: EUR/USD, asset_class: spot_fx, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "1", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_2, name: GBP/USD, asset_class: spot_fx, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "2", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_5, name: USD/JPY, asset_class: spot_fx, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "5", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_6, name: USD/CHF, asset_class: spot_fx, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "6", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_17, name: Oil (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "17", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_18, name: Gold (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "18", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_19, name: Silver (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "19", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_21, name: Copper (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "21", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_22, name: Natural Gas (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "22", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_25, name: US Dollar Index (Non Expiry), asset_class: currency_index_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "25", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_40, name: Platinum (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "40", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_91, name: Palladium (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "91", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_92, name: Sugar (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "92", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_93, name: Cotton (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "93", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_96, name: Cocoa (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "96", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_97, name: Wheat (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "97", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_311, name: Orange Juice (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "311", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_317, name: Soybeans Oil (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "317", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_318, name: Soybeans Meal (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "318", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_319, name: Euro NatGas (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "319", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_324, name: Oats (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "324", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_325, name: Rough Rice (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "325", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_331, name: Corn (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "331", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_332, name: Soybeans (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "332", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_333, name: Carbon Emissions (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "333", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_334, name: Coffee Arabica (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "334", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_335, name: Gasoline (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "335", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_336, name: Heating Oil (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "336", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_337, name: Live Cattle (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "337", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_338, name: Lean Hogs (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "338", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_339, name: Lead (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "339", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_340, name: Zinc (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "340", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_341, name: Brent Oil (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "341", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_343, name: Nickel (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "343", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_344, name: Aluminum (Non Expiry), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "344", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_379, name: Coal (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "379", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_380, name: Steel (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "380", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_381, name: Class III Milk (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "381", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_382, name: Lumber (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "382", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_387, name: Low Sulphur Gasoil (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "387", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_388, name: German Power (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "388", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_389, name: UK NBP Natural Gas (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "389", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}
+  - {instrument_id: ETORO_422, name: Canola (Expiring Future), asset_class: commodity_price, price_unit: index, fields: [open, high, low, close, volume], sources: [{provider: etoro, source_series_id: "422", dataset: etoro_daily, priority: 1, pit_support: ingestion_only}]}

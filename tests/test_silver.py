@@ -51,6 +51,21 @@ def test_timestamp_normalisation_to_period_start(ingester, http, synced):
     assert str(r.observation_date.date()) == "2024-01-01" and str(r.period_end.date()) == "2024-01-31"
 
 
+def test_yahoo_legacy_dst_date_is_corrected_only_in_silver(ingester, http, synced):
+    from datetime import datetime, timezone
+    stamp = int(datetime(2024, 7, 5, 4, tzinfo=timezone.utc).timestamp())
+    http.on("query1.finance.yahoo.com", lambda p: (
+        200, yahoo_json([(stamp, 1, 2, .5, 1.5, 100)]), "application/json"))
+    ingester.run(series_ids=["HG.close"], providers=["yahoo"])
+    original = synced.execute("SELECT observation_date,observation_ts,ingested_at FROM bronze_observation").fetchall()
+    assert str(original[0][0]) == "2024-07-04"
+    SilverBuilder(synced).build()
+    r = silver(synced, "HG.close").iloc[0]
+    assert r.observation_date == pd.Timestamp("2024-07-05")
+    assert "SOURCE_DATE_NORMALIZED" in r.dq_flags and r.dq_status == "ok"
+    assert synced.execute("SELECT observation_date,observation_ts,ingested_at FROM bronze_observation").fetchall() == original
+
+
 def _eur_rows(n=60, spike_at=None):
     days = pd.bdate_range("2024-01-01", periods=n)
     return [(d.date().isoformat(), f"{(1.08 + 0.002 * np.sin(i) + (0.4 if i == spike_at else 0)):.4f}") for i, d in enumerate(days)], days

@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""One-command monthly report; resolves its own working directory/environment."""
+import os
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent
+python = root / ".venv-monthly/bin/python"
+if python.is_file() and Path(sys.prefix).resolve() != (root / ".venv-monthly").resolve():
+    os.execv(str(python), [str(python), str(Path(__file__).resolve()), *sys.argv[1:]])
+os.chdir(root)
+sys.path[:0] = [str(root), str(root / "src")]
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+from research.market_regime.monthly import main
+
+raise SystemExit(main())

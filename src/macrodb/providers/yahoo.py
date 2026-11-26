@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from ..http import ProviderError
 from .base import FetchedPage, FetchResult, ProviderAdapter, RawObs, SeriesRequest, to_float
@@ -43,6 +44,8 @@ class YahooAdapter(ProviderAdapter):
         res = result[0]
         ts = res.get("timestamp") or []
         offset = int(res["meta"].get("gmtoffset", 0))
+        zone_name = res["meta"].get("exchangeTimezoneName")
+        zone = ZoneInfo(zone_name) if zone_name else timezone(timedelta(seconds=offset))
         ind = res["indicators"]
         series = {k: v for k, v in (ind.get("quote") or [{}])[0].items()}
         if ind.get("adjclose"):
@@ -53,9 +56,10 @@ class YahooAdapter(ProviderAdapter):
             if vals is None:
                 continue
             for t, v in zip(ts, vals):
-                d = (datetime.fromtimestamp(t, timezone.utc) + timedelta(seconds=offset)).date()
+                d = datetime.fromtimestamp(t, timezone.utc).astimezone(zone).date()
                 raw = None if v is None else str(v)
                 out.append(RawObs(field_id=f, obs_date_raw=d.isoformat(), observation_date=d,
                                   value_raw="" if raw is None else raw, value_num=to_float(raw),
-                                  observation_ts=datetime.fromtimestamp(t, timezone.utc).replace(tzinfo=None)))
+                                  observation_ts=datetime.fromtimestamp(t, timezone.utc).replace(tzinfo=None),
+                                  source_attrs={"exchange_timezone": zone_name} if zone_name else {}))
         return out

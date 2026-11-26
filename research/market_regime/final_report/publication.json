@@ -1,0 +1,13 @@
+{
+  "status": "first_actual_delivery_baseline",
+  "report": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/actual_runs/20261125T231059Z-6fbd7372/report.pdf",
+  "as_of": "2026-11-25T23:11:23.284989+00:00",
+  "verified_measured": 35,
+  "universe_count": 38,
+  "synthetic": false,
+  "new_monthly_refresh": false,
+  "pdf_sha256": "b17ff17f97c7ac72c2b4e221ad021f6ed07dab2553f2e35addc007b964ffe49c",
+  "manifest_sha256": "0770a792b44ef146772c5ef3228e4ef0fddb87c568015a5177aeb8028006180d",
+  "monthly_default_configuration_check": "ready",
+  "fixed_report": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/final_report/report_final.pdf"
+}

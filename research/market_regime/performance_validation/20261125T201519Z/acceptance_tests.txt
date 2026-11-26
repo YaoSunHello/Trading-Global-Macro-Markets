@@ -1,0 +1,12 @@
+Validation directory: research/market_regime/performance_validation/20261125T201519Z
+Command: PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python3 -m pytest -q -p no:cacheprovider -W error::FutureWarning tests/test_market_performance.py tests/test_market_regime.py
+................................................                         [100%]
+48 passed in 5.42s
+
+Final rerun after native-holding-date and benchmark-self regression additions:
+.................................................                        [100%]
+49 passed in 5.26s
+
+Final figure-footnote clipping regression; same 49-test performance/detector scope:
+.................................................                        [100%]
+49 passed in 5.33s

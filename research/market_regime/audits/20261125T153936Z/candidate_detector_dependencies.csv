@@ -1,0 +1,17 @@
+source_series_id,catalog_series_ids,database_series_ids,status
+^IXIC,,,missing
+DX-Y.NYB,,,missing
+DTWEXBGS,,,missing
+DCOILWTICO,,,missing
+CL=F,,,missing
+HG=F,,,missing
+GC=F,,,missing
+BAA10Y,,,missing
+BAMLH0A0HYM2,,,missing
+NFCI,,,missing
+DFEDTARU,US.FED_FUNDS.TARGET.UPPER,US.FED_FUNDS.TARGET.UPPER,present
+DFEDTARL,US.FED_FUNDS.TARGET.LOWER,US.FED_FUNDS.TARGET.LOWER,present
+DFEDTAR,US.FED_FUNDS.TARGET.SINGLE,US.FED_FUNDS.TARGET.SINGLE,present
+WRESBAL,,,missing
+KRE,,,missing
+XLF,,,missing

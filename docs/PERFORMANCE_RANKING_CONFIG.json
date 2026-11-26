@@ -1,0 +1,51 @@
+{
+  "version": "M1-2026-11-25",
+  "status": "research_measurement_record_not_investment_approval",
+  "display_label_source": "docs/DISPLAY_LABELS.md",
+  "ranked_ids": ["ETF01","ETF02","ETF03","ETF04","ETF05","ETF06","ETF08","ETF09","ETF10","ETF11","ETF12","ETF13","ETF14","ETF15","ETF16","ETF17","ETF18","ETF19","ETF20","ETF21","ETF22","ETF23","ETF24","ETF25","ETF26","ETF27","ETF28","ETF29","ETF30","ETF31","ETF32","ETF33","ETF34","ETF35","ETF36","ETF37","ETF38","ETF39"],
+  "benchmark_only_ids": ["ETF07"],
+  "unranked_panels": ["index_excess_return", "price_index", "fx_spot"],
+  "mapping": {
+    "non_us_rule": "native_hold",
+    "us_rule": "xnys_clock",
+    "governing_label": "latest XNYS session s with xc(s) <= native_start_close_utc",
+    "calendar_source": "versioned exchange calendar; actual closes incl. early closes and DST; record close_time_source",
+    "approval_required_field": "mapping_approval_id"
+  },
+  "currency": {
+    "source": "yahoo_metadata_for_exact_ticker_crosschecked_with_issuer_trading_line",
+    "infer_from_fund_currency": false,
+    "on_disagreement_or_missing": "unavailable",
+    "quote_scale_is_divisor": true
+  },
+  "fx": {
+    "series": {"GBP": "GBPUSD=X", "EUR": "EURUSD=X"},
+    "nominal_timestamp": "17:00 America/New_York of bar date",
+    "bar_selection": "latest bar with nominal timestamp < native close and bar date < native local date",
+    "future_quotes_allowed": false,
+    "fx_max_age_seconds": 259200,
+    "fill_or_interpolate": false,
+    "missing_or_stale": "interval_unavailable",
+    "status": "proposal_only_not_approved_owner_decision_pending",
+    "alternative_not_approved": "ECB reference rates ~16:00 Europe/Berlin same date; GBP via EUR/GBP cross at identical clock",
+    "requires_fx_approval_id": true,
+    "non_usd_lines_without_approval": "unavailable_and_do_not_block_usd_section"
+  },
+  "ranking": {
+    "cell": "current persisted regime, own-life, all days",
+    "eligible_return_kinds": ["fund_total_return", "fund_distributions"],
+    "eligibility_basis": "owner_authorised_proposed_research_scope + verified_source_identity + verified_native_clock",
+    "investment_eligibility": "unverified_disclosed_not_a_condition",
+    "excess": "return minus prescribed USD bill, once",
+    "annualization": "fixed252",
+    "min_unique_label_sessions": 250,
+    "min_episodes": 3,
+    "sort": ["sharpe_desc", "display_label_asc", "isin_asc", "ticker_asc"],
+    "k": "min(5, floor(n/2))",
+    "top": "first k",
+    "bottom": "last k, lowest first",
+    "bottom_meaning": "avoid_or_underweight_not_short",
+    "secondary": ["stress_matched", "common_window_rank_stability"],
+    "fill_missing": false
+  }
+}

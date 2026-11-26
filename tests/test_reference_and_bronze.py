@@ -232,7 +232,7 @@ def test_catalog_metadata_change_applies_even_when_referenced(synced, settings, 
     import shutil
     cfg = tmp_path / "cfg"; shutil.copytree(CONFIG, cfg)
     c = yaml.safe_load((cfg / "catalog.yaml").read_text())
-    c["series"][0]["name"] = "Renamed CPI"
+    next(row for row in c["series"] if row["series_id"] == "US.CPI.ALL_ITEMS.SA")["name"] = "Renamed CPI"
     (cfg / "catalog.yaml").write_text(yaml.dump(c))
     catalog.sync_catalog(synced, cfg / "catalog.yaml", registry)
     assert synced.execute("select name from ref_series where series_id='US.CPI.ALL_ITEMS.SA'").fetchone()[0] == "Renamed CPI"

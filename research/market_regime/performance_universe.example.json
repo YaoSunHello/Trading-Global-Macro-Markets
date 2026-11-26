@@ -1,0 +1,27 @@
+{
+  "version": "UNAPPROVED-TEMPLATE-1",
+  "status": "pending",
+  "as_of": "2026-11-25",
+  "reporting_currency": "USD",
+  "instruments": [],
+  "benchmark": {
+    "instrument_id": "SPY",
+    "name": "SPDR S&P 500 analytical benchmark (not an approved holding)",
+    "asset_class": "Analytical benchmark",
+    "sub_asset_class": "US equity",
+    "return_kind": "fund_total_return",
+    "price_series_id": "SPY.adj_close",
+    "currency": "USD",
+    "calendar": "XNYS",
+    "inception": "1993-01-22",
+    "listing_start": "1993-01-29",
+    "role": "benchmark",
+    "mapping_rule": "xnys_clock",
+    "close_time_source": "exchange_calendars XNYS; package version recorded per run",
+    "circularity": "direct",
+    "excluded_inputs": ["SPX.close"],
+    "identity_evidence": "Analytical benchmark explicitly retained by owner instruction; verify central mapping before final run",
+    "methodology_evidence": "MARKET_REGIME_IMPLEMENTATION_GUIDE.md section 9",
+    "return_definition": "USD split/dividend-adjusted total-return proxy; not detector close"
+  }
+}

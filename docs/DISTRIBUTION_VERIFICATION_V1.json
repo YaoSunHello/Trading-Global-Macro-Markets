@@ -1,0 +1,23 @@
+{
+  "record": "DISTRIBUTION_VERIFICATION_V1",
+  "status": "research measurement; not an owner approval; no ranks, prices or returns altered or examined",
+  "as_of": "2026-11-25",
+  "issuer_source": "BlackRock UK professionals product pages, distributions table embedded in page JSON (fields exDate, payableDate, recordDate, totalDistribution with currency prefix). URL pattern https://www.blackrock.com/uk/professionals/en/products/{page_id}/x",
+  "yahoo_source": "research/market_regime/actual_runs/20261125T213359Z-93fc198f/corporate_actions_audit.json (cashflows = Yahoo chart dividend events, date converted to Europe/London local date)",
+  "match_rule": "same ex-date and |amount difference| <= 0.0006 + 0.01% of amount. One-to-two-day date shifts are listed separately and are not counted as matches.",
+  "results": {
+    "ETF27": {"ticker": "IDTL.L", "page_id": 272124, "issuer_currency": "USD", "issuer_events": 23, "yahoo_events": 23, "matched": 23, "amount_mismatch": 0, "date_shifted": 0, "issuer_only_pre_yahoo_history": 0, "status": "verified_full_overlap"},
+    "ETF31": {"ticker": "IGLO.L", "page_id": 251753, "issuer_currency": "USD", "issuer_events": 37, "yahoo_events": 28, "matched": 27, "amount_mismatch": 1, "mismatch_detail": [{"ex_date": "2014-05-21", "issuer": 0.2068, "yahoo": 0.2229, "yahoo_over_issuer": 1.078}], "issuer_only_pre_yahoo_history": 9, "issuer_only_range": "2009-06-24 to 2012-12-27 (Yahoo first event 2013-06-26)", "status": "verified_with_one_unresolved_mismatch_and_pre_2013_gap"},
+    "ETF32": {"ticker": "IEMB.L", "page_id": 251824, "issuer_currency": "USD", "issuer_events": 224, "yahoo_events": 166, "matched": 84, "amount_mismatch": 79, "mismatch_range": "2017-07-13 to 2024-05-16", "yahoo_over_issuer_ratio_range": [0.70, 0.84], "mismatch_example": {"ex_date": "2024-05-16", "issuer": 0.4294, "yahoo": 0.3371}, "date_shifted": 3, "date_shift_detail": ["issuer 2014-07-23 vs yahoo 2014-07-25", "issuer 2014-11-27 vs yahoo 2014-12-01", "issuer 2021-11-11 vs yahoo 2021-11-12"], "issuer_only_pre_yahoo_history": 58, "issuer_only_range": "2008-03-26 to 2012-12-27 (Yahoo first event 2013-01-23)", "status": "MISMATCH", "inference_unverified": "Ratios of 0.70-0.84 are of the size of 1/GBPUSD over 2017-2024, so these Yahoo amounts may be GBP-converted although the line is quoted in USD. This is an inference. It was not tested against FX data.", "consequence": "Dividend-adjusted history for IEMB likely understates distributions in 2017-07 to 2024-05, biasing IEMB total return low in that window. Do not alter. Disclose as source defect and mark IEMB 'distribution adjustment unverified'."},
+    "ETF34": {"ticker": "LQDE.L", "page_id": 251832, "issuer_currency": "USD", "issuer_events": 131, "yahoo_events": 55, "matched": 54, "amount_mismatch": 0, "date_shifted": 1, "date_shift_detail": ["issuer 2014-11-27 vs yahoo 2014-11-28"], "issuer_only_pre_yahoo_history": 76, "issuer_only_range": "2003-06-04 to 2013-02-20 exclusive (Yahoo first event 2013-02-20)", "status": "verified_overlap_one_date_shift"},
+    "ETF36": {"ticker": "IHYU.L", "page_id": 251833, "issuer_currency": "USD", "issuer_events": 32, "yahoo_events": 30, "matched": 29, "amount_mismatch": 0, "date_shifted": 1, "date_shift_detail": ["issuer 2021-11-11 vs yahoo 2021-11-12"], "issuer_only_pre_yahoo_history": 2, "issuer_only_range": "2012-04-25 and 2012-10-24 (Yahoo first event 2013-04-24)", "status": "verified_overlap_one_date_shift"},
+    "ETF37": {"ticker": "SDIG.L", "page_id": 258126, "issuer_currency": "USD", "issuer_events": 52, "yahoo_events": 52, "matched": 51, "amount_mismatch": 0, "date_shifted": 1, "date_shift_detail": ["issuer 2014-11-27 vs yahoo 2014-11-28"], "issuer_only_pre_yahoo_history": 0, "status": "verified_overlap_one_date_shift"}
+  },
+  "observations": [
+    "Every date shift lands on or near a US holiday (2014-11-27 Thanksgiving, 2021-11-11 Veterans Day). Yahoo appears to move the event to the next day. Effect on returns is one day and is not corrected.",
+    "All issuer distribution amounts are denominated in USD, which matches the USD London quote line. No GBP distributions appear for these six funds.",
+    "Yahoo's distribution history for LQDE, IHYU, IGLO and IEMB starts in 2013, later than the issuer tables. Pre-2013 Yahoo adjustments are therefore absent, not wrong. The own-life Sharpe uses Yahoo adjusted bars from the line's source start.",
+    "This check compares dividend events only. It does not prove that Yahoo's adjusted close applies them correctly. That would need a price-based test, which is outside this bounded task."
+  ],
+  "not_done": ["No adjusted-close arithmetic check", "No FX test of the IEMB inference", "No other BlackRock funds or non-distributing lines"]
+}

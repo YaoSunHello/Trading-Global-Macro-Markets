@@ -15,7 +15,7 @@ from .timeutil import is_aligned, period_end, period_start
 
 DEFAULT_CONFIG = {"outlier_min_points": 20, "mad_to_sigma": 0.6745, "ohlc_tolerance": 1e-9}
 INVALID_FLAGS = {"BAD_DATE", "BAD_VALUE", "NONFINITE"}
-INFO_FLAGS = {"PIT_INFO_MISSING"}      # availability notes: do not make a value "suspect"
+INFO_FLAGS = {"PIT_INFO_MISSING", "SOURCE_DATE_NORMALIZED"}
 
 
 def _status(flags) -> str:
@@ -78,6 +78,7 @@ class SilverBuilder:
         df = self.con.execute("""
             SELECT b.bronze_id, b.provider_id, b.source_series_id, b.field_id, b.obs_date_raw, b.observation_date AS obs_date,
                    b.value_raw, b.value_num, b.realtime_start, b.published_at, b.ingested_at, b.source_attrs,
+                   b.observation_ts, ps.params AS provider_params,
                    ps.pit_support, nu.to_base_factor AS native_factor, f.is_price_like
             FROM bronze_observation b
             JOIN ref_provider_series ps USING (provider_id, source_series_id, field_id)
@@ -97,6 +98,16 @@ class SilverBuilder:
 
         # -- schema / missing-data checks, timestamp + unit normalisation
         obs = pd.to_datetime(df["obs_date"])
+        zones = df.apply(lambda r: (
+            json.loads(r.source_attrs or "{}").get("exchange_timezone") or
+            json.loads(r.provider_params or "{}").get("observation_timezone"))
+            if r.provider_id == "yahoo" else None, axis=1)
+        for zone, indices in zones.dropna().groupby(zones.dropna()).groups.items():
+            available = df.loc[indices, "observation_ts"].dropna()
+            corrected = pd.to_datetime(available, utc=True).dt.tz_convert(zone).dt.tz_localize(None).dt.normalize()
+            for index in corrected.index[corrected.ne(obs.loc[corrected.index])]:
+                flag(df.index.get_loc(index), "SOURCE_DATE_NORMALIZED")
+            obs.loc[corrected.index] = corrected
         value = df["value_num"].astype("float64").copy()
         norm_start, norm_end = [], []
         for i, (d, vraw, vnum) in enumerate(zip(obs, df["value_raw"], value)):

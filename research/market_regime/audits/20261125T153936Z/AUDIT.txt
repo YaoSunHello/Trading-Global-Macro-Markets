@@ -1,0 +1,268 @@
+MARKET-REGIME DEPENDENCY AUDIT
+As of 2026-11-25 15:38:04 UTC
+
+SUPERSEDED SPECIFICATION SNAPSHOT: the researcher published v1 during the
+audit, after the initial unchanged-source check. This file records the v0
+snapshot and must not be used as the current dependency/sign-off list.
+Read AUDIT_V1.txt and v1_detector_dependencies.csv for the current handoff.
+Database observations and the coverage/quality CSVs remain applicable.
+
+Scope and gate
+==============
+Read-only inspection of the central DuckDB, catalog, adapters, research rules,
+and reusable VIX-study code. No repository files, database records, catalog
+entries, or existing research outputs were changed. No provider requests or
+ingestions were made. Generated audit artifacts are confined to this session.
+No AGENTS.md was found in the repository or at exact ancestor paths.
+
+Read MARKET_REGIME_IMPLEMENTATION_GUIDE.md, MARKET_REGIME.md,
+WILLER_RULE_CATALOG.md, SIGNAL_DESIGN_GUIDE.md, and VIX_REGIME.md.
+The implementation guide remains a v0 proposal with unresolved [CONFIRM]
+items. No research/market_regime/ implementation or approved v1 was found.
+The guide and rule-catalog hashes remained unchanged during this audit.
+No configuration was selected, frozen, or represented as approved.
+
+Database
+========
+data/macrodb.duckdb was opened directly with DuckDB read_only=True.
+There are 2,269,990 Bronze rows and the same number of Silver rows.
+There are no Bronze rows awaiting Silver conversion.
+These counts do not certify freshness, bar finality, or point-in-time validity.
+Existing dirty/untracked repository changes were left intact.
+
+Candidate detector dependencies
+===============================
+Absent from both the YAML catalog and database provider mappings (13):
+  Yahoo: ^IXIC, DX-Y.NYB, CL=F, HG=F, GC=F, KRE, XLF
+  FRED:  DTWEXBGS, DCOILWTICO, BAA10Y, BAMLH0A0HYM2, NFCI, WRESBAL
+
+The three Fed-target inputs are NOT missing:
+  DFEDTAR  -> US.FED_FUNDS.TARGET.SINGLE
+              1994-02-01 through 2008-12-15, 5,432 usable dates.
+  DFEDTARL -> US.FED_FUNDS.TARGET.LOWER
+              2008-12-16 through 2026-11-18, 6,547 usable dates.
+  DFEDTARU -> US.FED_FUNDS.TARGET.UPPER
+              2008-12-16 through 2026-11-18, 6,547 usable dates.
+The catalog deliberately restricts DFEDTAR to 1994 onward, not the guide's
+suggested earlier history. Do not silently widen this boundary or splice it.
+These daily target series include weekends; central weekday completeness of
+approximately 140% is a reporting-calendar mismatch, not excess observations.
+
+No centrally stored recession-reference series was found. An approved
+reference dependency is needed for NBER context plots; it must not enter the
+historical detector as predictive information.
+
+The book's proprietary/absent inputs are not reproduced by this database:
+ISM, Citi data-change/surprise/revision/POLLS inputs, MOVE, OVX, FX implied
+volatility, and SLOOS. No replacement was chosen during the audit.
+
+Available central history
+=========================
+Dates below are first/last usable non-estimated latest observations; suspect
+outliers are retained. They do not prove historical availability or finality.
+
+SPX.close                     1970-01-02 .. 2026-11-18
+VIX.close                     1990-01-02 .. 2026-11-23
+VIX3M.close                    2006-07-17 .. 2026-11-23
+US.TREASURY.CMT.2Y             1976-06-01 .. 2026-11-17
+US.TREASURY.CMT.5Y and 10Y     1962-01-02 .. 2026-11-17
+US.TIPS.REAL.CMT.5Y and 10Y    2003-01-02 .. 2026-11-17
+US.BREAKEVEN.5Y/10Y/5Y5Y_FWD  2003-01-02 .. 2026-11-18
+US.TBILL.3M.DISCOUNT            1954-01-04 .. 2026-11-17
+US.FED_FUNDS.EFFECTIVE.M        1954-07-01 .. 2026-10-01
+US.CPI.ALL_ITEMS.SA             1947-01-01 .. 2026-10-01
+US.CPI.CORE.SA                  1957-01-01 .. 2026-10-01
+
+The guide's current candidate ETF universe has exactly 50 symbols.
+Eleven have central Yahoo close/adjusted-close history:
+  SPY          1993-01-29 .. 2026-11-23   8,513 adjusted closes
+  XLY/XLP/XLV  1998-12-22 .. 2026-11-23   7,023 each
+  XLI/XLB/XLU  1998-12-22 .. 2026-11-18   7,020 each
+  XOP          2006-06-22 .. 2026-11-23   5,138
+  XAR          2011-09-29 .. 2026-11-23   3,810
+  IEF          2002-07-30 .. 2026-11-23   6,120
+  TLT          2002-07-30 .. 2026-11-18   6,117
+
+The other 39 candidate ETFs are absent from both catalog and central history:
+QQQ, IWM, MDY, DIA, MTUM, QUAL, USMV, VLUE, XLE, XLF, XLK, KRE, SMH, GDX,
+XHB, EFA, EEM, EWJ, EWG, EWU, FXI, EWZ, EWH, SHY, TIP, LQD, HYG, EMB, AGG,
+MUB, GLD, SLV, USO, DBC, CPER, UUP, FXE, FXY, VNQ.
+
+GOVT is also stored (2012-02-24 .. 2026-11-18) but is not in this candidate
+50. This explains the earlier count of 12 stored ETFs.
+XLI, XLB, XLU, TLT, and GOVT have only close/adj_close fields, not full OHLCV.
+That is sufficient for close-derived diagnostics if approved, but not a full
+OHLC trading feed. First database session is not verified issuer inception.
+Missing candidates' advertised historical starts, including ICE HY OAS
+licensing/history restrictions, remain unverified; no live fetch was made.
+
+Quality and freshness
+=====================
+1. The last completed XNYS session at the audit cutoff was November 24.
+   Existing market series end on November 18 or November 23: four or one
+   unloaded completed sessions respectively.
+   More importantly, November 23 rows for SPY, IEF, XAR, XLP, XLV, XLY, XOP,
+   VIX, and VIX3M were fetched at about 15:45 UTC that same day, before the
+   21:00 UTC equity close. These rows cannot be accepted as final closes
+   without a later central refresh. They currently have dq_status=ok.
+   The existing loader excludes sessions incomplete NOW but does not check
+   whether an older retained bar was fetched before THAT session closed.
+
+2. No internal missing XNYS sessions were found between first/last usable
+   values for the audited Yahoo price fields. This is separate from trailing
+   unloaded sessions, unavailable pre-inception history, and suspect values.
+   VIX includes 331 null non-session rows and two valued non-session rows
+   (2026-05-25 and 2026-09-07). All 333 must be separated from real sessions,
+   not counted as internal session gaps.
+
+3. Daily FRED market series contain holiday nulls: since 2016, each audited
+   rates/breakeven series has 20 missing XNYS dates within its available span,
+   including Columbus Day and Veterans Day. These are source-calendar
+   differences, not evidence that the equity calendar is wrong. The approved
+   loader needs per-source release/holiday and maximum-age rules; failing on
+   every macro XNYS absence or blanket filling would both be inappropriate.
+
+4. Both CPI series have an original missing October 2025 value and an
+   explicitly stored estimate created 2026-11-11. MacroDB includes approved
+   estimates by default. Excluding estimates leaves 957 usable headline CPI
+   dates and 837 core dates, each with one missing period. The default central
+   coverage report counts the estimates and therefore shows complete monthly
+   coverage. Estimates must not be backdated into past signals.
+
+5. Suspect OUTLIER flags exist across price and macro series; no invalid rows
+   were found in the selected non-estimated latest coverage. These are flags,
+   not authority to delete economic shocks. Silver's robust outlier thresholds
+   are calculated using the full stored history, not a causal rolling sample;
+   filtering detector inputs on those flags needs care for future-data
+   invariance.
+
+6. Nonpositive macro observations are real: the 5y breakeven has 58 values
+   at or below zero (minimum -2.24), real yields are often negative, and the
+   T-bill rate has 21 nonpositive values. They are not positive price series.
+   A generic log-trend transformation is unsafe for any selected nonpositive
+   input; no replacement transformation was selected.
+
+7. Latest relevant ingestion tasks are ok except discontinued DFEDTAR's
+   expected empty result. Daily FRED tasks explicitly warn that vintage
+   retrieval fell back to current values. Historical task failures and an
+   unfinished November 19 batch are retained in provenance; later successful
+   tasks must not erase that audit trail. No running process was inferred from
+   that old database status.
+
+Availability limitations
+========================
+All audited Yahoo rows and daily FRED market/target rows have
+pit_reliable=false and ingestion-only availability. Their availability_ts
+cannot be silently treated as a historical publication clock. Daily FRED
+market rows also carry PIT_INFO_MISSING after the too-many-vintages fallback.
+Yahoo adjusted prices are retrospectively restated.
+
+CPI and monthly effective Fed funds contain ALFRED vintages. They need
+availability-filtered version selection, not latest values followed by a
+row shift. For example, January 2020 CPI has revisions dated as late as
+February 2025. ALFRED timestamps are date-granular; an exact timezone,
+release-day cutoff, and conservative consumption convention still need to
+be specified. Stored vintage availability begins 1972-07-21 for headline
+CPI, 1996-12-12 for core CPI, and 1996-12-03 for monthly Fed funds, not at
+their observation-history starts.
+
+The policy-event table already contains 271 latest events:
+89 statement-clock timestamps, 152 date-only next-day timings, and 30
+reconstructed scheduled-hold next-day timings. It is reusable central
+provenance, not permission to replace the approved Fed-target rule silently.
+
+NFCI and reserves are currently absent. Observation-date labels on weekly
+series do not establish publication dates, and a one-row shift is not a
+release calendar. Original availability metadata and any reconstruction
+must remain separate with explicit assumptions and false reliability flags.
+
+Adapter and VIX-study reuse
+===========================
+Yahoo request preparation accepts ^IXIC, DX-Y.NYB, CL=F, HG=F, and GC=F;
+requests percent-encodes the caret. This was checked offline with a mock
+payload only, not a live endpoint or a verification of available history.
+Yahoo full requests default to 1970, and parsing uses a single gmtoffset
+and timestamp-to-date conversion. Futures/FX trading-session labels and
+settlement/finalization clocks need scrutiny before treating them as XNYS
+close observations.
+
+Relevant source anchors:
+  src/macrodb/providers/yahoo.py:23-24,45-60
+  src/macrodb/providers/fred.py:34-53
+  src/macrodb/access.py:146-163,193-204
+  src/macrodb/silver.py:124-144,163,235-259
+  research/vix_regime/data.py:14-87
+  research/vix_regime/rule.py:41-79
+  src/signal_backtest/provenance.py:45-49,70-108
+  research/vix_regime/run.py:34-46,168-179
+
+Reuse central read-only MacroDB access, explicit Yahoo provider selection,
+XNYS actual session clocks/early closes, missing-session detection,
+original availability retention, input frame hashes, new-directory run
+creation, exclusive CSV/JSON writes, and frozen specifications/source hashes.
+Existing timing/future-perturbation/missing-session tests provide examples.
+
+Do NOT copy the VIX loader wholesale: it selects latest histories, bounds
+all assets to a common inception, requires OHLCV for every asset, and
+reconstructs next-midnight availability rather than the guide's precise
+prior-close information cutoff. Its VIX-only assumptions do not handle
+monthly/weekly releases or per-input warm-up/live membership.
+FrozenRun helps prevent overwrites but is not a complete output seal:
+plots and human summaries in the existing runner use normal writes.
+New detector diagnostics need their own declared artifact manifest and
+feature/score/overlay/input-identity exports; the current trading runner
+and Backtrader are not required for this label-review milestone.
+
+Researcher resolutions needed before implementation
+===================================================
+No alternatives below were resolved by this audit.
+
+- Exact v1 input list, canonical IDs, source preference and proxy families;
+  growth/inflation transforms, signs and weights; stress overlay versus
+  state semantics; credit placement; selected breakeven level/direction.
+- z-score sample inclusion, ddof, zero-variance handling, expanding/rolling
+  schedule, per-input minimum history and k-of-n by axis/overlay.
+- Dead-band equalities and initial state, recession-slope equality,
+  persistence confirmation/reset/backdating rules, missing/stale behavior,
+  and whether insufficient data invalidates an overlay or the full label.
+- One- versus two-session lags, exact information cutoff timezone, daily
+  market reconstruction, weekly/monthly release handling, revision and
+  estimate policy, and historical bar-finality requirement.
+- The guide prohibits return series from continuous futures but separately
+  proposes CL=F realized volatility, which requires price changes/returns.
+  WTI futures can also be negative: Silver currently flags nonpositive
+  price-like fields, and log price trends/returns are undefined there.
+  Choose an explicit oil source/transformation and roll/negative-price
+  policy rather than silently cleaning or substituting.
+- S2 differs between documents: the rule catalog describes banks versus
+  SPX during an SPX downturn; the implementation guide names KRE/XLF.
+  The researcher needs to select the exact ratio and downturn gate.
+- Full common-history claims cannot cover 2000-02 if TIPS/breakevens
+  (start 2003), TLT (2002), or VIX3M (2006) are required everywhere.
+  A three-year normalization adds further warm-up. Approve live-input
+  membership/sample rules and report unavailable case reviews honestly.
+- Recession plot reference source, approved specification version/artifact,
+  and explicit approval are still needed. ETF universe/circularity and
+  performance methodology remain later gates; no performance was computed.
+
+Artifact guide
+==============
+candidate_detector_dependencies.csv  Proposed detector sources and presence.
+candidate_etf_dependencies.csv       All 50 proposed ETFs and stored histories.
+coverage_non_estimated.csv           Latest coverage with estimates excluded.
+coverage.csv                         Existing central report, includes estimates.
+latest_quality_flags.csv             Flags on latest non-estimated observations.
+availability.csv                     Stored availability bases and ranges.
+xnys_session_coverage.csv            Internal and trailing market-session gaps.
+missing_xnys_sessions.csv            Empty: no internal market-session gaps found.
+recent_market_bar_finality.csv       Recent values versus original ingestion/close.
+stored_estimates.csv                 The two October 2025 CPI estimates.
+latest_ingestion_tasks.csv           Most recent relevant provider tasks.
+historical_ingestion_issues.csv       Relevant historical errors/warnings.
+audit_metadata.json                  As-of, methods, source hashes and git HEAD.
+
+Next authorised work remains conditional on researcher input-list and v1
+approval: freeze spec.py/artifact, ingest approved missing dependencies
+serially, rebuild Silver, then implement and test the pure detector and
+produce a new immutable diagnostic run. No labels or diagnostics were
+fabricated while that approval is absent.

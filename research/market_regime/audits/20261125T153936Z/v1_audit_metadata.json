@@ -1,0 +1,19 @@
+{
+  "audited_at_utc": "2026-11-25T15:43:31.820440+00:00",
+  "status": "v1 document appeared during read-only audit; source and coverage inventories updated; no implementation or ingestion",
+  "source_sha256": {
+    "docs/MARKET_REGIME_IMPLEMENTATION_GUIDE.md": "e2912a8f6bf05792b23a5de0f0153c9638c7fd0f0aa2552013c4d50910120624",
+    "docs/MARKET_REGIME.md": "ea5659b7fd1f706956fe3cb85957228791a9a5eafc28e3b8ed8e30a0fa482f40",
+    "docs/WILLER_RULE_CATALOG.md": "c814f08d605eb7cb5f5c9780f2b8f7b72d56dee5ec121f213b97db9e3a9f2aff",
+    "config/catalog.yaml": "1e08ecde837f36bcf5780e3db2b644ec4753925775a4bac8724f007cc5c0f1d4"
+  },
+  "changed_since_initial_snapshot": [
+    "docs/MARKET_REGIME_IMPLEMENTATION_GUIDE.md",
+    "docs/MARKET_REGIME.md"
+  ],
+  "tier1_missing": 5,
+  "tier2_missing": 4,
+  "tier3_optional_missing": 1,
+  "approval_ambiguity": "Guide calls itself approved with defaults, but MARKET_REGIME.md next step and guide B4/M0 require owner confirmation. No acceptance inferred.",
+  "availability_blocker": "Section 3.1 max with ingestion-only Silver timestamps prevents pre-November-2026 reconstructed labels; no availability override made."
+}

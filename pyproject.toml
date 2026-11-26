@@ -7,13 +7,17 @@ name = "macrodb"
 version = "0.1.0"
 description = "Provider-agnostic historical financial & economic database (DuckDB + Parquet, Bronze/Silver)"
 requires-python = ">=3.10"
-dependencies = ["duckdb>=1.0", "pandas>=2.0", "pyarrow>=14", "requests>=2.31", "pyyaml>=6"]
+dependencies = ["duckdb>=1.0", "pandas>=2.0", "pyarrow>=14", "requests>=2.31", "pyyaml>=6", "holidays>=0.50"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+monthly-report = ["pypdf>=5", "PyMuPDF>=1.24,<2", "exchange-calendars==4.11.3", "matplotlib>=3.8"]
+backtest = ["backtrader==1.9.78.123"]
+vix-study = ["backtrader==1.9.78.123", "exchange-calendars==4.11.3", "matplotlib>=3.8"]
 
 [project.scripts]
 macrodb = "macrodb.cli:main"
+signal-backtest = "signal_backtest.example:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

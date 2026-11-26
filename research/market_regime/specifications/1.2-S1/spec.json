@@ -1,0 +1,370 @@
+{
+  "configuration": {
+    "G63": "new contributor identity tuple, including membership changes; equal scores not deduplicated",
+    "USD_selection_rule": "Prefer DXY.close iff live fetch, positivity, no XNYS gaps beyond source holidays, and finality pass; otherwise USD.BROAD.INDEX. Correlation is informational, never a gate.",
+    "availability": "PIT=max(original,rule); ingestion_only=approved rule, reconstructed, PIT=false",
+    "clip": 4.0,
+    "dead_band": 0.25,
+    "dwell": 5,
+    "estimated_inputs": "Exclude all stored estimates, even after creation, in this diagnostic",
+    "feature_formulas": {
+      "g_cugold": "z(log((HG/GC)/MA55))",
+      "g_cycdef": "z(log((XLY/XLP)/MA55))",
+      "g_ixic": "z(log(IXIC/MA200))",
+      "g_spx": "z(log(SPX/MA200))",
+      "i_breakeven": "z(BE5-MA200(BE5))",
+      "i_oil": "z(log(Brent/MA200))",
+      "s_credit": "z252(BAA10Y level)",
+      "s_oil": "z252(std21(diff(log(Brent))))",
+      "s_rates": "z252(std21(diff(10Y yield in bp)))",
+      "s_vix": "z252(VIX level)"
+    },
+    "features": {
+      "g_cugold": [
+        "HG.close",
+        "GC.close"
+      ],
+      "g_cycdef": [
+        "XLY.close",
+        "XLP.close"
+      ],
+      "g_ixic": [
+        "IXIC.close"
+      ],
+      "g_spx": [
+        "SPX.close"
+      ],
+      "i_breakeven": [
+        "US.BREAKEVEN.5Y"
+      ],
+      "i_oil": [
+        "OIL.BRENT.SPOT"
+      ],
+      "s_credit": [
+        "US.CREDIT.BAA10Y.SPREAD"
+      ],
+      "s_oil": [
+        "OIL.BRENT.SPOT"
+      ],
+      "s_rates": [
+        "US.TREASURY.CMT.10Y"
+      ],
+      "s_vix": [
+        "VIX.close"
+      ]
+    },
+    "fed_hiking": "as-of SINGLE through 2008-12-15 then UPPER; change over 63 XNYS sessions>=0.25pp",
+    "growth_mean_window": 63,
+    "growth_min": 2,
+    "inflation_min": 2,
+    "inputs": [
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "SPX.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "IXIC.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "XLY.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "XLP.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "HG.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "GC.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "detector",
+        "rule": "yahoo_midnight",
+        "series_id": "VIX.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "detector",
+        "rule": "fred_next_session_18",
+        "series_id": "US.TREASURY.CMT.10Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "detector",
+        "rule": "fred_next_session_18",
+        "series_id": "US.BREAKEVEN.5Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "detector",
+        "rule": "fred_next_session_18",
+        "series_id": "US.CREDIT.BAA10Y.SPREAD"
+      },
+      {
+        "calendars": [
+          "US_BANK",
+          "UK_BANK"
+        ],
+        "max_stale": 12,
+        "provider": "fred",
+        "role": "detector",
+        "rule": "brent_seven_days",
+        "series_id": "OIL.BRENT.SPOT"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.TREASURY.CMT.2Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.TBILL.3M.DISCOUNT"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.BREAKEVEN.10Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.BREAKEVEN.5Y5Y_FWD"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.TIPS.REAL.CMT.5Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.TIPS.REAL.CMT.10Y"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.FED_FUNDS.TARGET.SINGLE"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.FED_FUNDS.TARGET.UPPER"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "context",
+        "rule": "yahoo_midnight",
+        "series_id": "DXY.close"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "USD.BROAD.INDEX"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "fred",
+        "role": "context",
+        "rule": "fred_next_session_18",
+        "series_id": "US.CREDIT.HY.OAS"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 12,
+        "provider": "fred",
+        "role": "context",
+        "rule": "vintage_only",
+        "series_id": "US.FINANCIAL_CONDITIONS.NFCI"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 75,
+        "provider": "fred",
+        "role": "context",
+        "rule": "vintage_only",
+        "series_id": "US.CPI.ALL_ITEMS.SA"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 75,
+        "provider": "fred",
+        "role": "context",
+        "rule": "vintage_only",
+        "series_id": "US.CPI.CORE.SA"
+      },
+      {
+        "calendars": [
+          "US_BANK"
+        ],
+        "max_stale": 5,
+        "provider": "yahoo",
+        "role": "context",
+        "rule": "yahoo_midnight",
+        "series_id": "VIX3M.close"
+      }
+    ],
+    "limitations": "reconstructed market history; Yahoo close remains split-restated; no performance",
+    "long_window": 200,
+    "missing": "source-calendar nulls are nonpublication; other explicit nulls invalidate; no resurrection",
+    "outliers": "never filter Silver OUTLIER; clip axis z only; max stress unclipped",
+    "price_field": "close",
+    "ratio_window": 55,
+    "recession_mean": "requires full G63 history for weak/low split",
+    "regimes": [
+      "UNDEFINED",
+      "GOLDILOCKS",
+      "OVERHEATING",
+      "STAGFLATION",
+      "EARLY_RECESSION",
+      "LATE_RECESSION"
+    ],
+    "reset": "axis, regime persistence and stress reset after any UNDEFINED; retain G history",
+    "return_pairing": "L(t) uses before-open data; paired only with close(t)->close(t+1)",
+    "sample_end": "last completed session with all three axis minima; retain undefined rows in exports",
+    "semantics": "1.2-S1",
+    "staleness": "XNYS index minus left-search of usable_ts ET date; stale iff age>limit",
+    "std_ddof": 1,
+    "std_floor": 1e-12,
+    "stress_min": 3,
+    "stress_off": 5,
+    "stress_threshold": 2.0,
+    "stress_window": 252,
+    "version": "1.2",
+    "vintage_date": "next ET midnight after realtime_start; real published_at never moved earlier",
+    "vintage_initialization": "A released backfilled curve initializes native rolling features immediately; emit nothing before the genuine release. Later revisions recompute current features, never past emitted labels.",
+    "vol_window": 21,
+    "windows": "valid original observations; ratios on intersecting dates; no carried observations",
+    "z_min": 504,
+    "z_window": 1260
+  },
+  "guide_sha256": "d32459f76e763c89bf015126caa3797816635e7be464804a29670c6e0fabd61f",
+  "limitations": [
+    "Reconstructed market prices/rates are NOT point-in-time reliable; original clocks are preserved.",
+    "Genuine PIT is never backdated. Brent's first archived backfilled curve is released 2011-04-07; its known native history initializes rolling features then, not earlier.",
+    "2008 has no five-state labels under this archive. Report actual dates, not the expected 2005 start.",
+    "Yahoo close is not dividend-adjusted, but historical split restatement remains possible.",
+    "Continuous copper/gold futures have roll gaps. Rates/oil realized volatility proxy MOVE/OVX.",
+    "Source gaps and explicit nulls remain visible. Missing context never changes labels.",
+    "NBER recession shading is retrospective context only. No ETF performance has been computed."
+  ],
+  "research_rules_sha256": "c814f08d605eb7cb5f5c9780f2b8f7b72d56dee5ec121f213b97db9e3a9f2aff",
+  "research_semantics_sha256": "bb41786d9db7dde733c5834553c29e9c94bac7d24fe22ffc5fd6f1c129661d67",
+  "spec_py_sha256": "87ff9f0abfa369270589e0cbba37058463cbf93d77ef0108dd5f21fe02f9f008"
+}

@@ -1,0 +1,90 @@
+{
+  "published_at_utc": "2026-11-25T15:48:33.980294+00:00",
+  "source_session_directory": "/Users/yaosun/.copilot/session-state/3c0f6baa-ef05-42aa-9d07-01c671dc605f/files/market-regime-audit-20261125T153936Z",
+  "shared_workspace": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market",
+  "shared_audit_directory": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/audits/20261125T153936Z",
+  "branch": "main",
+  "head_at_publication": "7e0f57054d00a18de6448cb39027ae6bca3fc108",
+  "commit_status": "Uncommitted shared-worktree artifacts; no new commit or alternate branch/worktree created.",
+  "audit_as_of_utc": "2026-11-25T15:38:04Z",
+  "milestones": {
+    "dependency_audit": "complete; static/offline and central-database inspection only",
+    "ingestion": "not_started",
+    "detector_implementation": "not_started",
+    "detector_tests": "not_written_or_run",
+    "diagnostic_run": "not_produced",
+    "etf_performance": "not_started; researcher label-review gate not reached"
+  },
+  "current_report": "AUDIT_V1.txt",
+  "superseded_v0_report": "AUDIT.txt",
+  "original_artifacts": {
+    "AUDIT.txt": {
+      "sha256": "7a9f3ecff89274684e00b62c600febad4185e3ecc0f39b86c0f25cea477d55a1",
+      "bytes": 15109
+    },
+    "AUDIT_V1.txt": {
+      "sha256": "9e5fa3ec769bb2b758c694f2307d488dcfb2491cc6077d06b870b70cf6ae11da",
+      "bytes": 11884
+    },
+    "audit_metadata.json": {
+      "sha256": "143b64754201b7ea1e7bb16917cc08b8b0c8bb050855cbf43f5a6b482aa60a94",
+      "bytes": 4677
+    },
+    "availability.csv": {
+      "sha256": "c4251085a43ba505218d2a67c7bf4123f0eb3bf70e9a5ffbd3f1185668f7c9f2",
+      "bytes": 7974
+    },
+    "candidate_detector_dependencies.csv": {
+      "sha256": "4ec944dc26c37935fa02536710b405d54a3b46b2393b9eb5d2805d1a7ae56bad",
+      "bytes": 492
+    },
+    "candidate_etf_dependencies.csv": {
+      "sha256": "ae1ef6cf60f23f8499dd97aae742ee7c42de5d5e6aabfa3d93d3058c19f73193",
+      "bytes": 1819
+    },
+    "coverage.csv": {
+      "sha256": "2012078fcefb446f06d0b87cb6f3723831a7c71d9b013062bc066be5a350acef",
+      "bytes": 8655
+    },
+    "coverage_non_estimated.csv": {
+      "sha256": "216b7e09dd9404271e2c0db942aa2739cdecdacb0f8510f0174df1ba2ea5a37d",
+      "bytes": 4979
+    },
+    "historical_ingestion_issues.csv": {
+      "sha256": "d438b8460ebc75db437b70069626880a48afd0915b5e665b165dc5db5f804d89",
+      "bytes": 17610
+    },
+    "latest_ingestion_tasks.csv": {
+      "sha256": "a1dcb949ec58a09c723884a92231827c8558a7048cad65b5d54fa88c6cc4f7ce",
+      "bytes": 4106
+    },
+    "latest_quality_flags.csv": {
+      "sha256": "bc3832bdfb0ac7e9cb1aae16c02c6390990cfbce8c986274b9e21b363bea104a",
+      "bytes": 2638
+    },
+    "missing_xnys_sessions.csv": {
+      "sha256": "d5db7290eadfcdfe5bde497a1f0a8eba97c7d571e66ee5ddcca2a1d6991b073d",
+      "bytes": 38
+    },
+    "recent_market_bar_finality.csv": {
+      "sha256": "dc42332e3fb82cbea569fbeb73e2c5044eb5cbafa41513f438301adbb531764f",
+      "bytes": 5338
+    },
+    "stored_estimates.csv": {
+      "sha256": "27bcdb2a3883ee5062a50ff45c1022ed9ec9883b731a8f278514a864d990de7c",
+      "bytes": 287
+    },
+    "v1_audit_metadata.json": {
+      "sha256": "34bc96d4d12759e88063f450bf60486a3b727d3bbb061b4b69d8e566c805add8",
+      "bytes": 1157
+    },
+    "v1_detector_dependencies.csv": {
+      "sha256": "9287b370172239205edc99c29b443f163eefa54f29d1efdb1ccf4a4178fd297a",
+      "bytes": 532
+    },
+    "xnys_session_coverage.csv": {
+      "sha256": "1310eeb915506913d5247dd2f174c485f47d5003416349d6a53c1ff864f05c0a",
+      "bytes": 2711
+    }
+  }
+}

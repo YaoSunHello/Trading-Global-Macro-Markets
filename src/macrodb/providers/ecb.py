@@ -32,6 +32,10 @@ class EcbAdapter(ProviderAdapter):
                                warnings=["ECB returned 404 (no data for window)"])
         if r.status != 200:
             raise ProviderError(f"ECB HTTP {r.status} for {req.source_series_id}: {r.content[:200]!r}")
+        # Change-date series can return an empty CSV when the window has no changes.
+        if not r.content.strip() and "text/csv" in r.content_type.lower():
+            return FetchResult(pages=[FetchedPage(url, params, r.status, r.content, r.content_type, [])],
+                               warnings=["ECB returned empty CSV (no data for window)"])
         return FetchResult(pages=[FetchedPage(url, params, r.status, r.content, r.content_type or "text/csv",
                                               self.parse(r.content, req))])
 

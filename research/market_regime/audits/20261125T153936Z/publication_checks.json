@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-11-25T15:48:33.980294+00:00",
+  "artifact_copy_hashes": {
+    "status": "passed",
+    "files_verified": 17
+  },
+  "etf_inventory": {
+    "status": "passed",
+    "total": 50,
+    "present": 11,
+    "missing": 39
+  },
+  "v1_dependency_inventory": {
+    "status": "passed",
+    "missing_tier1": 5,
+    "missing_tier2": 4
+  },
+  "pending_silver_rows_at_audit": {
+    "status": "passed",
+    "rows": 0
+  },
+  "detector_unit_tests": {
+    "status": "not_run",
+    "reason": "No detector implementation or tests/test_market_regime.py exists; artifact checks are not algorithm acceptance tests."
+  },
+  "live_provider_checks": {
+    "status": "not_run",
+    "reason": "Prior task was a read-only dependency audit; no provider requests or ingestion were made."
+  }
+}

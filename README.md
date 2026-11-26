@@ -16,9 +16,21 @@ python3 -m pytest                       # 97 tests, no network needed
 | [docs/SCHEMA.md](docs/SCHEMA.md) | ER diagram, table semantics, point-in-time model, DQ flags |
 | [docs/PROVIDERS.md](docs/PROVIDERS.md) | provider status, selection record, **limitations** |
 | [docs/ONBOARDING.md](docs/ONBOARDING.md) | add a dataset / add a provider / daily use / Python API |
+| [docs/SIGNAL_DESIGN_GUIDE.md](docs/SIGNAL_DESIGN_GUIDE.md) | engineering contract for future strategy work: signal intent, position sizing, Backtrader execution and acceptance checks |
+| [docs/VIX_REGIME.md](docs/VIX_REGIME.md) | six independent VIX-regime candidate/SPY tests, frozen baseline, timing and data limitations |
+| [docs/MONTHLY_REPORTING.md](docs/MONTHLY_REPORTING.md) | monthly refresh/report command, archived runs and final-export integration requirements |
 
 Layout: `config/` (providers, reference, catalog) · `src/macrodb/` (schema.sql, providers/, ingest, silver, access,
 reports, cli) · `tests/` · `data/` (gitignored: DuckDB, raw archive, Parquet, reports).
+
+## Monthly market-regime report
+
+Run `./monthly-report` from this folder. It selects the local environment,
+refreshes actual research inputs, computes the current assessment and historical
+ETF comparison, and publishes `research/market_regime/monthly_runs/latest.pdf`
+after validation. Current reviewed coverage is partial: 23/38 fund lines; FX
+and index gaps remain explicit. Use `./monthly-report --check` for setup checks.
+See [tomorrow's handoff](docs/TOMORROW_HANDOFF.md) and [monthly operations](docs/MONTHLY_REPORTING.md).
 
 ## Deliverable map
 
@@ -102,3 +114,26 @@ PYTHONPATH=src:. python3 -m research.equity_treasury
 Appendix A's eight sources were audited; see [source status and refresh commands](docs/SYSTEMATIC_TRADING_SOURCES.md).
 OECD US composite leading indicators are connected and loaded. Kenneth French monthly factor mappings and
 an adapter are available but disabled pending a successful download from this environment.
+
+## Reusable signal evaluation and portfolio simulation
+
+`src/signal_backtest/` is a separate downstream package governed by
+[the signal design guide](docs/SIGNAL_DESIGN_GUIDE.md). It provides point-in-time
+snapshots, validated rules, signal-only forward labels, all-asset fixed sizing,
+optional Backtrader execution, guarded performance metrics and frozen run provenance.
+Existing studies and their frozen artifacts are unchanged.
+
+```bash
+python3 -m pip install -e '.[dev,backtest]'  # Backtrader pinned; core macrodb does not require it
+python3 -m signal_backtest --mode signal --out data/backtests/demo-signal
+python3 -m signal_backtest --out data/backtests/demo-portfolio
+python3 -m signal_backtest --signal-mode incremental --out data/backtests/demo-incremental
+```
+
+These offline examples demonstrate correctness, not profitability; each run needs
+a new output directory. Start with the
+[signal profitability user guide](docs/SIGNAL_PROFITABILITY_USER_GUIDE.md) for
+running your own rule and interpreting its signal and net portfolio reports.
+[Engineering/API details](docs/SIGNAL_BACKTESTING.md)
+cover timing, sizing, order lifecycles, metric definitions and an explicitly
+reconstructed local-MacroDB option.

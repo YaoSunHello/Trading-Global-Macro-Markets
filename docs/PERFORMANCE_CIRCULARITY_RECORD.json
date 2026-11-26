@@ -1,0 +1,23 @@
+{
+  "version": "owner-directed-convention-v1.3-2026-11-25",
+  "status": "owner_directed_research_classification_NOT_investment_approval",
+  "basis": "Researcher identity/source-family clarification before inspection of empirical rankings; detector v1.2 untouched.",
+  "primary_uses": "Accepted base labels only. Exclusion comparisons never select, replace or reorder primary rankings.",
+  "source_definition_checked": "g_cycdef uses XLY.close / XLP.close, not the London SXLY / SXLP funds.",
+  "exclusions": {
+    "ETF01": {"classification": "direct", "sources": ["SPX.close"], "qualification": "S&P 500 source-family overlap"},
+    "ETF08": {"classification": "proxy_direct", "sources": ["IXIC.close"], "qualification": "Nasdaq-100 versus Nasdaq Composite; different indices"},
+    "ETF21": {"classification": "direct", "sources": ["g_cycdef"], "qualification": "Same consumer-staples Select Sector index as XLP; exclude both cyclical/defensive legs"},
+    "ETF22": {"classification": "direct", "sources": ["g_cycdef"], "qualification": "Same consumer-discretionary Select Sector index as XLY; exclude both cyclical/defensive legs"},
+    "ETF26": {"classification": "proxy_direct", "sources": ["US.TREASURY.CMT.10Y"], "qualification": "7-10 year fund versus 10Y rates-volatility proxy only"},
+    "ETF27": {"classification": "proxy_direct", "sources": ["US.TREASURY.CMT.10Y"], "qualification": "20+ year fund versus 10Y rates-volatility proxy"},
+    "ETF34": {"classification": "proxy_direct", "sources": ["US.CREDIT.BAA10Y.SPREAD"], "qualification": "Broad investment-grade fund versus BAA spread proxy"},
+    "ETF36": {"classification": "proxy_direct", "sources": ["US.CREDIT.BAA10Y.SPREAD"], "qualification": "High-yield fund versus BAA spread proxy; HY OAS is context, not a detector input"}
+  },
+  "indirect_not_excluded": {
+    "ETF28": "TIPS returns are not the 5Y breakeven rate; do not call this a direct own-input exclusion.",
+    "other_ids": "Indirect source relationships; no exact input price overlap."
+  },
+  "label_for_outputs": "Owner-directed source-family sensitivity; not an own-fund price-input exclusion and never a primary rank filter.",
+  "investment_approval": false
+}

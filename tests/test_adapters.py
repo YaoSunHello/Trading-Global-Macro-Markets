@@ -28,6 +28,18 @@ def test_ecb_rejects_non_csv():
         EcbAdapter.parse(b"<html>nope</html>", req("ecb"))
 
 
+def test_ecb_empty_csv_window_is_archived_without_observations(http):
+    http.on("data-api.ecb.europa.eu", lambda p: (200, b"", "text/csv"))
+    result = EcbAdapter(http, {}).fetch(req("ecb"), since=date(2026, 10, 20))
+    assert len(result.pages) == 1
+    assert result.pages[0].observations == []
+    assert result.warnings == ["ECB returned empty CSV (no data for window)"]
+    http.routes.clear()
+    http.on("data-api.ecb.europa.eu", lambda p: (200, b"", "text/html"))
+    with pytest.raises(ProviderError):
+        EcbAdapter(http, {}).fetch(req("ecb"))
+
+
 def test_fred_parse_vintages_and_error_payload():
     body = json.dumps({"count": 2, "observations": [
         {"realtime_start": "2024-02-02", "realtime_end": "2024-03-07", "date": "2024-01-01", "value": "3.7"},
@@ -73,6 +85,18 @@ def test_yahoo_parse_preserves_decimal_text_and_exchange_date():
     assert by["volume"].value_num == 123456
 
 
+def test_yahoo_historical_midnight_uses_iana_dst_not_current_offset():
+    from datetime import datetime, timezone
+    stamps = [int(datetime(2024, 7, 5, 4, tzinfo=timezone.utc).timestamp()),
+              int(datetime(2024, 1, 5, 5, tzinfo=timezone.utc).timestamp())]
+    body = json.loads(yahoo_json([(t, 1, 2, .5, 1.5, 100) for t in stamps]))
+    body["chart"]["result"][0]["meta"].update(
+        exchangeTimezoneName="America/New_York", gmtoffset=-18000)
+    obs = YahooAdapter.parse(json.dumps(body).encode(), req("yahoo", fields=["close"]))
+    assert [o.observation_date for o in obs] == [date(2024, 7, 5), date(2024, 1, 5)]
+    assert obs[0].source_attrs["exchange_timezone"] == "America/New_York"
+
+
 def test_stooq_html_challenge_fails_loudly():
     with pytest.raises(ProviderError, match="HTML"):
         StooqAdapter.parse(b"<!DOCTYPE html><html>challenge</html>", req("stooq", fields=["close"]))
@@ -84,7 +108,7 @@ def test_stooq_csv_parse():
 
 
 def test_registry_loads_adapters_from_config(registry):
-    assert set(registry.ids()) == {"fred", "ecb", "treasury", "yahoo", "stooq", "fomc", "oecd", "french"}
+    assert set(registry.ids()) == {"fred", "ecb", "treasury", "yahoo", "stooq", "fomc", "oecd", "french", "etoro"}
     assert registry.ids(enabled_only=True) == ["fred", "ecb", "treasury", "fomc", "oecd"]
     assert isinstance(registry.get("ecb"), EcbAdapter)
     with pytest.raises(ProviderError):

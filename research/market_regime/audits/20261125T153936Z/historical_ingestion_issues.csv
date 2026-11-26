@@ -1,0 +1,93 @@
+batch_id,provider_id,source_series_id,status,rows_fetched,rows_new,error,warnings,started_at,finished_at,batch_status
+20261119T095536-e88d8fc1,fred,DFEDTAR,empty,0,0,,"[""No observations in window: series history has ended""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DFII10,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DFII5,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DGS10,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DGS2,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DGS5,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,DTB3,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,T10YIE,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,T5YIE,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095536-e88d8fc1,fred,T5YIFR,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36.000000,2026-11-19 09:56:22.000000,ok
+20261119T095433-307269df,fred,DFEDTAR,empty,0,0,,"[""No observations in window: series history has ended""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DFII10,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DFII5,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DGS10,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DGS2,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DGS5,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,DTB3,ok,21,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,T10YIE,ok,22,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,T5YIE,ok,22,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095433-307269df,fred,T5YIFR,ok,22,6,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:54:33.000000,2026-11-19 09:55:19.000000,partial
+20261119T095233-65d5b369,fred,CPIAUCSL,error,0,0,"ProviderError: giving up on https://api.stlouisfed.org/fred/series/observations: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=CPIAUCSL&file_type=json&limit=100000&offset=0&observation_start=2026-10-01&realtime_start=1776-07-04&realtime_end=9999-12-31&api_key=c4250034e583bd83e6ee413f16f5b459 (Caused by NameResolutionError(""<urllib3.connection.HTTPSConnection object at 0x10c3f6ad0>: Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)""))",[],2026-11-19 09:52:33.000000,,running
+20261119T095233-65d5b369,fred,CPILFESL,error,0,0,"ProviderError: giving up on https://api.stlouisfed.org/fred/series/observations: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=CPILFESL&file_type=json&limit=100000&offset=0&observation_start=2026-10-01&realtime_start=1776-07-04&realtime_end=9999-12-31&api_key=c4250034e583bd83e6ee413f16f5b459 (Caused by NameResolutionError(""<urllib3.connection.HTTPSConnection object at 0x10c3b39d0>: Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)""))",[],2026-11-19 09:52:33.000000,,running
+20261119T095233-65d5b369,fred,DFEDTAR,empty,0,0,,"[""No observations in window: series history has ended""]",2026-11-19 09:52:33.000000,,running
+20261119T095233-65d5b369,fred,DFEDTARL,error,0,0,"ProviderError: giving up on https://api.stlouisfed.org/fred/series/observations: HTTPSConnectionPool(host='api.stlouisfed.org', port=443): Max retries exceeded with url: /fred/series/observations?series_id=DFEDTARL&file_type=json&limit=100000&offset=0&observation_start=2026-10-20&api_key=c4250034e583bd83e6ee413f16f5b459 (Caused by NameResolutionError(""<urllib3.connection.HTTPSConnection object at 0x10c3b2710>: Failed to resolve 'api.stlouisfed.org' ([Errno 8] nodename nor servname provided, or not known)""))",[],2026-11-19 09:52:33.000000,,running
+estimate-20261111T152743-f3258cd8,fred,CPILFESL,ok,1,1,,"[""ESTIMATED: not an official release""]",2026-11-11 15:27:43.453779,2026-11-11 15:27:43.453779,ok
+estimate-20261111T152743-355064d1,fred,CPIAUCSL,ok,1,1,,"[""ESTIMATED: not an official release""]",2026-11-11 15:27:43.062387,2026-11-11 15:27:43.062387,ok
+20261111T123918-f1596693,fred,DFEDTAR,empty,0,0,,"[""No observations in window: series history has ended""]",2026-11-11 12:39:18.000000,2026-11-11 12:39:22.000000,ok
+20261111T102139-b1ceb007,fred,DFII10,ok,6223,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,DFII5,ok,6223,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,DGS10,ok,16920,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,DGS2,ok,13160,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,DGS5,ok,16920,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,DTB3,ok,19006,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,T10YIE,ok,6224,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,T5YIE,ok,6224,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261111T102139-b1ceb007,fred,T5YIFR,ok,6224,1,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-11 10:21:39.000000,2026-11-11 10:22:04.000000,ok
+20261110T135832-b8eb5f37,fred,DFII10,ok,6222,6222,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,DFII5,ok,6222,6222,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,DGS10,ok,16919,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,DGS2,ok,13159,13159,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,DGS5,ok,16919,16919,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,DTB3,ok,19005,19005,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,T10YIE,ok,6223,6223,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,T5YIE,ok,6223,6223,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,fred,T5YIFR,ok,6223,6223,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T135832-b8eb5f37,yahoo,TLT,error,0,0,"InternalException: INTERNAL Error: Attempted to access index 0 within vector of size 0
+
+Stack Trace:
+
+0        _ZN6duckdb9Exception6ToJSONENS_13ExceptionTypeERKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE + 48
+1        _ZN6duckdb17InternalExceptionC1ERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE + 32
+2        _ZN6duckdb18BindExplicitSchemaENS_10unique_ptrINS_15MapFunctionDataENSt3__114default_deleteIS1_EELb1EEEP7_objectRNS_6vectorINS_11LogicalTypeELb1ENS2_9allocatorIS9_EEEERNS8_INS2_12basic_stringIcNS2_11char_traitsIcEENSA_IcEEEELb1ENSA_ISI_EEEE + 9164
+3        _ZN6duckdb13JSONFunctions25GetReadNDJSONAutoFunctionEv + 3740
+4        _ZN6duckdb20StatisticsPropagator20TryExecuteAggregatesERNS_16LogicalAggregateERNS_10unique_ptrINS_15LogicalOperatorENSt3__114default_deleteIS4_EELb1EEE + 3040
+5        _ZN6duckdb20StatisticsPropagator19PropagateStatisticsERNS_16LogicalAggregateERNS_10unique_ptrINS_15LogicalOperatorENSt3__114default_deleteIS4_EELb1EEE + 936
+6        _ZN6duckdb20StatisticsPropagator19PropagateStatisticsERNS_15LogicalOperatorERNS_10unique_ptrIS1_NSt3__114default_deleteIS1_EELb1EEE + 160
+7        _ZN6duckdb20StatisticsPropagator19PropagateStatisticsERNS_17LogicalProjectionERNS_10unique_ptrINS_15LogicalOperatorENSt3__114default_deleteIS4_EELb1EEE + 68
+8        _ZN6duckdb20StatisticsPropagator19PropagateStatisticsERNS_15LogicalOperatorERNS_10unique_ptrIS1_NSt3__114default_deleteIS1_EELb1EEE + 544
+9        _ZN6duckdb20SumRewriterOptimizer12VisitReplaceERNS_24BoundColumnRefExpressionEPNS_10unique_ptrINS_10ExpressionENSt3__114default_deleteIS4_EELb1EEE + 90324
+10       _ZN6duckdb9Optimizer12RunOptimizerENS_13OptimizerTypeERKNSt3__18functionIFvvEEE + 156
+11       _ZN6duckdb9Optimizer20RunBuiltInOptimizersEv + 2140
+12       _ZN6duckdb9Optimizer8OptimizeENS_10unique_ptrINS_15LogicalOperatorENSt3__114default_deleteIS2_EELb1EEE + 252
+13       _ZN6duckdb13ClientContext31CreatePreparedStatementInternalERNS_17ClientContextLockERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_10unique_ptrINS_12SQLStatementENS3_14default_deleteISD_EELb1EEENS_22PendingQueryParametersE + 972
+14       _ZN6duckdb13ClientContext23CreatePreparedStatementERNS_17ClientContextLockERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_10unique_ptrINS_12SQLStatementENS3_14default_deleteISD_EELb1EEENS_22PendingQueryParametersENS_21PreparedStatementModeE + 1048
+15       _ZN6duckdb13ClientContext24PendingStatementInternalERNS_17ClientContextLockERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_10unique_ptrINS_12SQLStatementENS3_14default_deleteISD_EELb1EEERKNS_22PendingQueryParametersE + 128
+16       _ZN6duckdb13ClientContext35PendingStatementOrPreparedStatementERNS_17ClientContextLockERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_10unique_ptrINS_12SQLStatementENS3_14default_deleteISD_EELb1EEERNS_10shared_ptrINS_21PreparedStatementDataELb1EEERKNS_22PendingQueryParametersE + 276
+17       _ZN6duckdb13ClientContext43PendingStatementOrPreparedStatementInternalERNS_17ClientContextLockERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_10unique_ptrINS_12SQLStatementENS3_14default_deleteISD_EELb1EEERNS_10shared_ptrINS_21PreparedStatementDataELb1EEERKNS_22PendingQueryParametersE + 2004
+18       _ZN6duckdb13ClientContext20PendingQueryInternalERNS_17ClientContextLockENS_10unique_ptrINS_12SQLStatementENSt3__114default_deleteIS4_EELb1EEERKNS_22PendingQueryParametersEb + 132
+19       _ZN6duckdb13ClientContext12PendingQueryENS_10unique_ptrINS_12SQLStatementENSt3__114default_deleteIS2_EELb1EEERNS3_13unordered_mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_18BoundParameterDataENS_33CaseInsensitiveStringHashFunctionENS_29CaseInsensitiveStringEqualityENSB_INS3_4pairIKSD_SE_EEEEEENS_15QueryParametersE + 220
+20       _ZN6duckdb10Connection12PendingQueryENS_10unique_ptrINS_12SQLStatementENSt3__114default_deleteIS2_EELb1EEERNS3_13unordered_mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENS_18BoundParameterDataENS_33CaseInsensitiveStringHashFunctionENS_29CaseInsensitiveStringEqualityENSB_INS3_4pairIKSD_SE_EEEEEENS_15QueryParametersE + 72
+21       _ZN6duckdb18DuckDBPyConnection25PrepareAndExecuteInternalENS_10unique_ptrINS_12SQLStatementENSt3__114default_deleteIS2_EELb1EEEN8pybind116objectE + 172
+22       _ZN6duckdb18DuckDBPyConnection7ExecuteERKN8pybind116objectES2_ + 268
+23       _ZN6duckdb18DuckDBPyConnection12GetArrowTypeERKN8pybind116handleE + 49996
+24       _ZN6duckdb18DuckDBPyConnection12GetArrowTypeERKN8pybind116handleE + 49132
+25       _ZN6duckdb18DuckDBPyConnection12GetArrowTypeERKN8pybind116handleE + 49020
+26       _ZN8pybind1117error_already_set23m_fetched_error_deleterEPNS_6detail25error_fetch_and_normalizeE + 34164
+27       cfunction_vectorcall_FASTCALL_KEYWORDS + 88
+28       _PyEval_EvalFrameDefault + 41892
+29       PyEval_EvalCode + 132
+30       builtin_exec + 396
+31       cfunction_vectorcall_FASTCALL_KEYWORDS + 88
+32       _PyEval_EvalFrameDefault + 41892
+33       pymain_run_module + 196
+34       Py_RunMain + 768
+35       pymain_main + 508
+36       Py_BytesMain + 40
+37       start + 6992
+
+This error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.
+For more information, see https://duckdb.org/docs/stable/dev/internal_errors",[],2026-11-10 13:58:32.000000,2026-11-10 13:58:53.000000,partial
+20261110T133134-757fee6a,fred,DGS10,ok,16919,16919,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-10 13:31:34.000000,2026-11-10 13:31:38.000000,ok
+20261110T133113-28c44c98,fred,DGS10,error,0,0,"ProviderError: FRED HTTP 400 for DGS10: b'{""error_code"":400,""error_message"":""Bad Request.  There are 5147 vintage dates in the specified real-time period: 1776-07-04 to 9999-12-31.  This exceeds the maximum number of vintage dates allowed for'",[],2026-11-10 13:31:13.000000,2026-11-10 13:31:18.000000,partial

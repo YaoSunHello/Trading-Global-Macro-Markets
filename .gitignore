@@ -4,5 +4,18 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .env
+.venv-monthly/
 .DS_Store
 *.epub
+
+# Generated research archives and local rendering scratch files
+/tmp/
+/output/
+/research/market_regime/runs/
+/research/market_regime/actual_runs/
+/research/market_regime/performance_runs/
+/research/market_regime/monthly_runs/
+/research/market_regime/acquisition/
+/research/market_regime/actual_acquisition/
+/research/market_regime/live_snapshots/
+/research/vix_regime/runs/

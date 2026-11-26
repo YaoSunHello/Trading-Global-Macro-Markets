@@ -1,5 +1,18 @@
 # Provider registry. Add a provider: write an adapter (subclass ProviderAdapter) and add an entry here.
 providers:
+  - provider_id: etoro
+    name: eToro public Market Data API daily candles
+    adapter: macrodb.providers.etoro.EtoroAdapter
+    base_url: https://public-api.etoro.com/api/v1/market-data
+    auth_type: api_key
+    auth_env_var: ETORO_API_KEY
+    user_key_env_var: ETORO_USER_KEY
+    rate_limit_per_min: 100
+    has_vintages: false
+    enabled: false
+    licence_note: Owner-authorised personal research; API storage and redistribution terms unverified.
+    limitations: Latest 1000 daily bars only. Raw responses archived; Bronze appends and Silver merges full saved history. Adjustment and roll basis unverified; price-only, never funded Sharpe.
+
   - provider_id: fred
     name: FRED / ALFRED (Federal Reserve Bank of St. Louis)
     adapter: macrodb.providers.fred.FredAdapter

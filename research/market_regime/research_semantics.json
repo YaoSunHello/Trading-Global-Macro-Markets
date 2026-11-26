@@ -1,0 +1,23 @@
+{
+  "specification": "1.2",
+  "semantics_record": "1.2-S1",
+  "coordination": "Research-counterpart consultation before feature/label inspection; not human M5 label acceptance",
+  "consultation_agent": "market-research-coordination",
+  "resolution": "No remaining blocking model choices; owner-approved v1.2 parameters unchanged",
+  "agreements": {
+    "native_windows": "Compute on valid original observations, then availability-as-of align. Ratios intersect source dates without carrying a leg.",
+    "G63": "Count changed live-contributor identity tuples, including membership changes, once per XNYS session. Equal numeric scores are not deduplicated. Retain prior G history across undefined label periods and export the oldest date in each window.",
+    "staleness": "XNYS index of decision date minus left-search of usable_ts ET date; stale strictly above 5 sessions, or 12 for Brent. Monday 18:00 is age 1 at Tuesday open.",
+    "nulls": "Source-holiday nulls are nonpublication; other explicit nulls invalidate. Brent uses fixed central US_BANK union UK_BANK (England/Wales). Calendar is fixed and hashed before labels; report unexplained nulls, never tune to their label effect.",
+    "PIT": "Recompute on vintage-valid histories by effective usable_ts. Genuine PIT never moved earlier. Brent seven-day floor applies even with real vintages.",
+    "date_only": "Identify date-only releases from availability_basis=vintage and missing published_at, not from a midnight timestamp alone. Use next ET midnight after vintage date conservatively; real published_at timestamps stay as given, with any later spec floor.",
+    "fed_hiking": "Specific 63 XNYS-session convention overrides general native windows for this context-only attribute; SINGLE through 2008-12-15 then UPPER.",
+    "forbidden_inputs": "Raw yield levels and slopes are context, but the approved 10Y-change realized-volatility stress member is permitted. Removing raw context from the aligned score panel must not change labels.",
+    "restatement": "Use close, not adj_close. Residual split restatement remains disclosed.",
+    "missing_context": "Report absent or short context explicitly; no replacement label inputs and no reconstruction of revised macro history.",
+    "archive_initialization": "Research counterpart explicitly confirmed on follow-up: a first backfilled curve released in April 2011 can initialize native Brent trend/z immediately, but no feature or label may precede that release. A suggested 504-release-event warmup was explicitly retracted as inconsistent with native observation windows. Later vintages recompute current features, not past emitted labels.",
+    "coverage_cost": "Strict genuine Brent vintages imply label start no earlier than 2011-04-07, not the originally expected 2005 date. No 2008 labels or reconstruction sensitivity without a new approved specification."
+  },
+  "performance_viewed": false,
+  "labels_reviewed": false
+}

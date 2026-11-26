@@ -81,6 +81,52 @@ CREATE TABLE IF NOT EXISTS ref_provider_series (       -- provider-specific mapp
     PRIMARY KEY (provider_id, source_series_id, field_id)
 );
 
+-- Extensible instrument classification / membership / identifiers (long format: new reference data = new rows,
+-- never a new table shape). Entities live in ref_instrument; facts about them live here.
+CREATE TABLE IF NOT EXISTS ref_attribute (            -- registry of attribute types
+    attribute_id    VARCHAR PRIMARY KEY,            -- gics_sector, gics_sub_industry, index_membership, symbol_yahoo ...
+    scheme          VARCHAR,                        -- GICS, INDEX, SYMBOL ... (grouping)
+    description     VARCHAR,
+    value_type      VARCHAR NOT NULL DEFAULT 'text' -- text | number
+);
+
+CREATE TABLE IF NOT EXISTS ref_instrument_attribute (
+    instrument_id   VARCHAR NOT NULL REFERENCES ref_instrument(instrument_id),
+    attribute_id    VARCHAR NOT NULL REFERENCES ref_attribute(attribute_id),
+    as_of_date      DATE    NOT NULL,               -- date the source snapshot describes
+    source          VARCHAR NOT NULL,               -- e.g. wikipedia_sp500_md
+    value           VARCHAR NOT NULL,               -- text form (always set)
+    value_num       DOUBLE,                         -- numeric form for value_type = number (e.g. index weight)
+    PRIMARY KEY (instrument_id, attribute_id, as_of_date, source)
+);
+CREATE INDEX IF NOT EXISTS idx_instr_attr ON ref_instrument_attribute(attribute_id, value);
+
+-- Convenience pivot: LATEST snapshot per attribute (so a newer snapshot supersedes an older one).
+CREATE OR REPLACE VIEW v_instrument_gics AS
+WITH latest AS (
+    SELECT *, row_number() OVER (PARTITION BY instrument_id, attribute_id ORDER BY as_of_date DESC, source) AS rn
+    FROM ref_instrument_attribute
+)
+SELECT i.instrument_id, i.name,
+       max(l.value) FILTER (WHERE l.attribute_id = 'gics_sector')        AS gics_sector,
+       max(l.value) FILTER (WHERE l.attribute_id = 'gics_sub_industry')  AS gics_sub_industry,
+       max(l.value) FILTER (WHERE l.attribute_id = 'index_membership')   AS index_membership,
+       max(l.value) FILTER (WHERE l.attribute_id = 'symbol_yahoo')       AS symbol_yahoo,
+       max(l.as_of_date)                                                 AS as_of_date
+FROM ref_instrument i JOIN latest l ON l.instrument_id = i.instrument_id AND l.rn = 1
+GROUP BY i.instrument_id, i.name;
+
+-- Calendars: one row per (calendar, date) INCLUDING weekends, so a missing price can be told from a holiday.
+CREATE TABLE IF NOT EXISTS ref_calendar (
+    calendar_id      VARCHAR NOT NULL,              -- US_BANK, UK_BANK, EU_TARGET, US_NYSE ...
+    cal_date         DATE    NOT NULL,
+    is_business_day  BOOLEAN NOT NULL,              -- FALSE on weekends and holidays
+    is_weekend       BOOLEAN NOT NULL,
+    holiday_name     VARCHAR,                       -- NULL when not a holiday
+    source           VARCHAR NOT NULL,              -- e.g. python-holidays 0.109
+    PRIMARY KEY (calendar_id, cal_date)
+);
+
 ------------------------------------------------------------------ provenance
 CREATE SEQUENCE IF NOT EXISTS seq_response START 1;
 CREATE SEQUENCE IF NOT EXISTS seq_bronze   START 1;

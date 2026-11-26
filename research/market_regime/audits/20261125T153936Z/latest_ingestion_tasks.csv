@@ -1,0 +1,31 @@
+batch_id,provider_id,source_series_id,status,rows_fetched,rows_new,error,warnings,started_at,finished_at,batch_status
+20261123T154528-dd1d9ac3,yahoo,IEF,ok,36720,30581,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,SPY,ok,51078,7151,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,XAR,ok,22860,22860,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,XLP,ok,42138,40844,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,XLV,ok,42138,40798,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,XLY,ok,42138,40836,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,XOP,ok,30828,30828,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,^VIX,ok,9625,9625,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261123T154528-dd1d9ac3,yahoo,^VIX3M,ok,5122,5122,,[],2026-11-23 15:45:28,2026-11-23 15:45:44,ok
+20261119T095536-e88d8fc1,fred,CPIAUCSL,ok,1,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,CPILFESL,ok,1,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DFEDTAR,empty,0,0,,"[""No observations in window: series history has ended""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DFEDTARL,ok,30,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DFEDTARU,ok,30,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DFII10,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DFII5,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DGS10,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DGS2,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DGS5,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,DTB3,ok,21,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,FEDFUNDS,ok,1,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,T10YIE,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,T5YIE,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,fred,T5YIFR,ok,22,0,,"[""FRED: too many vintage dates; stored current values only, no vintage history (point-in-time unavailable for this series)""]",2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,GOVT,ok,44,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,TLT,ok,44,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,XLB,ok,44,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,XLI,ok,44,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,XLU,ok,44,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok
+20261119T095536-e88d8fc1,yahoo,^GSPC,ok,110,0,,[],2026-11-19 09:55:36,2026-11-19 09:56:22,ok

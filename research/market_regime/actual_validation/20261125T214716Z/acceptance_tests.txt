@@ -1,0 +1,70 @@
+..........F............................................................. [ 67%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+_ test_one_page_pdf_includes_38_exposures_and_within_page_bounds[ASOF_ASSESSMENT] _
+
+tmp_path = PosixPath('/private/var/folders/7_/hqzjsqwj5lgdly3trwr5zzkr0000gn/T/pytest-of-yaosun/pytest-51/test_one_page_pdf_includes_38_0')
+live_status = 'ASOF_ASSESSMENT'
+
+    @pytest.mark.parametrize("live_status", ["ASOF_ASSESSMENT", "CURRENT_UNAVAILABLE"])
+    def test_one_page_pdf_includes_38_exposures_and_within_page_bounds(tmp_path, live_status):
+        fitz = pytest.importorskip("pymupdf")
+        fitz.TOOLS.set_small_glyph_heights(True)
+        from research.market_regime.spec import REGIMES
+        dates = pd.bdate_range("2011-04-07", periods=6)
+        labels = pd.DataFrame({"regime": list(REGIMES[1:]) + ["UNDEFINED"],
+                               "stressed": [False, True, False, True, False, None],
+                               "valid": [True] * 5 + [False]}, index=dates)
+        identities = pd.DataFrame({"instrument_id": [f"TEST_{i:02}" for i in range(38)],
+                                   "display_label": [f"Example long developed-market exposure {i}" for i in range(38)],
+                                   "ticker": [f"T{i}" for i in range(38)], "asset_class": ["Equity"] * 19 + ["Bond"] * 19,
+                                   "currency": ["USD"] * 23 + ["GBP"] * 15})
+        metrics = pd.DataFrame([{"instrument_id": key, "sample": "own_life", "overlay": "all", "variant": "base",
+                                 "regime": r, "sharpe": .5, "annualized_volatility": .15, "sufficient": True}
+                                for key in identities.instrument_id[:23] for r in REGIMES[1:]])
+        current = {"status": live_status, "regime": "GOLDILOCKS", "stressed": False,
+                   "as_of_utc": "2026-11-25T21:00:00+00:00", "G": 1., "I": -1., "S": .5,
+                   "persisted_state_start": "2026-11-20", "last_valid_dated_regime": "GOLDILOCKS",
+                   "last_valid_date": "2026-11-24"}
+        if live_status == "CURRENT_UNAVAILABLE":
+            current.update(G=np.nan, I=np.nan, S=np.nan, stressed=None)
+        path = tmp_path / "report.pdf"
+        top = identities.iloc[:5].assign(sharpe=.5, n_unique_label_sessions=300, n_episodes=5)
+        bottom = identities.iloc[-5:].assign(sharpe=.1, n_unique_label_sessions=300, n_episodes=5)
+        write_one_page(path, labels, metrics, identities, current, top, bottom)
+        with fitz.open(path) as pdf:
+            assert len(pdf) == 1
+            assert pdf[0].rect.width > pdf[0].rect.height
+            text = pdf[0].get_text()
+            assert all(name in text for name in identities.display_label)
+            assert "Rule-based timeline, not clustering" in text
+            assert "FX pending" in text
+            if live_status == "CURRENT_UNAVAILABLE":
+                assert "G=N/A" in text
+                assert "As-of regime:" not in text
+            spans = [span for block in pdf[0].get_text("dict")["blocks"] if "lines" in block
+                     for line in block["lines"] for span in line["spans"]]
+            title = next(fitz.Rect(s["bbox"]) for s in spans if s["text"] ==
+                         "OWN-LIFE USD EXCESS RETURNS | CONDITIONAL SHARPE")
+            headers = [fitz.Rect(s["bbox"]) for s in spans if s["text"] in {
+                "Goldilocks", "Overheating", "Stagflation", "Early", "Late", "recession"}
+                and s["bbox"][0] > .30 * pdf[0].rect.width and s["bbox"][1] > .35 * pdf[0].rect.height]
+            assert all(not title.intersects(box) for box in headers)
+            rows = [fitz.Rect(s["bbox"]) for s in spans if s["text"] in set(identities.display_label)
+                    and s["bbox"][2] < .8 * pdf[0].rect.width]
+            rows.sort(key=lambda box: box.y0)
+            assert all(not a.intersects(b) for a, b in zip(rows, rows[1:]))
+            if live_status == "ASOF_ASSESSMENT":
+                last = next(fitz.Rect(s["bbox"]) for s in spans if s["text"] == identities.display_label.iloc[-1]
+                            and s["bbox"][0] > .8 * pdf[0].rect.width)
+                note = next(fitz.Rect(s["bbox"]) for s in spans if s["text"] ==
+                            "Not short trades or investment advice.")
+>               assert not last.intersects(note)
+E               assert not True
+E                +  where True = intersects(Rect(1377.330078125, 987.3165893554688, 1571.0301513671875, 997.3165893554688))
+E                +    where intersects = Rect(1377.330078125, 982.4382934570312, 1657.9669189453125, 993.4382934570312).intersects
+
+tests/test_market_actual_report.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_market_actual_report.py::test_one_page_pdf_includes_38_exposures_and_within_page_bounds[ASOF_ASSESSMENT]
+1 failed, 106 passed in 16.59s

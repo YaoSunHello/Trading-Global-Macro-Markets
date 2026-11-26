@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SYNTHETIC_ONLY",
+  "synthetic_run": "research/market_regime/performance_runs/20261125T202014Z-5f887a9b",
+  "manifest_sha256": "a4eeb548387195c93f46dc2d053f083403101d165618ac2da53c9ace71757ecd",
+  "artifacts_verified": 67,
+  "replay": "separate process, sealed code and input Parquets, full 2000-draw bootstrap, both execution lags",
+  "metrics_byte_identical": true,
+  "metrics_sha256": "17c182a2358646e3486c9d47535d084cb16d922d3399876cd4ee645b53246d32",
+  "decision_before_native_start": true,
+  "execution_at_or_before_native_start": true,
+  "risk_free_release_strictly_before_native_start": true,
+  "unique_session_minimum_verified": true,
+  "no_spot_or_price_rankings": true,
+  "real_instruments_analyzed": 0,
+  "original_diagnostic_artifacts_verified": 90,
+  "original_diagnostic_manifest_sha256": "69933d42eb7dcba3382bdddcf96174786be4a0ffd78c2392866347d9ca55d9d7",
+  "original_detector_sources_unchanged": {
+    "spec.py": true,
+    "data.py": true,
+    "marketregime.py": true,
+    "run.py": true
+  },
+  "superseded_synthetic_metrics_identical": true
+}

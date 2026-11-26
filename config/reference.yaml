@@ -13,6 +13,9 @@ units:
   - {unit_id: index, name: Index level, dimension: index, to_base_factor: 1.0}
   - {unit_id: index_points, name: Index points, dimension: index_points, to_base_factor: 1.0}
   - {unit_id: usd, name: US dollars, dimension: usd, to_base_factor: 1.0}
+  - {unit_id: eur, name: Euros, dimension: eur, to_base_factor: 1.0}
+  - {unit_id: gbp, name: Pounds sterling, dimension: gbp, to_base_factor: 1.0}
+  - {unit_id: gbp_pence, name: Pence sterling, dimension: gbp, to_base_factor: 0.01}
   - {unit_id: usd_mn, name: US dollars (millions), dimension: usd, to_base_factor: 1000000.0}
   - {unit_id: usd_bn, name: US dollars (billions), dimension: usd, to_base_factor: 1000000000.0}
   - {unit_id: persons, name: Persons, dimension: persons, to_base_factor: 1.0}

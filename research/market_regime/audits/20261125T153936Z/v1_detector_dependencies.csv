@@ -1,0 +1,13 @@
+tier,source_series_id,catalog_series_ids,database_series_ids,status
+tier1,^IXIC,,,missing
+tier1,DCOILBRENTEU,,,missing
+tier1,BAA10Y,,,missing
+tier1_optional_growth_block,HG=F,,,missing
+tier1_optional_growth_block,GC=F,,,missing
+tier1_attribute,DFEDTARU,US.FED_FUNDS.TARGET.UPPER,US.FED_FUNDS.TARGET.UPPER,present
+tier1_attribute,DFEDTAR,US.FED_FUNDS.TARGET.SINGLE,US.FED_FUNDS.TARGET.SINGLE,present
+tier2,DX-Y.NYB,,,missing
+tier2,NFCI,,,missing
+tier2,BAMLH0A0HYM2,,,missing
+tier2,DTWEXBGS,,,missing
+tier3_optional,WRESBAL,,,missing
