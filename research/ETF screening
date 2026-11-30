@@ -1155,6 +1155,8 @@ These are fundamental inputs and not methodology. They are held at generic level
 | Monitoring alert tolerances | Monitoring | Provisional assumption | Calibrate on tracking and viability history | Alerts are too noisy or too insensitive |
 | Rating anchors for 5, 3 and 1 | Structural and issuer scoring | Practitioner judgement | Review for consistency across reviewers | Ratings are not comparable |
 
+The quantitative scorecard (Part M) adds further provisional parameters, each to be calibrated on the project ETF universe: the component weights, the weights within each component, the percentile bands, the minimum peer count for percentile scoring, the tracking-error observation frequency, the high-percentile used for stressed spread, the component floors and the approval cutoff.
+
 ### L5. Research priorities
 
 **Priority 1: required before ETF scoring**
@@ -1205,3 +1207,222 @@ Each research item records how a finding replaces an assumption and creates a ne
 | Methodology version affected | The version in which the change takes effect |
 
 For example, the question of whether the 100 million pound level is an appropriate viability review threshold has the current assumption of 100 million pounds, requires European ETF closure and survival evidence, and ends with a decision to retain, change or remove the threshold in a named methodology version.
+
+## Part M: Quantitative ETF assessment and scorecard
+
+The quantitative assessment ranks ETFs only after Eligibility and Fit have been passed. The score measures the quality of implementation of an already appropriate exposure. It does not determine asset allocation, and it cannot override a hard exclusion, a failed Fit gate or an unresolved material escalation. Scores are calculated within comparable exposure segments and not across unrelated ETFs.
+
+### M1. Scoring architecture
+
+Four components are scored. Fit is not scored again, because it is already a gate and a further weight would count it twice. Fund age, AUM, ongoing charge, tracking and spreads are not each given independent major weights, because they measure related economic consequences. All weights are provisional.
+
+| Component | Weight | Purpose |
+| --- | --- | --- |
+| Implementation efficiency | 35% | How reliably and cheaply the ETF delivers its benchmark |
+| Tradability and liquidity | 25% | Ability to trade economically at the investor's size |
+| Structural quality | 20% | Quality of replication, counterparties, collateral and lending |
+| Issuer and governance | 20% | Operational and governance quality |
+| Total | 100% |  |
+
+### M2. Implementation efficiency (35%)
+
+Efficiency is the largest component because the investor has a long holding period. It has three elements.
+
+| Element | Weight within efficiency | Points of the total score |
+| --- | --- | --- |
+| Tracking difference | 50% | 17.5 |
+| Tracking consistency and tracking error | 30% | 10.5 |
+| Explicit recurring cost | 20% | 7 |
+
+For a period T, tracking difference is the annualised ETF return less the annualised benchmark return:
+
+```latex
+TD_T = R^{ann}_{ETF,T} - R^{ann}_{Benchmark,T}
+```
+
+The ETF return is the NAV total return, not the trading-price return, and the benchmark is the matching total-return series. The benchmark must match the return variant, currency, hedging treatment and relevant tax convention, as the benchmark controls already require.
+
+Three windows are used. One year is a recent diagnostic, three years is the primary score, and five years is supporting evidence. For a fund younger than three years the three-year figure is not fabricated. The record is marked as limited history, the available evidence is used with reduced confidence, and the fund-age rule does not become a second score penalty.
+
+### M3. Tracking error
+
+Active return and tracking error are defined as:
+
+```latex
+a_t = r_{ETF,t} - r_{Benchmark,t}, \qquad TE = \sigma(a_t)\sqrt{k}
+```
+
+where k is the annualisation factor for the observation frequency. For initial calibration, weekly observations are investigated as the default scoring frequency, with daily evidence retained as a diagnostic. Daily ETF and index comparisons are more exposed to different valuation times, market holidays, stale underlying prices, NAV timing and asynchronous market closes. The frequency stays provisional until tested on the actual data.
+
+Tracking error is peer-relative and segment-relative. No single threshold applies across, for example, a US large-cap equity ETF, an emerging-market ETF and an aggregate bond ETF.
+
+### M4. Explicit cost score
+
+The ongoing charge is scored relative to comparable ETFs, where lower is better. For ETF i in segment s:
+
+```latex
+OCFPercentile_{i,s} = \text{PercentileRank}\left(OCF_i \mid \text{Segment}_s\right)
+```
+
+The charge carries only 20% of the efficiency score, because its economic effect already appears in tracking difference. This applies the rule that one economic consequence enters the score once, so that an expensive fund is not penalised through the charge and again through tracking difference.
+
+### M5. Peer-relative scoring
+
+Rigid universal thresholds are avoided where possible. Once a segment has enough funds, quantitative variables are converted to within-segment percentile ranks. P is the segment percentile of ETF i. For a variable where low values are preferable:
+
+```latex
+Score_i = 100\,(1 - P_i)
+```
+
+and for a variable where high values are preferable:
+
+```latex
+Score_i = 100\,P_i
+```
+
+A 0 to 100 metric can be converted to the 1 to 5 scale:
+
+| Percentile position | Rating |
+| --- | --- |
+| Best 20% | 5 |
+| 60% to 80% | 4 |
+| 40% to 60% | 3 |
+| 20% to 40% | 2 |
+| Worst 20% | 1 |
+
+Percentile scoring is used only when the peer group is large enough, because with a handful of ETFs it gives false precision. If the number of comparable peers is below 10, calibrated absolute or qualitative anchors are used instead. The figure of 10 is provisional and is examined in the sensitivity analysis.
+
+### M6. Tradability and liquidity (25%)
+
+Average daily volume alone is not used. The score is built from three economic layers.
+
+| Layer | Weight within tradability |
+| --- | --- |
+| Secondary market | 50% |
+| Underlying liquidity | 30% |
+| Primary-market resilience | 20% |
+
+The secondary-market measures are the median bid-ask spread, a high-percentile or stressed spread, traded value and premium or discount behaviour. Spread is the dominant observable measure:
+
+```latex
+RelativeSpread_t = \frac{Ask_t - Bid_t}{(Ask_t + Bid_t)/2}
+```
+
+The median of this measure and a high percentile such as the 95th are monitored. The exact percentile stays provisional until the frequency and distribution of observations have been inspected.
+
+**Trade-size test.** For an anticipated trade of size Q:
+
+```latex
+TradeSizeRatio = \frac{Q}{MedianDailyTradedValue}
+```
+
+This is not the only liquidity test, because secondary-market volume understates the total potential liquidity. It is read together with spread, underlying-market liquidity, the authorised-participant and market-maker support, and trading-hours overlap. It supports the liquidity hard exclusion (HX-15).
+
+**Premium or discount.** It is measured as:
+
+```latex
+PremiumDiscount_t = \frac{Price_t - NAV_t}{NAV_t}
+```
+
+The median, the median absolute value, the 95th percentile of the absolute value, persistence and stressed-period behaviour are monitored. A high observation is not penalised automatically where the ETF trades while the underlying market is closed, because the monitoring framework already separates genuine liquidity deterioration from stale or non-overlapping NAV effects.
+
+### M7. Structural quality (20%)
+
+The five structural dimensions in Part F are used: replication quality, derivatives governance, counterparty and collateral quality, securities-lending quality, and hedging implementation where applicable. The score is the weighted average of applicable ratings, with not-applicable dimensions removed from both the numerator and the denominator:
+
+```latex
+StructuralScore = \frac{\sum_j w_j\, Rating_j}{\sum_j w_j}
+```
+
+Initially the applicable dimensions are equally weighted, unless empirical evidence gives a reason to change this. Critical insufficient evidence leads to escalation, and non-critical insufficient evidence is not silently replaced by a zero.
+
+### M8. Issuer and governance (20%)
+
+The issuer dimensions in Part D are used. Platform scale and operating history are supporting indicators and not direct evidence of quality, so their numeric contribution is small. The weights are provisional.
+
+| Issuer dimension | Weight |
+| --- | --- |
+| Governance and conduct | 20% |
+| Operational capability | 20% |
+| Transparency | 20% |
+| Segment implementation capability | 15% |
+| Product viability and closure record | 10% |
+| Securities-lending governance | 5% |
+| Platform commitment | 5% |
+| Operating history | 5% |
+
+### M9. Composite score and approval
+
+Each component is normalised to 0 to 100 and combined. The result is the ETF Quality Score. It measures implementation quality and is not an expected-return score.
+
+```latex
+S_i = 0.35\,E_i + 0.25\,T_i + 0.20\,S^{Struct}_i + 0.20\,I_i
+```
+
+Here E is implementation efficiency, T is tradability, S^Struct is structural quality and I is issuer and governance quality. Approval is then:
+
+```latex
+Approved_i = \mathbf{1}\left[ Eligibility_i = Pass \ \wedge\ Fit_i = Pass \ \wedge\ HX_i = 0 \ \wedge\ Escalation_i = 0 \ \wedge\ Score_i \ge S_{min} \right]
+```
+
+The approval cutoff S\_min is not set yet. Candidate cutoffs, such as 60, 65, 70 and 75, are tested against the actual ETF universe, to see what each cutoff excludes before one is chosen.
+
+**Component floors.** A very weak issuer or structure score could be hidden by strong cost and liquidity scores. To prevent this, each critical component must also reach a minimum, which is a compensability constraint:
+
+```latex
+ComponentScore_{i,j} \ge C_{min,j}
+```
+
+The floors C\_min are calibrated and not invented in advance.
+
+### M10. Missing data
+
+| Case | Treatment |
+| --- | --- |
+| NA, not applicable | Removed from the denominator, and the applicable weights are rescaled |
+| IE on a critical item | Watchlist, and the ETF cannot be approved |
+| IE on a non-critical item | The item stays missing and confidence is lowered. It is not replaced by 0 or by 3, because either choice embeds an arbitrary bias |
+
+### M11. Evidence confidence
+
+Confidence is kept separate from quality. The High, Medium or Low confidence recorded for each dimension is aggregated to an assessment-level evidence confidence. An ETF Quality Score of 86 with high evidence confidence means something very different from the same score with low evidence confidence. Low confidence can trigger escalation without implying that the ETF itself is poor.
+
+### M12. Robustness testing
+
+- **Weight sensitivity.** Vary each weight, for example by 25% relative to its initial value, renormalise, and observe rank changes.
+- **Approval-cutoff sensitivity.** Move the cutoff across a plausible range.
+- **Rank stability.** Compare alternative specifications with Spearman rank correlation. A robust model broadly preserves the strongest and weakest funds.
+- **Variable redundancy.** Inspect correlations across the ongoing charge, tracking difference, tracking error, AUM, spread, traded value, issuer scale and closure risk. Highly related variables do not all receive independent large weights.
+
+### M13. Outlier robustness
+
+ETF metrics are often highly skewed. Raw z-scores are not used blindly for AUM, traded value, spread and flows. For size-like variables the logarithm of AUM and of traded value is considered where relevant. For scoring, winsorised percentile ranks are more robust than means and standard deviations, for example by capping inputs at the 5th and 95th percentiles before normalisation. The precise treatment is set after inspecting the actual universe.
+
+### M14. Point-in-time validation
+
+When the methodology is validated for a selection date t, the score uses only what was available then:
+
+```latex
+Score_{i,t} = f\left(\text{Data available at } t,\ \text{Parameters valid at } t\right)
+```
+
+Today's AUM, charge, fund survival and benchmark methodology are never used to recreate a historical selection.
+
+### M15. What is not scored
+
+| Not scored | Reason |
+| --- | --- |
+| Historical absolute return | Not a measure of vehicle quality |
+| Sharpe and Sortino ratios | They mainly reflect the underlying exposure, not implementation quality |
+| ETF volatility and maximum drawdown | Mostly exposure characteristics |
+| Dividend yield | Not ETF quality |
+| Share price | Not ETF quality |
+| Accumulating or distributing | A suitability decision, not quality |
+| Fund domicile | A suitability, tax and structure fact, not inherently quality |
+| Physical or synthetic replication | A fact. The quality of implementation is scored, not the label |
+
+This keeps the score faithful to the question of how good the ETF is as a vehicle for the required exposure, and not which underlying investment performed best.
+
+### M16. Provisional status
+
+The component weights of 35, 25, 20 and 20, the weights within each component, the percentile bands, the minimum peer count, the tracking-error frequency, the stressed-spread percentile, the component floors and the approval cutoff are hypotheses to test on the first real ETF dataset, and are not methodology facts.
