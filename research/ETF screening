@@ -22,3 +22,1186 @@ and errors. While these studies don't encompass all possible scenarios, and
 individual cases may require additional due diligence, they offer valuable insights to
 guide investors in making better informed decisions and underscore the importance
 of thorough analysis over hasty conclusions.
+
+## Framework of ETF Screening Process, Approve ETF investable universe
+# ETF Due-Diligence Framework (Phase 1: Approved ETF Universe)
+
+Nov 30, 2026 · @Yao Sun
+
+## Part A: Investor objective and investment mandate
+
+Part A sets out the investor's mandate and translates it into the requirements the Phase 1 ETF screening must meet. Portfolio-level construction belongs to Phase 2.
+
+### A1. Investment mandate
+
+| Mandate item | Requirement |
+| --- | --- |
+| Primary objective | Long-term capital appreciation |
+| Secondary objective | Potential future cash distributions or withdrawals, starting in \[\] |
+| Investment horizon | Long term, ideally 10+ years |
+| Return objective | A long-term nominal return objective, treated as an aspiration rather than a guaranteed outcome |
+| Risk objective | A portfolio volatility objective applied at portfolio level, moderate willingness to take investment risk, and a maximum tolerable loss defined by the investor |
+| Liquidity reserve | A defined share of total capital held for emergency medical expenditure and available at short notice |
+| Investment universe | Global, publicly traded ETFs |
+| Investor domicile | UK, with GBP trading lines assumed |
+| Investment philosophy | Long-term, transparent, liquid and cost-conscious, with robust strategies preferred over short-term performance |
+| Leverage | Excluded from the core portfolio unless specifically justified |
+| Phase 1 output | Approved ETF Universe |
+
+The investor is long-horizon, cost-conscious and focused on capital appreciation, with a spending need starting in \[\] and a reserve held apart from the growth assets.
+
+### A2. Translation into ETF due-diligence requirements
+
+The objectives, horizon and constraints determine which due-diligence criteria carry the most weight.
+
+| Investor requirement | Due-diligence implication | Primary dimension | Phase |
+| --- | --- | --- | --- |
+| Long horizon (10+ years) | Prioritise net holding cost, tracking consistency, structural durability and closure risk ahead of trading cost. | Efficiency | 1 |
+| Global universe | Compare like-for-like exposures within a classification segment. Where several index families are combined, reconcile country classification, market-cap coverage and constituent overlap to prevent gaps or double counting. | Fit | 1 |
+| Publicly traded ETFs | Prefer exchange-listed funds with sufficient scale, an open creation and redemption process, a regulated fund structure (UCITS for a UK investor) and clearly defined economic exposure to the underlying portfolio. Assess counterparty, collateral and securities-lending risks explicitly where relevant. Physical versus synthetic replication is a due-diligence dimension, not a pass or fail test. | Efficiency | 1 |
+| Return objective | Do not rank ETFs on absolute past return. Return is delivered through asset-class selection (Phase 2) and the vehicle that implements it (Phase 1), so select funds that reliably capture their intended exposure with the least leakage. Use historical performance only to assess tracking quality, exposure consistency and behaviour relative to the benchmark and peers. | Fit | 1 and 2 |
+| Volatility objective | Record volatility, drawdown, beta and concentration (holdings count, Herfindahl ratio) against the segment benchmark. The objective itself is tested at portfolio level. | Fit | 1 and 2 |
+| Liquidity reserve | Maintain a separate reserve universe focused on capital stability and liquidity. The reserve may sit outside ETFs. | Tradability | 1 and 2 |
+| Moderate risk tolerance | Exclude leveraged, inverse and path-dependent products from the core. | Efficiency and Fit | 1 |
+| Capital appreciation first | Default to total-return strategies. Do not rank on distribution yield. | Fit | 1 |
+| Future cash distributions | Store accumulating and distributing share classes for every fund and decide the distribution mechanism in Phase 2. Avoid funds that write calls on nearly all holdings, which give up upside to raise yield. | Fit | 1 and 2 |
+| Transparent, liquid, cost-efficient | Require a published index methodology and prefer daily holdings disclosure. Measure bid-ask spread, average daily traded value and tracking difference. | All three | 1 |
+| Robust over performance-chasing | Exposure consistency over time (credit, duration, sector, style) carries more weight than returns. | Fit | 1 |
+| No leverage unless justified | Hard exclusion for leveraged and inverse funds. Any exception needs a written justification recorded in the decision log. | Efficiency | 1 |
+
+### A3. Hard constraints and preferences
+
+**Hard constraints** (a fund that violates one is rejected):
+
+- Accessible to a UK investor, with an eligible listing and a regulated fund structure
+- No leveraged or inverse exposure in the core
+- Transparent investment exposure with a published index methodology
+- Liquidity sufficient to trade at low cost at the investor's size
+- Accepted regulatory structure and domicile
+
+**Preferences** (a fund that scores poorly loses points in the scorecard):
+
+- Low total cost
+- Physical replication, with synthetic structures assessed case by case
+- Long operating history
+- Larger fund and established issuer
+- Accumulating share classes during the growth phase, where tax-appropriate
+- Broad diversification
+- Stable, transparent index methodology
+
+### A4. Treatment of return, risk and liquidity
+
+- **Return.** The return objective is a long-term investment target rather than a guaranteed performance, and not an annual requirement. Its feasibility is assessed in Phase 2 together with the risk objective and the liquidity requirement.
+- **Risk.** The volatility objective is an ex-ante portfolio risk objective over the strategic horizon, not a limit that realised volatility can never exceed. Phase 1 records the ETF characteristics it depends on, and Phase 2 tests whether the portfolio satisfies it. The investor's maximum tolerable peak-to-trough loss, in currency terms, is the more intuitive economic limit and is established by asking whether specific temporary losses would be acceptable.
+- **Liquidity.** The requirement is that a defined share of total investable wealth stays available for emergency expenditure through an appropriate liquidity vehicle: a bank deposit, money-market fund, money-market ETF, short-duration government exposure, or a combination. The reserve is not assumed to be an ETF allocation. Capital availability matters more than the return earned on the reserve. Where the emergency funding requirement in currency terms exceeds the percentage share, the larger amount applies.
+
+```latex
+L = \max\left(\text{reserve share} \times \text{portfolio value},\ \text{emergency funding requirement}\right)
+```
+
+### A5. Investor inputs required before Phase 2
+
+| Input | Why it matters |
+| --- | --- |
+| Starting capital | Determines the practical number of ETFs and the minimum position size |
+| Planned additional contributions | Affects rebalancing and implementation |
+| Investment horizon | Determines the capacity to tolerate drawdowns |
+| Return objective | Clarifies whether it is a target or an aspiration |
+| Maximum tolerable drawdown | Defines the investor's economic risk tolerance |
+| Liquidity requirement | Determines the reserve structure |
+| Emergency medical reserve amount | Tests whether the percentage requirement is sufficient and how many months or years of expenditure the reserve must cover |
+| Withdrawal start date | Determines the transition toward income needs |
+| Annual withdrawal requirement | Determines future cash-flow needs |
+| Account structure (ISA, pension, general account) | Affects implementation, fund tax status and withholding treatment |
+| Currency of future spending | Drives foreign-exchange risk decisions |
+| Rebalancing tolerance | Determines turnover and cost constraints |
+
+## Part B: ETF due-diligence architecture
+
+The three pillars define how an ETF is judged. The five assessment layers define where the evidence is collected. A fund must deliver the intended exposure before its cost and liquidity count in its favour.
+
+### B1. The three pillars
+
+| Pillar | Question | Evidence |
+| --- | --- | --- |
+| Efficiency | Does the ETF deliver its intended benchmark exposure efficiently, with low implementation drag and acceptable structural and operational risk? | **Tracking:** tracking difference, tracking error. **Cost:** ongoing charge, portfolio transaction costs where available, tax drag, securities-lending contribution. **Structure:** replication method, counterparty and collateral exposure, operational robustness, closure risk. |
+| Tradability | Can the investor buy, rebalance and sell at low cost when needed, including in stressed markets? | **Secondary market:** bid-ask spread, average daily traded value, premium or discount to NAV, number of market makers. **Primary market:** authorised participants, creation and redemption mechanism, creation-unit practicality. **Underlying market:** liquidity and depth of the underlying securities, underlying market trading hours. |
+| Fit | Does the ETF provide the economic exposure the investor intends to obtain, and is that exposure sufficiently stable and transparent over time? | **Benchmark:** appropriateness of the benchmark for the desired exposure, index construction rules. **Holdings:** country, sector, style, credit, duration, factor exposures, concentration. **Stability:** consistency of exposure over time. |
+
+Fit separates two questions: whether the ETF accurately tracks its benchmark, and whether the benchmark is appropriate for the desired exposure. An ETF can track an inappropriate benchmark very closely.
+
+Exchange trading volume alone does not measure liquidity capacity. ETF daily volume does not show how much can be traded without moving the price, which also depends on the primary market and on the underlying securities.
+
+### B2. The five assessment layers
+
+The layers form a chain of questions. Each collects evidence that feeds one or more pillars.
+
+| Layer | Question | What is assessed | Feeds | Typical failure |
+| --- | --- | --- | --- | --- |
+| Issuer and governance | Who manages it? | Governance, risk management, ETF operations, history of fund closures, transparency, securities-lending policy | Efficiency | Fund closed or merged; weak disclosure |
+| Fund structure | What is the vehicle? | Legal structure, domicile, replication method, use of derivatives, collateral, share class, currency hedging | Efficiency | Complexity or counterparty exposure that the intended exposure does not require |
+| Strategy and benchmark | What strategy does it follow? | Objective, benchmark, index provider, construction rules, weighting, concentration limits, rebalancing, turnover, history of methodology changes | Fit | Benchmark does not represent the intended economic exposure |
+| Exposure integrity | What exposure does it actually produce? | What the fund holds now and how it behaves: country, sector, style, duration, credit quality, factor exposures | Fit | Exposure drift or unintended tilts |
+| Implementation efficiency | How efficiently can it be owned? | Total cost of ownership, tracking difference, liquidity, practicality at the investor's trade size | Efficiency and Tradability | Cost leakage over the holding period |
+
+### B3. Tax as a cross-cutting consideration
+
+Tax is assessed across the layers rather than as a separate layer. Some tax considerations are recorded for every fund, and others depend on the investor's account.
+
+- Fund domicile and withholding tax on the underlying dividends
+- UK reporting-fund status of the share class
+- Accumulating versus distributing treatment
+- Investor-dependent: the account type (ISA, pension, general account), which can change the appropriate implementation
+
+Tax effects are not scored generically before the account type is known.
+
+### B4. Decision hierarchy
+
+Eligibility and Fit are binary gates. Efficiency and Tradability are scored among the funds that pass. For the liquidity reserve, Tradability leads the scoring.
+
+1. **Gate 1, Eligibility:** legal, regulatory and structural constraints.
+2. **Gate 2, Fit:** the ETF provides the exposure the investor actually wants.
+3. **Score, Efficiency:** among appropriate ETFs, which implements the exposure best over the intended holding period.
+4. **Score, Tradability:** whether the position can be established, rebalanced and exited economically.
+5. **Hard exclusions and the ETF quality score** give the outcome: Approved, Watchlist or Rejected.
+
+```latex
+\text{Approved}_i = \text{Eligibility}_i \times \text{Fit}_i \times \text{Score}_i, \qquad \text{Eligibility}_i,\ \text{Fit}_i \in \{0,1\}
+```
+
+A fund with poor Fit cannot be approved, however cheap and liquid it is.
+
+&#91;embedded content: decision logic · 10 steps, 2 gates\]
+
+The complete decision logic from the investor mandate to the outcome.
+
+### B5. Governing principles
+
+1. The intended exposure is defined first, and funds are compared only within the same classification segment.
+2. A fund that fails on Fit, or meets a hard exclusion criterion, cannot be rescued by low cost, large size or a large issuer. A cheap and liquid ETF tracking an inappropriate benchmark does not receive a high rating.
+3. Cost means total cost of ownership over the holding period, not the ongoing charge alone.
+4. Issuer size is not a quality score. It matters through closure risk, disclosure and operational capability.
+5. Absolute historical return does not enter the ETF quality score. Historical data are used to assess benchmark tracking, exposure consistency, risk behaviour, drawdowns and implementation quality relative to the fund's stated objective.
+6. Every threshold and judgement is labelled as factual data, analytical judgement or proposed assumption, so a reviewer can see what is measured and what is opinion.
+7. Each approved fund has a written record of the data used and the date it was reviewed.
+8. **Like-for-like comparison.** ETFs are ranked only against funds designed to provide materially equivalent economic exposure. Cross-category comparisons of cost, return or tracking are not permitted.
+9. **Point-in-time discipline.** ETF data used in historical research must respect information availability at the evaluation date. Current AUM, fees, index methodology or fund status must not be backfilled into earlier selection dates.
+
+## Part C: ETF eligibility rules
+
+These rules decide which ETFs are allowed into the analysis. Each rule is a hard constraint (a failing fund is rejected), an escalation item (the fund is placed on the watchlist until a named question is answered) or a preference (a fund loses points in the scorecard). Thresholds marked provisional are working assumptions to be calibrated on the project database. Tax statements apply to a UK-resident investor and need confirmation with a tax adviser and the broker.
+
+Eligibility is assessed at three levels, because one fund can have several share classes and each share class can have several exchange listings.
+
+| Level | Identifier | Attributes held at this level |
+| --- | --- | --- |
+| Fund | Fund\_ID | AUM, benchmark, replication method, domicile, holdings, issuer |
+| Share class | ShareClass\_ID (ISIN) | Accumulating or distributing, hedging, share-class currency, class-specific ongoing charge, reporting-fund status |
+| Trading line | Listing\_ID | Ticker, exchange, trading currency, spread, average daily traded value |
+
+Each rule is applied at the level where its attribute is held. Eligibility is confirmed for the exact share class and trading line.
+
+### C1. Regulatory and investor eligibility
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| UK accessibility | The fund must be lawfully available to the investor through the relevant UK platform and account, and meet the applicable UK retail-product disclosure requirements. It is listed on a recognised exchange accessible to UK investors, such as the London Stock Exchange. | Hard constraint |
+| Regulatory structure | UCITS is the preferred default structure for the core universe. Non-UCITS products, including US-domiciled ETFs, require explicit confirmation of retail accessibility, disclosure documentation, tax treatment and structural suitability. | Hard constraint on accessibility; preference for UCITS |
+| UK reporting-fund status | For holdings expected to be held in a taxable general account, applicable offshore share classes must have HMRC reporting-fund status unless specialist tax advice establishes an acceptable exception. Status is verified by ISIN against HMRC's current reporting-fund list. For ISA and pension holdings it is recorded as a required tax field. | Hard constraint for relevant general-account holdings; required data otherwise |
+| Account eligibility | Confirm the fund is available in the investor's account types (ISA, pension, general account) and record the tax treatment in each. | Hard constraint |
+
+### C2. Structural eligibility
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| Fund domicile | Domicile is recorded, and its consequences for withholding tax, fund taxation, investor taxation and operational accessibility are assessed relative to the underlying exposure and the investor's account. No domicile receives an automatic score advantage. | Required data and exposure-specific analysis |
+| Replication method | Full physical replication is the simplest to assess. Sampling or optimisation is acceptable for broad or illiquid indices when tracking quality is demonstrated. Synthetic (swap-based) replication is reviewed for counterparty exposure, collateral and tracking record. | Physical: candidate. Sampling with unstable tracking, and synthetic: escalation |
+| Derivatives usage | Derivatives may be used for efficient portfolio management, hedging, cash equitisation or index replication where permitted by the fund's mandate. Material derivatives usage must be transparent, and its purpose, counterparty exposure, collateral arrangements and contribution to tracking quality must be understood. | Simple physical ETF: candidate. Physical ETF with efficient-portfolio-management derivatives: candidate subject to disclosure. Synthetic index replication: escalation. Leveraged, inverse or path-dependent derivative strategy: exclusion |
+| Leverage and inverse exposure | No leveraged or inverse funds in the core portfolio. Any exception needs a written justification recorded in the decision log. | Hard constraint |
+| Securities lending | Permitted with a disclosed policy. Record the percentage of NAV on loan, borrower concentration, collateral type and diversification, any indemnification, lending revenue, the fund's share of that revenue and the realised contribution to tracking difference. A higher revenue share for the fund is not automatically better: the net benefit is lending revenue less the incremental risk and cost. | Escalation if the policy is undisclosed |
+
+### C3. Share-class eligibility
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| Accumulating or distributing | Record both classes for every fund. Accumulating classes are preferred in the growth phase where tax-appropriate. Accumulating funds can still create taxable reportable income in taxable accounts. Distributing classes are reconsidered when withdrawals begin. | Preference |
+| Currency fields | Record the fund base currency, the share-class currency and the look-through currency exposure of the holdings. A GBP trading line or share class does not remove underlying foreign-exchange exposure, which is set by the currencies of the holdings and any hedging. | Required data |
+| Currency hedging | Hedged share classes are eligible when the hedge is intended. Assess hedging cost, hedge tracking and the share-class size. Both hedged and unhedged classes are kept in the universe, and the hedging policy is decided in Phase 2. | Escalation if hedge cost or tracking is unexplained |
+
+### C4. Viability
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| Fund assets under management | **Above £500m:** normal candidate. **£100m to £500m:** candidate, with closure-risk assessment included in scoring. **Below £100m:** escalation and watchlist, reviewing AUM trend, net flows, fund age, issuer commitment, overlap with the issuer's other products, spread and underlying liquidity. Exclude only if closure or liquidity risk becomes unacceptable. Fund-level AUM is used, not share-class AUM. (Provisional) | Graded |
+| Fund age | **5 years or more:** full historical assessment possible. **3 to 5 years:** normal candidate. **1 to 3 years:** escalation. **Under 1 year:** watchlist unless there is an exceptional rationale. Age measures the quality of the available evidence, not the quality of the fund. (Provisional) | Graded |
+| Issuer | A regulated asset manager with an established ETF range, transparent reporting and no pattern of recent fund closures. Issuer size alone does not qualify a fund. The full issuer assessment is scored later. | Hard constraint at minimum standard, then scored |
+
+### C5. Information requirements
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| Benchmark and strategy transparency | The strategy must have a sufficiently documented and repeatable methodology to determine the exposure being purchased. For index ETFs, the benchmark methodology, inclusion and exclusion criteria, weighting methodology, rebalancing rules and index provider must be identifiable. A fund whose exposure cannot be understood is not scored. | Hard constraint; escalation if only partly documented |
+| Minimum data availability | **Required:** ISIN, fund identifier, issuer, benchmark, inception date, AUM, ongoing charge, NAV, market price, holdings, distribution policy, domicile, replication method, prospectus, factsheet. **Preferably:** historical NAV, historical benchmark data, spreads, flows, tracking difference, portfolio characteristics. | Escalation or exclusion, depending on the significance of the missing data |
+
+### C6. Trading-line eligibility
+
+| Criterion | Rule | Treatment |
+| --- | --- | --- |
+| Exchange line | Each line is assessed separately for exchange, ticker, trading currency, bid-ask spread and average daily traded value. Trading currency is recorded separately from the fund and share-class currencies. Spread and traded value are screened against the thresholds in the quantitative screening rules. | Hard constraint on eligible exchange; liquidity screened separately |
+
+### C7. Eligibility outcomes
+
+- **Candidate:** passes eligibility and enters full due diligence.
+- **Watchlist:** passes the hard constraints but has one or more unresolved escalation items, each recorded with the question to be answered and the data needed.
+- **Excluded:** fails a hard constraint. The reason is recorded in the decision log.
+- **Approved:** after due diligence, has passed eligibility and the Fit gate, reached the minimum score and has no unresolved material escalation item.
+
+Being eligible is not the same as being approved. The pipeline runs Universe, Candidate, Due diligence, Score, Approved.
+
+## Part D: Issuer due-diligence framework
+
+The issuer is assessed for what it contributes to the investor's outcome: closure risk, disclosure, operational reliability, securities-lending conduct and the quality of its implementation. It is not assessed on brand or size. The assessment uses observable evidence only, so that a rating reflects how good the issuer is and not how much information could be found.
+
+### D1. Purpose and issuer population
+
+Issuer attributes are held at issuer level (Issuer\_ID) and linked to each Fund\_ID. The assessment feeds the issuer and governance layer in Part B and is scored in the scorecard.
+
+The initial population covers established ETF issuers: Vanguard, BlackRock (iShares), State Street (SPDR), Amundi, Invesco, Xtrackers (DWS), HSBC, Fidelity, JPMorgan, Legal & General and WisdomTree. Appearing on the list does not qualify an issuer, and an issuer outside the list is assessed on the same criteria.
+
+### D2. Issuer-level assessment
+
+| Dimension | Key question | Observable evidence | Treatment |
+| --- | --- | --- | --- |
+| ETF platform scale and commitment | Is ETF management a durable business for this issuer? | ETF assets and their trend, size of the ETF range | Scored |
+| ETF operating history | Does the issuer have meaningful ETF-management experience? | Years of continuous ETF operation, number of funds by segment | Scored |
+| Governance and conduct | Are there material unresolved regulatory or governance issues? | Material enforcement actions, regulatory fines, unresolved governance findings, investor remediation, repeated disclosure failures | Gate and scored |
+| Operational capability | Is the platform operationally robust? | NAV-error and corporate-action-error history, disclosed administrator, custodian and depositary, and disclosed controls: counterparty limits, collateral policy, derivatives policy, liquidity-management framework, securities-lending controls, prospectus risk disclosures, material risk incidents | Gate and scored |
+| Product viability and closure record | Does the issuer launch and close products responsibly? | Closure rate, age and AUM at closure, near-identical competing ETFs within its own range, notice given and orderliness of liquidations | Scored |
+| Securities-lending governance | Is lending transparent and appropriately governed? | Issuer-wide lending policy, lending agent, revenue split, collateral standards, indemnification, consistency across funds | Scored where applicable |
+| Investment implementation capability | Can the issuer reliably implement the relevant exposure? | Replication and sampling approach, and the tracking record of comparable funds in the segment, used as supporting evidence with limited influence | Scored by segment |
+| Transparency | Can the investor obtain the information required for due diligence? | See below | Gate and scored |
+
+**Transparency evidence**
+
+- **Fund data:** holdings, NAV, AUM, index, ongoing charge, distributions, tracking metrics.
+- **Structural information:** replication, securities lending, collateral, derivatives and counterparties where relevant.
+- **Documentation:** prospectus, key information documents as applicable, annual and semi-annual reports, factsheets, links to index methodology.
+- **Machine usability:** downloadable holdings in CSV or Excel, stable identifiers, historical NAV availability, consistent data definitions and a predictable update cycle.
+
+**Closure rate** is measured so that issuers of different size are comparable, over three-year and five-year periods:
+
+```latex
+\text{Closure rate} = \frac{\text{ETFs closed or merged over the period}}{\text{ETF range}}
+```
+
+**Supporting evidence only, not scored independently:** index-management practice, and the issuer's other products. Reputation is replaced by regulatory and conduct history, which is observable. Product philosophy is not scored, because an issuer's niche or thematic products do not change the quality of its core funds.
+
+**Fund-level attributes are not scored at issuer level:** authorised participants and market makers, fund-specific lending revenue and utilisation, specific collateral and counterparties, tracking difference, replication quality and index implementation. They belong to the fund and trading-line due diligence.
+
+### D3. Segment-specific capability
+
+Issuer capability differs by segment, so the assessment is recorded at issuer-and-segment level (Issuer\_ID, Segment\_ID) as an Issuer\_Segment\_Rating. Examples of segments are developed-market equity, emerging-market equity, fixed income and systematic factor strategies.
+
+A fund's assessment combines three components: the issuer's general assessment, the issuer's rating in the fund's segment, and the fund-specific evidence. Every fund from an issuer therefore does not receive the same issuer-quality score.
+
+The data structure follows the same hierarchy: Issuer, with its issuer assessment and its segment capability ratings; then Fund, Share class (ISIN) and Listing (Listing\_ID).
+
+### D4. Evidence and scoring
+
+Each dimension is rated on this scale:
+
+| Rating | Meaning |
+| --- | --- |
+| 1 | Poor |
+| 2 | Below standard |
+| 3 | Acceptable |
+| 4 | Strong |
+| 5 | Leading |
+| NA | Not applicable |
+| IE | Insufficient evidence |
+
+Insufficient evidence is kept separate from a rating of 1. Not being able to determine an issuer's collateral governance is different from its collateral governance being poor. For critical dimensions (governance and conduct, operational capability, transparency), insufficient evidence triggers escalation. For other dimensions it lowers the confidence in the assessment.
+
+Every assessment records the rating, the evidence source, the evidence date, a confidence level (High, Medium or Low) and the reviewer. The rating states what is believed, and the confidence states how strongly the evidence supports it.
+
+### D5. Issue scope and trigger-event monitoring
+
+A material unresolved finding is assigned a scope, and only the affected scope is placed on the watchlist.
+
+| Issue scope | Effect |
+| --- | --- |
+| Fund | The affected Fund\_ID is placed on the watchlist |
+| Segment | The affected funds in that segment are placed on the watchlist |
+| ETF platform | The affected ETF range is placed on the watchlist |
+| Issuer | All Fund\_IDs of the issuer are placed on the watchlist |
+
+The assessment is reviewed annually and after a trigger event: a regulatory action, a change of ownership, a major operational incident, an ETF closure, a material NAV error or a change in the securities-lending framework.
+
+### D6. Issuer assessment principles
+
+1. Issuer size does not qualify or disqualify a fund by itself.
+2. The issuer assessment is combined with fund-level evidence. A strong issuer can run a poor fund, and a smaller issuer can run an excellent one.
+3. Capability is segment-specific, and is recorded as an issuer-and-segment rating.
+4. Dependence on one issuer across the approved universe is recorded, and its consequences for operational and counterparty concentration are considered in Phase 2.
+5. Every rating is recorded with its evidence and the date, so that a later reviewer can see what was known at the time.
+6. Missing evidence is not evidence of weakness. Where information cannot be verified, the assessment records insufficient evidence, and material information gaps trigger escalation rather than an automatically poor score.
+
+## Part E: Strategy and index due diligence
+
+This part determines whether the index methodology reasonably represents the economic exposure the investor intends to buy, and whether the ETF delivers that exposure. It is the evidence behind the Fit gate, and a fund can pass every cost and liquidity test and still fail here. The sequence is fixed: first define the economic exposure, then identify an appropriate benchmark, and only then test whether the ETF delivers it.
+
+### E1. Exposure classification
+
+Every ETF is classified before any comparison. Funds are compared only when their classification fields match. A global large and mid-cap equity ETF, a global all-cap ETF, a developed-market ETF and a developed-market minimum-volatility ETF are not like-for-like, even though all could be called global equity. Not every field applies to every ETF, but the structure supports them all.
+
+| Classification field | Examples |
+| --- | --- |
+| Asset class | Equity, government bond, corporate credit, inflation-linked bond, money market |
+| Geographic scope | Global, developed, emerging, regional, single country |
+| Market-cap scope | All-cap, large and mid-cap, small-cap |
+| Strategy | Broad market, value, quality, minimum volatility, income |
+| Benchmark family | MSCI, FTSE Russell, S&P, Bloomberg, ICE |
+| Currency treatment | Unhedged, GBP-hedged |
+| Distribution treatment | Accumulating, distributing |
+| Maturity or duration bucket | 0 to 1, 1 to 3, 3 to 7, 7 to 10, 10 or more years |
+| Credit-quality bucket | Government, investment grade, high yield, aggregate |
+| Replication type | Physical full, physical sampled, synthetic |
+| Sustainability treatment | Standard, screened, tilted, Paris-aligned |
+
+### E2. Exposure specification
+
+For each segment, an exposure specification is written before any ETF in that segment is assessed. It fixes what the investor requires, so that Fit is judged against a predefined exposure and not retrospectively.
+
+| Field | Content |
+| --- | --- |
+| Segment\_ID | Identifier of the segment |
+| Exposure\_Name | Name of the exposure |
+| Economic\_Purpose | The role the exposure plays |
+| Reference\_Benchmark | The benchmark that defines the segment |
+| Required\_Coverage | Markets, size range and security types that must be covered |
+| Permitted\_Tilts | Deliberate tilts that are acceptable |
+| Excluded\_Features | Features that are not acceptable |
+| Currency\_Treatment | Hedged or unhedged |
+| Expected\_Risk\_Characteristics | The risk behaviour the exposure is expected to show |
+| Materiality\_Thresholds | The size of difference that matters for this segment |
+
+Example: for a global developed-market equity segment with a broad-market purpose, the specification is developed markets only, large and mid-cap, free-float market-capitalisation weighted, no deliberate factor tilt, no ESG exclusion unless explicitly requested, unhedged by default, and no single-stock cap beyond the benchmark methodology.
+
+### E3. Strategy and index assessment
+
+The detailed items are collected as evidence fields. The Fit judgement is made on six scored blocks, each rated 1 to 5, NA or IE with confidence (see Part D). This keeps the evidence detailed and the scoring free of overlap.
+
+| Block | Evidence fields | Fit question |
+| --- | --- | --- |
+| 1. Objective and benchmark identity | Stated objective, passive, enhanced or active, named benchmark, return variant, index provider | Does the stated objective and benchmark match the exposure specification? |
+| 2. Universe and constituent eligibility | Markets, security types, free-float and size rules, liquidity screens, ESG and other exclusions | Does the universe cover the intended opportunity set without unintended gaps or exclusions? |
+| 3. Weighting and concentration | Weighting method, caps, country and sector constraints, concentration | Does the weighting give a representative exposure, or an unintended tilt? |
+| 4. Rebalancing and turnover | Frequency, buffers, turnover, treatment of corporate actions, announced changes | Is the rebalancing appropriate to the exposure, and is the implied trading cost reasonable? |
+| 5. Governance and methodology stability | Index governance, discretion, consultation, affiliated provider, methodology-change history | Are rules stable, consulted on and free of unmanaged discretion? |
+| 6. Investability and capacity | Underlying liquidity, index capacity, fund scale, replication practicality | Can the exposure be replicated at the fund's size without distortion? |
+
+**Benchmark controls.** The benchmark used for tracking analysis must match the benchmark variant stated in the fund documentation. Where peer ETFs report different variants, returns are normalised before comparison. Each benchmark record stores Benchmark\_Name, Benchmark\_Ticker, Benchmark\_Return\_Type (price, gross total return or net total return), Benchmark\_Currency and Benchmark\_Hedged\_Flag.
+
+**Affiliated index providers.** Where the provider is affiliated with the ETF issuer, assess disclosure, governance, methodology transparency, conflict management and the issuer's ability to change the methodology. Affiliation alone is not a failure. The question is whether the arrangement creates unmanaged discretion or conflicts.
+
+### E4. Benchmark appropriateness
+
+Two questions are kept separate: whether the ETF tracks its benchmark accurately, and whether the benchmark is the right one. This test addresses the second.
+
+1. **Coverage.** The benchmark covers the intended opportunity set. Constituent count and market-capitalisation coverage are compared with the reference benchmark.
+2. **Construction.** Weighting, caps and screens are consistent with the intended exposure and their effects are understood.
+3. **Investability.** The index can be replicated at reasonable cost and at the fund's size.
+4. **Consistency across sleeves.** Where several index families are combined, country classification, market-capitalisation coverage and constituent overlap are reconciled to prevent gaps or double counting.
+5. **Stability.** The methodology is stable and changes follow a documented, consulted process.
+
+Materiality thresholds are set by segment in the exposure specification, not globally. For a broad-market equity segment, illustrative provisional values are: a market-capitalisation coverage difference and a top-ten weight difference of up to 5 percentage points, a review when country active weight exceeds 3 percentage points, and a review when sector active weight exceeds 5 percentage points. Holdings overlap with the reference benchmark is examined alongside coverage, never alone. These remain provisional until the ETF universe has been inspected, because a difference can be immaterial for one mandate and central to another.
+
+The result is Appropriate, Appropriate with noted differences, or Not appropriate. Not appropriate fails the Fit gate.
+
+### E5. Exposure verification
+
+The index methodology says what the fund should hold. Holdings-based analysis tests what it actually holds and how that exposure behaves over time. Snapshots are recorded regularly, so that drift can be seen.
+
+| Test | Purpose | Applies to |
+| --- | --- | --- |
+| Holdings count, effective number of holdings, largest holding, top-ten weight, Herfindahl index | Describe concentration relative to the segment. These are descriptive and not a universal pass or fail test, because a bond fund can hold many securities and still be concentrated in duration or sovereign exposure, and a broad equity fund can be driven by a few mega-cap companies | All funds |
+| Country active share and sector active share against the reference benchmark | Detect unintended tilts | Equity; categories in fixed income |
+| Weighted average market capitalisation, valuation ratios, dividend yield | Describe size and style | Equity |
+| Regression of fund returns on the benchmark, and on factor returns | Supporting evidence for exposure, always paired with holdings-based evidence | Equity; credit where factor data exist |
+
+Category active share is half the sum of absolute weight differences, so that moving one percentage point between categories is counted once:
+
+```latex
+\text{Active share}_{category} = \frac{1}{2}\sum_i \left| w_{ETF,i} - w_{Ref,i} \right|, \qquad N_{effective} = \frac{1}{\sum_i w_i^2}
+```
+
+A value of 0% means identical category weights, and 10% means that 10% of the exposure would need to be reallocated to match the reference benchmark.
+
+Regression results can be distorted by currency mismatch, benchmark timing, NAV versus market-price returns, stale pricing, different holiday calendars and the choice of return frequency. Monthly returns are used for factor analysis, and daily or weekly returns selectively for tracking analysis. Factor models are chosen to suit the exposure: Fama-French equity factors where suitable, equity style indices, and duration and credit-spread factors for bonds.
+
+**Fixed income.** Record yield to maturity, yield to worst, effective duration, modified duration, spread duration, option-adjusted spread, weighted-average maturity, convexity where available, credit-rating distribution, issuer and sector concentration, country and currency, callable exposure, securitised exposure, turnover, sampling rate, and cash and derivatives exposure. Constituent count is not compared simply with holdings count, because bond funds sample benchmarks whose many securities are hard to trade. The test is whether the sample reproduces the benchmark's duration, curve, sector, credit, spread, currency and risk behaviour. Funds with a fixed end date are flagged, because their duration shortens over time.
+
+**Inflation-linked bonds.** Record real yield, duration, indexation lag, inflation reference index, maturity distribution and deflation-floor treatment. Record whether the fund holds UK index-linked gilts, US TIPS or global inflation-linked bonds, which are materially different exposures.
+
+**Currency.** Record Fund\_Base\_Currency, Share\_Class\_Currency, Trading\_Line\_Currency, Benchmark\_Currency, Lookthrough\_Exposure\_Currency, Hedge\_Currency, Hedge\_Ratio and Hedge\_Frequency. The currency of a security's denomination is distinguished from the economic currency exposure, because a multinational company listed in one country is not a pure exposure to that currency.
+
+**Overlap between funds** is a Phase 2 portfolio-interaction test, because a single ETF cannot fail on overlap until funds are combined. Overlap data are retained in the database.
+
+### E6. Index changes and unintended exposures
+
+Not every methodology update breaks the time series. Changes are classified, and only material changes start a new analytical regime.
+
+| Materiality | Examples |
+| --- | --- |
+| Non-material | Wording clarification, administrative change, minor implementation detail |
+| Material | Change of benchmark provider, new country classification, introduction of an ESG screen, change of weighting, broader or narrower market-capitalisation universe, change in factor methodology, change in hedge methodology |
+
+Time-series statistics are measured from the date of the most recent material change, or in separate windows. Each change is stored with Index\_Change\_Date, Change\_Type, Materiality, Pre\_Change\_Window and Post\_Change\_Window.
+
+Exposures are also separated into two kinds:
+
+- **Structural exposures** are the expected consequences of the chosen methodology, such as a large weight in the biggest countries or sectors under capitalisation weighting. Concentration is not automatically an implementation defect, and may be a feature of the selected market portfolio.
+- **Unintended exposures** are characteristics that the stated methodology does not explain, or that differ materially from the exposure specification. These include style, size or quality tilts introduced by screens or liquidity filters, sector bias from exclusions, duration drift and credit-quality migration in bond funds, currency exposure that differs from the intended exposure, and derivatives that change the exposure from that of the benchmark.
+
+### E7. Fit gate outcome
+
+- **Pass:** the benchmark is appropriate and the holdings deliver the intended exposure.
+- **Pass with noted differences:** the exposure is acceptable, and the differences are recorded and carried into scoring.
+- **Pass with conditions:** the exposure is acceptable only for a defined role or constraint, such as only as a satellite exposure, only if paired with another market sleeve, only in hedged form, or only below an allocation limit. The condition is stated explicitly and in a machine-readable field, and is not a portfolio recommendation.
+- **Escalate:** the methodology is only partly documented, a significant methodology change is recent, or exposure drift is unexplained. The fund stays on the watchlist until the question is answered.
+- **Fail:** the benchmark does not represent the intended exposure, or the fund's exposure differs materially from its stated exposure. The fund cannot be approved.
+
+### E8. Evidence, recording and data model
+
+Records are kept point-in-time, so that a later review sees what was known on the evaluation date. Part E produces these tables:
+
+| Table | Key fields |
+| --- | --- |
+| EXPOSURE\_SEGMENT | Segment\_ID, Reference\_Benchmark\_ID, Exposure\_Specification |
+| INDEX | Index\_ID, Provider\_ID, Methodology\_Version, Return\_Type, Currency, Rebalance\_Frequency |
+| INDEX\_CHANGE | Index\_ID, Change\_Date, Change\_Type, Materiality |
+| FUND\_EXPOSURE\_SNAPSHOT | Fund\_ID, Snapshot\_Date, Country\_Weights, Sector\_Weights, Factor\_Exposures, Concentration\_Metrics, Duration\_Credit\_Metrics |
+| FIT\_ASSESSMENT | Fund\_ID, Segment\_ID, Assessment\_Date, Coverage\_Rating, Construction\_Rating, Investability\_Rating, Stability\_Rating, Fit\_Outcome, Reason, Confidence |
+
+## Part F: Structural due diligence
+
+Structural due diligence examines how the fund is built and operated, and what risk the structure adds beyond the exposure the investor wants. Part C decides whether a structure is eligible. This part records the structural facts, scores the quality of the structure, and sets the hard exclusion and escalation criteria. It feeds the structure evidence in the Efficiency pillar.
+
+The governing question is whether the structure is appropriate, transparent, controlled and efficient for delivering the intended exposure. It is not how close the fund is to a simple physically replicated fund. The score rewards the quality and appropriateness of a structure, not its simplicity. Full replication of a broad bond index with thousands of securities can be less efficient than well-run sampling, and a transparent synthetic structure can track some difficult markets very efficiently.
+
+### F1. Structural data
+
+Structural characteristics are recorded as facts. Replication type becomes a fact, and replication quality becomes the score.
+
+| Attribute | Fields recorded |
+| --- | --- |
+| Replication | Replication\_Type: Physical\_Full, Physical\_Sampling, Synthetic\_Unfunded, Synthetic\_Funded, Other |
+| Derivatives | Instruments, purpose, gross and net exposure |
+| Counterparty and collateral | Counterparty\_Count, Largest\_Counterparty\_Exposure, Gross\_Counterparty\_Exposure, Net\_Counterparty\_Exposure, Collateral\_Value, Collateralisation\_Ratio, Collateral\_Haircut, Collateral\_Type, Collateral\_Currency, Collateral\_Concentration, Valuation\_Frequency |
+| Securities lending | Percentage of NAV available for lending, average and maximum percentage of NAV on loan, lending revenue, fund share of lending revenue, lending-agent share, collateralisation, collateral composition, borrower concentration, indemnification, historical losses and incidents |
+| Domicile and legal structure | Domicile, legal form, regulator, UCITS status, management company, depositary, custodian |
+| Hedging | Hedge method, hedge currency, hedge ratio, hedge frequency |
+| Distribution | Distribution\_Type, Distribution\_Frequency, Distribution\_History, Income\_Treatment |
+| Tax | UK\_Reporting\_Status, Reporting\_Status\_Date, Fund\_Domicile, Underlying\_Withholding\_Tax, Investor\_Level\_Tax, Account\_Type, Tax\_Suitability |
+| Complexity (summary, not scored) | Complexity: Low, Moderate or High. Complexity\_Justified: Yes, No or Unclear |
+
+### F2. Required characteristics
+
+These characteristics are judged as acceptable, requiring investigation, or unacceptable. They are not scored, because a rating such as Ireland 5 and Luxembourg 4 would have no investment meaning once the structure is legally accessible and properly documented.
+
+| Characteristic | Treatment |
+| --- | --- |
+| Legal structure, accessibility, domicile and regulatory status | Acceptable: proceed. Requires investigation: escalate. Unacceptable: exclude. |
+| Distribution type | Recorded. Whether accumulating or distributing suits the investor is a Fit and account decision for Phase 2, not a structural quality question. |
+| Tax suitability | A gate assessed for each account type (general account, ISA, pension) once the account is known. It is not part of the structural score, because a statement that one ETF is structurally superior would otherwise be confused with the statement that it is more tax-efficient for this investor in this account. |
+| Overall complexity | Summary field. High complexity that is not justified by the exposure triggers escalation. |
+
+### F3. Structural quality scoring
+
+Five dimensions are scored on the scale in Part D (1 to 5, NA for not applicable, IE for insufficient evidence), with the evidence source, evidence date and confidence recorded. The anchors define ratings 5, 3 and 1, and 4 and 2 fall between them. A dimension that does not apply to a fund, such as derivatives for a fund that uses none, is rated NA and neither rewards nor penalises it.
+
+| Dimension | Rating 5 | Rating 3 | Rating 1 |
+| --- | --- | --- | --- |
+| Replication quality | The method is appropriate for the exposure, transparent and well controlled, and produces consistently strong tracking | The method is reasonable but introduces identifiable complexity, sampling uncertainty or counterparty exposure that requires monitoring | The method is inappropriate, inadequately disclosed, or produces unexplained or unstable tracking |
+| Derivatives governance | Use is transparent, proportionate to its purpose, controlled, and improves or preserves efficient exposure | Moderate use with identifiable but acceptable additional complexity | Purpose, exposure, counterparties or economic consequences cannot be adequately explained |
+| Counterparty and collateral quality | Exposure is small or well diversified, collateral is of high quality, liquid, diversified and conservatively valued, and wrong-way risk is low | Acceptable on most measures, with identifiable concentration or liquidity points to monitor | Exposure is concentrated, collateral is low quality, illiquid or correlated with the counterparty, or arrangements are weakly disclosed |
+| Securities-lending quality | Disclosed and controlled lending whose net benefit clearly exceeds its risk and cost, with transparent reporting | Disclosed, with moderate utilisation and acceptable collateral | Undisclosed or aggressive lending, weak collateral, or a history of losses or incidents |
+| Currency-hedging implementation (where applicable) | Method disclosed, hedge cost and hedge tracking understood, and the hedge is intended | Disclosed, with moderate hedge tracking error | Undisclosed, or with unexplained hedge drag |
+
+**Counterparty and collateral assessment** covers five questions: exposure (who owes the fund money), collateral (what protects the fund), concentration (whether the failure of one counterparty could materially impair the fund), liquidity (whether collateral could actually be sold under stress) and wrong-way risk (whether collateral could fall in value exactly when the counterparty is in trouble). Collateral quality is judged on quality, liquidity, haircut, diversification and correlation together, and never on the collateralisation percentage alone, because a higher percentage of poor-quality, volatile collateral is not safer than a lower percentage of highly liquid government securities.
+
+**Securities-lending benefit** is assessed as the net benefit to the fund:
+
+```latex
+\text{Net lending benefit} = \text{Lending revenue}_{fund} - \text{Lending costs} - \text{Expected or observed risk drag}
+```
+
+The risk-drag term cannot be estimated precisely and is not forced into a false number.
+
+**One observation, one consequence.** A raw observation can appear in several analyses, but its economic consequence enters the final score only once. Synthetic replication, for example, triggers structural, counterparty and collateral analysis, and does not create three separate penalties.
+
+### F4. Hard exclusion criteria
+
+A fund that meets any of these is excluded, and the reason is recorded in the decision log.
+
+- Leveraged or inverse exposure, or a path-dependent derivative strategy
+- A replication method that is undisclosed or cannot be identified
+- Material counterparty exposure with insufficient disclosure
+- A structure whose accessibility, legal basis or documentation cannot be confirmed for the investor
+- An exposure mechanism that is fundamentally inconsistent with the mandate, where the economic return depends materially on a mechanism outside the exposure specification
+- An unbounded or inadequately controlled loss mechanism, where structural leverage, derivative mechanics or path dependence can produce behaviour fundamentally inconsistent with the intended long-term exposure
+
+Minor or unclear disclosure that can be resolved is escalated and not excluded, so that a missing document does not cause an automatic failure before the evidence gap has been pursued.
+
+### F5. Escalation framework
+
+A fund that meets any of these triggers is placed on the watchlist until the question is answered. The scope of the watchlist follows the issue scope rules in Part D.
+
+| Trigger | Question to answer | Evidence needed |
+| --- | --- | --- |
+| Synthetic replication | Are the counterparty, collateral and swap cost acceptable, and does tracking confirm it? | Swap counterparties and limits, collateral quality and frequency, swap cost, tracking record |
+| Sampling or optimisation with unstable tracking | Is the instability explained and acceptable? | Number of holdings against the index, tracking difference and its range |
+| Material derivatives usage | Is the purpose clear and the contribution to tracking understood? | Derivatives exposure and purpose, tracking attribution |
+| Securities lending with high utilisation or unclear collateral | Does the net benefit justify the risk? | Percentage of NAV on loan, borrower concentration, collateral type and diversification, revenue split |
+| Counterparty or collateral concentration | Is the concentration within disclosed limits and monitored? | Counterparty and collateral breakdown |
+| Hedged share class with unexplained hedge drag | Is the cost of the hedge understood? | Hedge method, interest-rate differential, hedge tracking |
+| Non-UCITS structure | Is the structure suitable for the investor and fully documented? | Accessibility confirmation, disclosure documents, tax treatment |
+| High complexity that is not justified | Does the exposure require this complexity? | Structure description, purpose of each component |
+| Recent change in replication method, domicile or lending policy | Does the change alter the exposure or the risk? | Fund notices, updated prospectus |
+| Insufficient evidence on a critical structural criterion | Can the missing information be obtained? | Issuer disclosures |
+
+Each escalation records an Escalation\_Owner, a Review\_Deadline, a Resolution\_Status, a Resolution\_Date and the Resolution\_Evidence, so that the watchlist is operational governance and not only documentation.
+
+### F6. Structural outcome
+
+The scored dimensions feed the Efficiency pillar in the scorecard. A strong structural score does not offset a failure on the Fit gate, and a high total score does not override a hard exclusion or an unresolved structural escalation.
+
+The structural explanation is also checked against what actually happened. Observed implementation drag is compared with the drag that the structure and costs would predict:
+
+```latex
+R_{Benchmark} - R_{ETF} \approx \text{OCF} + \text{Tax drag} + \text{Trading and replication drag} - \text{Securities-lending benefit} \pm \text{Other}
+```
+
+The components cannot be decomposed perfectly, but a persistent gap that the structure does not explain, for example a fund that consistently trails by far more than its charges, lending benefit and tax drag imply, is investigated. This connects structural due diligence to observed implementation quality.
+
+### F7. Structural monitoring and change log
+
+Structural attributes are recorded with their evidence date and kept point-in-time. Changes are classified by materiality, in the same way as index changes in Part E, and each is stored with Change\_Type, Change\_Date, Materiality, Impact and Review\_Required.
+
+| Event | Likely treatment |
+| --- | --- |
+| Minor change to collateral-policy wording | Record |
+| Securities-lending limit materially increased | Re-review |
+| Change from physical to synthetic replication | Full re-review |
+| Change of domicile | Full re-review |
+| New hedge methodology | Relevant share classes re-reviewed |
+| Change of depositary | Record or review, depending on the reason |
+
+## Part G: Hard exclusion criteria
+
+A hard exclusion is a binary failure. A fund that meets any criterion in this part is Excluded, whatever its score, and the reason is recorded in the decision log with the evidence and its date. A hard exclusion is different from an escalation item: an escalation item places a fund on the watchlist until a named question is answered, while an exclusion removes it from the pipeline. A high total score never overrides a hard exclusion.
+
+### G1. Hard exclusion register
+
+| ID | Category | Criterion | Applies to |
+| --- | --- | --- | --- |
+| HX-01 | Access | The fund is not lawfully available to the investor through the relevant UK platform and account, or the applicable UK retail-product disclosure requirements are not met | Share class and trading line |
+| HX-02 | Access | A non-UCITS structure whose retail accessibility, documentation, tax treatment and structural suitability cannot be confirmed | Fund |
+| HX-03 | Tax | For holdings in a taxable general account, an applicable offshore share class without HMRC reporting-fund status, unless specialist tax advice establishes an acceptable exception | Share class, account-dependent |
+| HX-04 | Access | The fund is not available in any of the investor's intended account types | Share class |
+| HX-05 | Structure | Leveraged or inverse exposure, or a path-dependent derivative strategy | Fund |
+| HX-06 | Structure | A replication method that is undisclosed or cannot be identified | Fund |
+| HX-07 | Structure | Material counterparty exposure with insufficient disclosure | Fund |
+| HX-08 | Structure | An exposure mechanism fundamentally inconsistent with the mandate, where the economic return depends materially on a mechanism outside the exposure specification | Fund |
+| HX-09 | Structure | An unbounded or inadequately controlled loss mechanism, where structural leverage, derivative mechanics or path dependence can produce behaviour fundamentally inconsistent with the intended long-term exposure | Fund |
+| HX-10 | Information | A benchmark or strategy whose objective, benchmark, provider, selection rules or weighting rules cannot be identified | Fund |
+| HX-11 | Information | Critical required data (holdings, NAV, prospectus) that are permanently unavailable after escalation | Fund |
+| HX-12 | Fit | A Fit gate outcome of Fail: the benchmark does not represent the intended exposure, or the fund's exposure differs materially from its stated exposure | Fund |
+| HX-13 | Issuer | An issuer that is not a regulated asset manager, or that fails the minimum transparency standard | Issuer |
+| HX-14 | Viability | A fund that is subject to an announced closure or liquidation | Fund |
+| HX-15 | Liquidity | A line whose liquidity is insufficient to trade at low cost at the investor's size, and remains so after escalation | Trading line |
+
+The only exception that can be granted is for leveraged or inverse exposure (HX-05), and it needs a written justification recorded in the decision log. No other criterion has an exception.
+
+### G2. Principles for applying the criteria
+
+1. **Binary and independent of score.** A hard exclusion is applied before and regardless of scoring.
+2. **Applied at the right level.** An exclusion on one share class or trading line does not automatically exclude the fund's other share classes or lines. An exclusion on the fund excludes all of its share classes and lines.
+3. **Missing evidence is escalated first.** Where evidence is missing, the fund is escalated and the gap is pursued. It is excluded only if the missing information is material and cannot be obtained, or the criterion itself is met.
+4. **Recorded.** Each exclusion stores Exclusion\_ID, Criterion\_ID, the level, the evidence, the evidence date, the reviewer and the exclusion date.
+5. **Re-entry.** An excluded fund can re-enter the pipeline only after the cause has been removed, and then passes through eligibility and due diligence again from the start. The condition for re-entry is recorded as Reentry\_Condition.
+
+### G3. Escalation criteria
+
+These conditions do not exclude a fund. Each places the affected scope on the watchlist until the question is answered, and records an Escalation\_Owner, a Review\_Deadline, a Resolution\_Status, a Resolution\_Date and the Resolution\_Evidence.
+
+| Trigger | Question to answer |
+| --- | --- |
+| Synthetic replication | Are the counterparty, collateral and swap cost acceptable, and does tracking confirm it? |
+| Sampling or optimisation with unstable tracking | Is the instability explained and acceptable? |
+| Material derivatives usage | Is the purpose clear and the contribution to tracking understood? |
+| Securities lending with high utilisation or unclear collateral | Does the net benefit justify the risk? |
+| Counterparty or collateral concentration | Is the concentration within disclosed limits and monitored? |
+| Hedged share class with unexplained hedge drag | Is the cost of the hedge understood? |
+| High complexity that is not justified | Does the exposure require this complexity? |
+| Recent change in replication method, domicile or lending policy | Does the change alter the exposure or the risk? |
+| Fit gate outcome of Escalate | Is the methodology documented, the change understood or the drift explained? |
+| Fund assets below the viability threshold, or fund age below the evidence threshold | Do trend, flows, issuer commitment and liquidity support approval? |
+| Liquidity above a review level | Is there an explanation such as a stale NAV or non-overlapping trading hours? |
+| Material unresolved conduct, governance or operational finding at the issuer | Which scope does the finding affect, and has it been resolved? |
+| Insufficient evidence on a critical criterion | Can the missing information be obtained? |
+
+### G4. Effect on the pipeline
+
+- A hard exclusion gives the outcome Excluded, and the fund leaves the pipeline.
+- An unresolved escalation item gives the outcome Watchlist for the affected scope.
+- A fund with neither proceeds to scoring, and can be Approved only if it also passes the Fit gate and reaches the minimum score.
+
+## Part H: Required ETF data and evidence framework
+
+The ETF research database holds the factual characteristics, historical observations, evidence and assessment outputs required to rebuild, audit and maintain the Approved ETF Universe. This section defines what must be captured, not how the data are stored or processed.
+
+### H1. Data principles
+
+1. **Correct level of observation.** Every field is recorded at the level at which it is economically and legally true: issuer, fund, share class, trading line, then investor and account. This prevents a characteristic being applied across related products where it does not hold.
+
+| Level | Examples |
+| --- | --- |
+| Issuer | Regulatory and conduct history |
+| Fund | Replication method, benchmark |
+| Share class | Accumulating or distributing, hedging, reporting-fund status |
+| Trading line | Trading currency, spread |
+| Share class and account | Tax suitability |
+
+2. **Point-in-time history.** Time-varying information is retained historically and not overwritten. Each observation carries, where applicable, an observation or as-of date, a valid-from date, a valid-to date and a collection date. This supports current selection and historical reconstruction.
+3. **Evidence and confidence.** Material factual or assessed observations are traceable to evidence: the source, evidence date, retrieval date, evidence status, confidence and, where judgement is involved, the reviewer. Evidence status is Verified, Reported, Derived or Insufficient Evidence, and is extended in the data quality section. Derived matters because many observations, such as tracking error and concentration measures, are calculated and not reported.
+4. **Versioned methodology parameters.** Thresholds and weights are part of the methodology and not permanent truths. Examples are minimum AUM, minimum fund age, the Fit materiality threshold, liquidity review thresholds, score weights and the approval threshold. Each parameter records its value, applicable segment, effective period, methodology version and basis.
+
+Every requested field is also classified by data type:
+
+| Data type | Meaning | Examples |
+| --- | --- | --- |
+| Static or master | Does not change | ISIN, domicile |
+| Slowly changing | Changes occasionally | OCF, benchmark, replication method |
+| Time series | Observed repeatedly | NAV, price, AUM, spread |
+| Derived or judgement | Calculated or assessed | Tracking error, Fit outcome, issuer rating |
+
+### H2. Product identity and hierarchy
+
+| Level | Required fields |
+| --- | --- |
+| Issuer | Issuer ID, issuer name, regulatory entity where relevant, ETF business inception, ETF AUM, ETF range size |
+| Fund | Fund ID, issuer, fund name, inception date, investment objective, exposure segment, benchmark, domicile, legal structure, regulatory status, replication method, fund AUM |
+| Share class | ISIN, Fund ID, accumulating or distributing, share-class currency, currency-hedging status, OCF, UK reporting-fund status where applicable |
+| Trading line | Listing ID, ISIN, ticker, exchange, trading currency |
+
+### H3. Strategy, benchmark and exposure data
+
+This supports the strategy and index due diligence.
+
+**Benchmark information:** index name, index provider, benchmark identifier, return type, benchmark currency, hedged or unhedged, methodology version, methodology effective date, rebalance frequency, benchmark changes and change materiality.
+
+**Exposure classification:** asset class, geographic scope, market-cap scope, strategy, duration bucket, credit-quality bucket, currency treatment and sustainability treatment where relevant.
+
+**Holdings and exposure observations**, by asset class:
+
+| Asset class | Observations |
+| --- | --- |
+| Equity | Number of holdings, constituent weights, country, sector, market capitalisation, valuation characteristics, factor characteristics |
+| Fixed income | Number of holdings, duration, spread duration, maturity, yield, credit quality, sector, country, currency |
+| All relevant ETFs | Concentration measures, effective holdings, top-ten weight, look-through currency exposure |
+
+### H4. Structural data
+
+Structural data are recorded as facts and not as scores.
+
+| Group | Fields |
+| --- | --- |
+| Replication | Replication type, sampling methodology where applicable |
+| Derivatives | Derivative type, purpose, materiality |
+| Counterparties | Number, largest exposure, gross and net exposure, concentration |
+| Collateral | Value, collateralisation, asset type, currency, haircut, concentration, valuation frequency |
+| Securities lending | Lending permitted, average and maximum NAV on loan, lending revenue, fund share of revenue, lending agent, collateral standards, borrower concentration, indemnification where relevant |
+| Currency hedging | Hedged or unhedged, hedge currency, hedge ratio, methodology, rebalance frequency |
+
+Complexity is not a factual field. It is held as a complexity assessment, a derived judgement recorded elsewhere.
+
+### H5. Cost and tracking data
+
+| Group | Fields |
+| --- | --- |
+| Explicit cost | OCF or TER, transaction costs where reported, securities-lending contribution |
+| Tracking | One-year tracking difference, three-year and five-year annualised tracking difference, tracking error over the corresponding periods, tracking statistics after a material index change |
+| Benchmark comparison controls | Benchmark version, benchmark return type, benchmark currency, and the ETF NAV return basis |
+
+The comparison controls are always retained, because comparing an ETF with the wrong benchmark series is a common error.
+
+### H6. Liquidity and tradability data
+
+Some measures belong to the trading line and some to the fund or the underlying exposure.
+
+| Group | Fields |
+| --- | --- |
+| Trading-line observations | Price, bid, ask, bid-ask spread, traded value, trading volume, premium or discount to NAV, exchange, market hours |
+| Derived from line history | Median spread, stressed or high-percentile spread, median traded value, premium or discount distribution |
+| Fund and underlying observations | Authorised-participant ecosystem, market-maker coverage, underlying-market liquidity, creation and redemption information, market-hours overlap |
+
+A trading line can have low exchange turnover while the underlying exposure remains highly liquid, so the two are kept apart.
+
+### H7. Fund viability and operating history
+
+**Captured:** current AUM, historical AUM, net flows, fund age, issuer closure announcements, merger announcements, share-class closures, trading-line delistings, material fee changes, replication changes and benchmark changes.
+
+**Derived:** AUM trend, flow trend, viability status and closure-risk assessment.
+
+Historical fund returns are not part of viability.
+
+### H8. UK investor and tax data
+
+This is kept separate from structural quality.
+
+**Captured:** fund domicile, share-class HMRC reporting-fund status and its effective date, investor account type, platform accessibility, ISA, pension and general-account eligibility where relevant, relevant underlying withholding-tax information, and investor and account tax suitability.
+
+Tax attributes do not automatically become ETF-quality scores. They establish investor-specific suitability.
+
+### H9. Assessment and governance records
+
+The database holds the decision history as well as the ETF data, which makes the Approved ETF Universe auditable and not only reproducible.
+
+| Record | Fields |
+| --- | --- |
+| Due-diligence assessment | Assessment ID, Fund, ShareClass or Listing ID, assessment date, dimension, rating, rationale, source, confidence, reviewer, methodology version |
+| Fit assessment | Segment, reference benchmark, Fit outcome, identified differences, rationale, evidence date |
+| Exclusion record | Criterion ID, affected level, exclusion date, evidence, reviewer, status, re-entry condition |
+| Escalation record | Criterion or trigger, question requiring resolution, affected scope, owner, review deadline, status, evidence, resolution, resolution date |
+
+### H10. Source hierarchy
+
+Sources differ in evidential quality, and the hierarchy decides which one is master data when two disagree.
+
+| Tier | Sources | Use |
+| --- | --- | --- |
+| 1. Primary and authoritative | Prospectus, annual and semi-annual reports, regulatory filings and registers, official index methodology and index data, issuer official fund data | Master data |
+| 2. Established independent market data | Bloomberg, Morningstar, LSEG, FactSet | Cross-checks and time series |
+| 3. Exchange, broker and platform data | Listings, traded price, spread, availability | Trading-line observations |
+| 4. Derived research data | The project's own calculations: tracking difference, tracking error, concentration, exposure differences, factor analysis, scoring | Analysis |
+| 5. Secondary commentary | Research articles and general websites | Context only, not preferred where a primary source exists |
+
+### H11. Data quality and evidence status
+
+Each material field carries a data status and a quality flag, which is more useful than a null value. A null can mean unavailable, not applicable, not collected, calculation failed or source stale, and these mean different things.
+
+| Attribute | Values |
+| --- | --- |
+| Data\_Status | Verified, Reported, Derived, Estimated, Insufficient\_Evidence, Stale |
+| Quality\_Flag | OK, Review, Critical |
+
+### H12. Minimum evidence required for approval
+
+An ETF needs a minimum evidence package before it can become Approved.
+
+| Package | Required |
+| --- | --- |
+| Identity | Fund ID, ISIN, issuer, trading line |
+| Regulatory and access | Structure, investor accessibility, required tax and account status |
+| Fit | Intended segment, benchmark and strategy, methodology, sufficient exposure data |
+| Structural | Replication, material derivatives, relevant counterparties and collateral, securities lending |
+| Efficiency | OCF, and sufficient NAV and benchmark history to assess implementation where the fund's age permits |
+| Liquidity | Spread, and trade and liquidity evidence appropriate to the anticipated trade size |
+| Governance | Current Fit outcome, exclusion status, escalation status, methodology version, evidence dates |
+
+An ETF cannot receive Approved status if a mandatory field is Critical or Insufficient Evidence, or if a required assessment is stale.
+
+## Part I: Minimum capital and implementation practicality
+
+### I1. Purpose
+
+This part determines whether the available capital is sufficient to implement the intended ETF universe without excessive transaction-cost drag, immaterial positions or unnecessary portfolio fragmentation. Minimum capital is therefore a portfolio implementation constraint and not a property of an individual ETF. The question is not how many ETFs a given amount can afford, but at what level of capital an additional ETF remains economically meaningful. ETF share price is relevant only where fractional dealing is unavailable, and is not treated as the economic minimum investment.
+
+### I2. Investor and platform inputs
+
+- Starting capital
+- The emergency reserve requirement
+- Expected regular contributions
+- Expected withdrawals
+- Fixed dealing costs and currency-conversion costs
+- Fractional dealing availability
+- Account and platform constraints
+
+### I3. Position-size constraints
+
+Six considerations determine whether a position is economically sized.
+
+1. **Fixed transaction costs.** A fixed one-way trading cost b is a larger percentage of a small trade. If the investor tolerates a fixed cost of at most x of the position, the minimum position that satisfies the cost constraint is:
+
+```latex
+P_{min,cost} = \frac{b}{x}
+```
+
+For illustration, a fixed cost of 5 pounds and a tolerance of 0.20% gives a minimum position of 2,500 pounds. The tolerance is a provisional assumption.
+
+2. **Bid-ask spread and market impact.** A platform with no commission does not have zero implementation cost. The cost of a trade is approximately brokerage plus spread plus currency conversion plus market impact, and the liquidity analysis supplies the evidence for the last three. The minimum position size cannot be determined from brokerage fees alone.
+3. **Whole-share rounding.** Where fractional dealing is unavailable, the rounding error is bounded by the share price relative to the target position:
+
+```latex
+\text{Rounding error} \le \frac{\text{Share price}}{\text{Target position}}
+```
+
+Fractional-share availability can substantially reduce whole-share rounding constraints, but it does not remove the economic minimum-position problem. Dealing costs, platform availability, transferability, liquidity, fragmentation, tax administration and complexity remain.
+
+4. **Minimum meaningful position.** A position can satisfy the cost constraint and still be too small to matter. A 1% allocation of a 25,000 pound portfolio is 250 pounds, and the question is what difference such a position can make to the intended exposure or risk outcome. The minimum position is the larger of the two constraints, where the meaningful size is set in Phase 2 and is not fixed here:
+
+```latex
+P_{min} = \max\left(P_{min,cost},\ P_{meaningful}\right)
+```
+
+5. **Contribution and rebalancing practicality.** A position must be large enough that future contributions, withdrawals and rebalancing can be carried out economically, especially if the investor contributes periodically.
+6. **Complexity budget.** Every ETF adds a position, an exposure to monitor, a rebalancing decision, additional due diligence and possible overlap. The maximum number of ETFs that the capital can economically support is not necessarily the optimal number of ETFs.
+
+### I4. Portfolio capacity
+
+Capital available for ETFs is the investable capital less the required reserve. The reserve is not automatically a fixed share of capital: it is the larger of the reserve share of total capital and the emergency funding requirement, which matters here because the reserve exists for medical emergencies.
+
+```latex
+K = \text{Investable capital} - \text{Required reserve}, \qquad N_{capacity} = \left\lfloor \frac{K}{P_{min}} \right\rfloor, \qquad N_{portfolio} \le N_{capacity}
+```
+
+N\_capacity is the maximum number of economically sized positions the capital could support. It does not state how many ETFs should be owned. The actual number follows from the Phase 2 portfolio specification.
+
+### I5. Illustrative capital bands
+
+The bands describe implementation capacity and do not prescribe an asset structure or a number of ETFs.
+
+| Total capital | Illustrative implementation capacity | Phase 1 implication |
+| --- | --- | --- |
+| Below 10,000 pounds | Very limited | A minimal number of broad implementation vehicles is preferred, and fragmentation is a major concern |
+| 10,000 to 25,000 pounds | Limited | Several meaningful ETF positions may be possible, depending on fees and the reserve size |
+| 25,000 to 50,000 pounds | Moderate | Multi-segment implementation becomes more practical |
+| 50,000 to 100,000 pounds | Good | Greater granularity becomes economically practical |
+| 100,000 to 250,000 pounds | High | Transaction-cost constraints matter less than exposure design |
+| 250,000 pounds or more | Very high | Capital is unlikely to constrain the number of ETFs. Complexity and diversification benefit become the main limits |
+
+Under the illustrative assumptions used in this framework, about 25,000 pounds is a reasonable initial reference point for implementing several economically meaningful ETF positions. It is not a minimum investment requirement, and it is recalculated using the investor's actual reserve requirement, platform charges, dealing facilities and intended portfolio structure.
+
+### I6. Marginal ETF test
+
+For each additional ETF, five questions are asked:
+
+1. **Exposure contribution.** Does it provide a new intended exposure?
+2. **Diversification contribution.** Does it materially alter portfolio exposure or risk?
+3. **Implementation cost.** Are the acquisition, holding and monitoring costs proportionate?
+4. **Position significance.** Is the position large enough to matter?
+5. **Duplication.** Can the same economic result be achieved by an existing ETF?
+
+If the marginal ETF does not add enough exposure or diversification benefit to justify its implementation and governance cost, it is not added, even if the capital can technically support it.
+
+### I7. Decision rules
+
+1. Every additional ETF must have an identifiable portfolio role that cannot be achieved adequately through the existing approved holdings, and its position must exceed the minimum position.
+2. The capital framework tests whether expected contributions, withdrawals and rebalancing can be implemented without material cost. The detailed rebalancing policy is determined in Phase 2.
+3. The reserve is sized by the emergency funding requirement, and may sit outside ETFs.
+4. Capital bands are illustrative, and are recalculated for the investor's actual inputs.
+
+### I8. Review triggers
+
+The assessment is recalculated when any of these change:
+
+- The reserve requirement
+- Contributions
+- The start of withdrawals
+- The platform or its fee schedule
+- Fractional dealing availability
+- The portfolio structure
+
+## Part J: Ongoing monitoring and re-approval
+
+Monitoring determines whether an Approved ETF continues to satisfy the eligibility, Fit, structural, efficiency and liquidity standards under which it was approved. Monitoring is exception-based: routine observations update the evidence record, while material changes trigger reassessment through the relevant part of the due-diligence framework.
+
+### J1. Monitoring principles
+
+- **Exception-based.** Monitoring decides when to reopen a due-diligence question. It does not repeat the full framework on a short cycle, and it is not a second selection methodology.
+- **Point-in-time.** Every observation is stored with its dates, so that a status can be reconstructed as it stood.
+- **Materiality-driven.** Changes are classified as information only, reassessment or escalation, and only the last two require action.
+- **Data and investment status are separate.** A failed data feed is a data alert and does not by itself change an ETF's investment status.
+- **Monitoring is not a trading signal.** Amber does not recommend selling. It indicates that approval requires reassessment or evidence resolution.
+
+### J2. Monitoring schedule
+
+**Regular quantitative monitoring**
+
+| Item | Frequency |
+| --- | --- |
+| Price, NAV and data quality | Daily or weekly, where automated |
+| Spread and trading | Monthly |
+| AUM and flows | Monthly |
+| Tracking, using rolling windows | Quarterly |
+| Exposure characteristics | Quarterly by default, with an event-driven review after a material benchmark or fund change |
+| Score and input refresh | Quarterly or semi-annually |
+
+**Event-driven monitoring.** Each of these starts a review when it occurs: a benchmark methodology change, a replication change, a change in ongoing charge, a change in securities-lending policy, a domicile change, a merger or closure, a regulatory event, a material NAV error, and a change in issuer ownership.
+
+**Full due diligence.** Annually. See the annual review checklist.
+
+Changes are classified as information only, reassessment or escalation. A reduction in the ongoing charge is a material data change that is information only, while an increase requires reassessment.
+
+### J3. Alert framework
+
+**Data alert.** A monitoring input is stale, missing, inconsistent or has failed validation. The input is corrected or re-sourced, and Data\_Status is updated.
+
+**Investment alert.** Verified evidence indicates deterioration in Fit, structure, liquidity, viability or issuer quality. Investment\_Status is updated.
+
+| Status | Meaning |
+| --- | --- |
+| Green: Approved | No material unresolved trigger |
+| Amber: Watchlist | A verified or sufficiently credible trigger requires investigation |
+| Red: Excluded | A hard exclusion criterion is met |
+
+Amber carries a severity of Low, Medium or High, so that attention can be prioritised without adding statuses. A small ongoing-charge increase is Low, persistent tracking deterioration is Medium, and a material replacement of the replication method is High.
+
+Triggers are designed to avoid noise:
+
+- **Tracking.** Monitor rolling 12-month tracking difference, rolling three-year annualised tracking difference, rolling tracking error, the change relative to the peer segment and the change relative to expected implementation drag. The trigger is deterioration beyond the segment-specific tolerance for two consecutive monitoring periods, not one weak quarter.
+- **AUM and viability.** The trigger is AUM below the viability review level together with deteriorating viability evidence (a declining trend, persistent net outflows, or closure of similar sub-scale ETFs at the issuer), or AUM that remains below the level for the defined review period. A fund that has fallen from a much higher level is more concerning than a new fund that is rising rapidly.
+- **Liquidity.** The trigger is a bid-ask spread, premium or discount, market impact or other liquidity-cost measure breaching its segment-specific review threshold. Before escalating, ask whether the behaviour arises from non-overlapping underlying-market hours or a stale NAV. Only unexplained or persistent behaviour escalates.
+
+### J4. Trigger routing
+
+Each alert routes the ETF back to the relevant part of the framework.
+
+| Trigger | Route |
+| --- | --- |
+| Material benchmark change | Part E: strategy, index and Fit |
+| Exposure drift | Part E |
+| Replication change | Part F: structure |
+| Counterparty or collateral deterioration | Part F |
+| A hard exclusion criterion appears | Part G |
+| Required data unavailable | Part H |
+| Platform or trade economics change | Part I |
+| Issuer regulatory event or change of ownership | Part D: issuer |
+| Change in ongoing charge | Re-run the peer cost and efficiency comparison |
+| Liquidity threshold breach | Liquidity and cost reassessment |
+
+### J5. Replacement framework
+
+A replacement is not automatic. When an Approved ETF becomes Excluded:
+
+1. Ask whether the exposure segment is still required, because the Phase 2 portfolio may have changed. If it is not, the ETF is not replaced.
+2. If the segment is still required, re-evaluate the eligible ETFs in that segment using current evidence and the current methodology version. A fund that ranked second in an earlier year is not assumed to be the replacement.
+3. Assess the transition cost.
+4. Select the highest-ranked suitable alternative as the replacement candidate only after implementation cost, tax effects and portfolio interaction have been assessed.
+
+```latex
+\text{Transition cost} = \text{Sell cost}_A + \text{Buy cost}_B + \text{Tax impact} + \text{FX cost} + \text{Market impact}
+```
+
+The transition cost is compared with the expected benefit. If ETF A is only on Amber, the economic case for switching may be weak. If ETF A meets a hard exclusion criterion, switching becomes a governance requirement, subject to orderly execution. Phase 1 does not create a grandfathered or monitor-only status, so that statuses stay simple.
+
+### J6. Annual re-approval
+
+At the annual review every ETF ends with one outcome:
+
+- **Renew approval:** all material requirements remain satisfied.
+- **Renew approval with a monitoring item:** still acceptable, with an identified issue that requires monitoring.
+- **Watchlist:** a material question must be resolved.
+- **Exclude:** a hard exclusion criterion is met.
+
+The record holds the review date, evidence cut-off date, methodology version, previous status, new status, material changes, rationale, reviewer and the next scheduled review date.
+
+## Part K: Annual ETF review checklist
+
+The annual review determines whether each Approved ETF continues to meet the mandate, eligibility, Fit, structural, efficiency, liquidity and viability requirements under the current methodology. It uses a fresh point-in-time evidence set, and preserves prior assessments so that changes in the fund, the evidence and the methodology remain auditable.
+
+The annual review is a re-approval exercise and not an annual reselection exercise. It answers one question: has anything changed sufficiently to invalidate the investment case or make continued approval inappropriate? If the answer is no, the ETF is re-approved.
+
+### K1. Mandate and segment
+
+- [ ] Investor circumstances and relevant constraints reviewed for material changes
+- [ ] The exposure segment is still required
+- [ ] The exposure specification is still current
+- [ ] The reference benchmark remains appropriate
+- [ ] Account and liquidity requirements remain applicable
+
+### K2. Eligibility
+
+- [ ] UK accessibility, tax and account status, and regulatory status confirmed
+- [ ] No new hard exclusion has arisen
+- [ ] The required share class and trading line remain eligible
+- [ ] Fund, share-class and listing status checked for merger, closure or delisting
+
+### K3. Issuer
+
+- [ ] Issuer assessment refreshed with evidence dates and confidence
+- [ ] Issuer capability remains acceptable for the relevant exposure segment
+- [ ] Closure record and range updated
+- [ ] Conduct, governance and operational events reviewed and scoped
+
+### K4. Fit
+
+- [ ] The exposure specification remains valid
+- [ ] Benchmark appropriateness reconfirmed
+- [ ] Current index methodology and change log reviewed, and material changes identified
+- [ ] Current holdings and exposure snapshot compared with the specification and the reference benchmark
+- [ ] Structural and unintended exposures distinguished
+- [ ] Fit gate outcome refreshed: Pass, Pass with noted differences, Escalate or Fail
+
+Historical factor regressions are recomputed only where the underlying exposure has materially changed.
+
+### K5. Structure
+
+- [ ] Current structural facts compared with the prior approved snapshot, and material changes investigated
+- [ ] Hedging implementation reviewed where applicable
+- [ ] Structural change log reviewed
+
+### K6. Efficiency and cost
+
+- [ ] OCF or TER changes reviewed
+- [ ] Tracking difference and tracking error updated
+- [ ] Implementation drag investigated where it differs materially from expectation
+- [ ] Peer-relative implementation efficiency refreshed
+- [ ] Material unexplained deterioration investigated
+- [ ] Material changes to recurring and trading costs reviewed against the assumptions of the investment case, and the relevant ownership-cost analysis re-run if the charge, brokerage, spread or currency cost has changed
+
+### K7. Tradability and liquidity
+
+- [ ] Current spread and spread distribution reviewed
+- [ ] Traded value reviewed
+- [ ] Premium or discount behaviour reviewed
+- [ ] Stress observations reviewed where available
+- [ ] Underlying-market liquidity remains consistent with the investor's expected trade size
+
+### K8. Viability
+
+- [ ] AUM level, AUM trend, net flows, product overlap and issuer activity reviewed together for evidence of deteriorating fund viability
+
+### K9. Governance
+
+- [ ] Escalation status reviewed, and open items resolved or re-dated
+- [ ] Excluded funds reviewed against their re-entry conditions
+- [ ] Evidence completeness checked, and gaps recorded as insufficient evidence
+- [ ] Methodology and parameter versions recorded
+- [ ] The source of every change in rating or score attributed: Fund, Issuer, Market, Investor, Methodology or Data
+- [ ] Materially superior alternatives identified where the incumbent has deteriorated, or where the expected benefit of replacement may exceed transition costs and tax consequences
+
+Approval is not withdrawn solely because another ETF has become marginally cheaper or marginally higher-scoring. A score that falls because the methodology was tightened is not a deterioration of the fund.
+
+### K10. Annual decision
+
+Every Approved ETF receives one outcome:
+
+- **Re-approve:** no material reason to change status.
+- **Re-approve with monitoring note:** still suitable, but an identified development requires monitoring.
+- **Watchlist:** a material question is unresolved.
+- **Exclude:** a hard exclusion criterion is met or the Fit gate is failed.
+
+Separately, the review records **Replacement review required: Yes or No.** This avoids conflating a decision that an ETF should no longer be approved with a decision to trade out of it immediately.
+
+The review opens with a short summary of what changed during the year, with at most five material items. For example: the ongoing charge reduced, AUM increased, there was no material index methodology change, tracking difference remained stable, and no escalation items are outstanding. The decision follows.
+
+The record holds the decision rationale, material changes, reviewer, review date, evidence cut-off date, next review date and methodology version.
+
+## Part L: Assumptions, limitations and research priorities
+
+This part identifies the assumptions, provisional thresholds and unresolved research questions underlying Phase 1. No provisional threshold is treated as an established investment fact. Each assumption records its basis, scope and validation requirement, and is replaced or recalibrated when sufficient evidence becomes available.
+
+Several numerical thresholds remain provisional because they have not yet been calibrated against the project ETF universe. External evidence can inform their initial values, but project-data calibration, sensitivity testing and investor-specific confirmation are required before they become formal decision thresholds.
+
+### L1. Classification of assumptions
+
+| Classification | Meaning |
+| --- | --- |
+| Evidence-based | Supported by external research, regulation or observed project data |
+| Practitioner judgement | A deliberate methodological choice where no single objectively correct threshold exists |
+| Provisional assumption | A temporary numerical or qualitative rule that requires calibration |
+| Investor-specific input | Depends on the investor and must ultimately be confirmed by the investor |
+
+### L2. Investor assumptions
+
+These are fundamental inputs and not methodology. They are held at generic level in this document, and the actual values are confirmed with the investor before Phase 2.
+
+| Assumption | Where used | Classification | Validation required | Consequence if wrong |
+| --- | --- | --- | --- | --- |
+| UK tax residence | Eligibility, tax | Investor-specific input | Confirm residence and tax position | Fund eligibility and tax treatment change |
+| Long-term investment horizon | Mandate, cost emphasis | Investor-specific input | Confirm with the investor | The weight on holding cost against trading cost changes |
+| Long-term return aspiration, held as an aspiration and not a guarantee | Mandate | Investor-specific input | Test feasibility in Phase 2 | The portfolio objective or risk budget changes materially |
+| Portfolio volatility objective | Mandate, Phase 2 | Investor-specific input | Confirm in Phase 2 | Portfolio construction changes materially |
+| Maximum tolerable loss | Mandate, Phase 2 | Investor-specific input | Elicit in currency terms | The economic risk limit is misjudged |
+| Liquidity reserve share and emergency funding requirement | Mandate, capital | Investor-specific input | Confirm the medical-emergency requirement | The reserve is mis-sized and capital available for ETFs is misstated |
+| Moderate risk tolerance | Mandate, exclusions | Investor-specific input | Confirm with the investor | The exclusion and structure rules may be too tight or too loose |
+| Expected contribution pattern and withdrawal start date | Capital, distribution policy | Investor-specific input | Confirm with the investor | Implementation practicality and share-class preference change |
+| Intended account types | Eligibility, tax | Investor-specific input | Confirm with the investor | Tax suitability and fund availability change |
+
+### L3. Methodology assumptions
+
+| Assumption | Where used | Classification | Validation required | Consequence if wrong |
+| --- | --- | --- | --- | --- |
+| Fit is a gate and not only a scored dimension | Decision hierarchy | Practitioner judgement | Test on a real ETF universe | Unsuitable funds could be approved, or suitable funds excluded |
+| Efficiency has more emphasis than Tradability for long-horizon growth assets, and Tradability leads for reserve assets | Pillars, scoring | Practitioner judgement | Review against the investor's trading pattern | Scores favour the wrong characteristic |
+| ETFs are compared only within equivalent exposure segments | Classification, scoring | Practitioner judgement | Confirm segment definitions | Peer comparison is misleading |
+| Absolute historical return does not contribute directly to ETF quality | Scoring | Practitioner judgement | Review as part of historical validation | Useful evidence is ignored, or performance-chasing enters |
+| One economic consequence enters the final score once | Scoring | Practitioner judgement | Test for score redundancy | Characteristics are over- or under-weighted |
+| The annual review is a re-approval and not a reselection | Review, monitoring | Practitioner judgement | Review turnover and cost over time | Unnecessary switching, or stale approvals |
+| The initial Approved ETF Universe is limited to index-tracking ETFs unless an exposure specification explicitly permits active implementation | Eligibility, Fit | Practitioner judgement | Decide whether active ETFs are eligible | Several parts of the methodology would need to change |
+| GBP trading lines are the default implementation preference | Eligibility, trading lines | Provisional assumption | Compare spread, conversion cost and platform capability by line | A cheaper line in another currency is overlooked |
+
+### L4. Provisional numerical thresholds
+
+| Threshold | Where used | Classification | Validation required | Consequence if wrong |
+| --- | --- | --- | --- | --- |
+| Fund AUM tiers of 100 million and 500 million pounds | Viability | Provisional assumption | Analyse ETF closures and survival rates | The candidate universe is narrowed artificially, or closure risk is understated |
+| Fund age tiers of 1, 3 and 5 years | Viability | Provisional assumption | Test the stability of tracking estimates by history length | New high-quality ETFs are penalised unnecessarily |
+| Materiality thresholds for a broad-market equity segment | Benchmark appropriateness | Provisional assumption | Calibrate after inspecting the ETF universe | Fit judgements are too strict or too lax |
+| Fixed-cost tolerance for the minimum position | Minimum capital | Provisional assumption | Confirm the platform's actual economics | The minimum-capital conclusion changes |
+| Reference capital of about 25,000 pounds | Minimum capital | Provisional assumption | Recalculate for the investor's actual inputs | Implementation expectations are wrong |
+| Monitoring alert tolerances | Monitoring | Provisional assumption | Calibrate on tracking and viability history | Alerts are too noisy or too insensitive |
+| Rating anchors for 5, 3 and 1 | Structural and issuer scoring | Practitioner judgement | Review for consistency across reviewers | Ratings are not comparable |
+
+### L5. Research priorities
+
+**Priority 1: required before ETF scoring**
+
+1. **Exposure specifications.** Define each intended segment and its reference benchmark. Without this, the Fit gate cannot operate.
+2. **Quantitative tracking methodology.** Define the return frequency, benchmark variant, tracking difference windows, tracking error windows, minimum observations and treatment after an index change.
+3. **Liquidity methodology.** Define spread measurement, stress spread, the trading-size test, premium and discount treatment, stale NAV treatment and underlying-market liquidity.
+4. **Scorecard calibration.** Define the dimensions, weights, rating thresholds, minimum approval score, treatment of insufficient evidence and not applicable, and the rules that prevent double counting.
+5. **Active ETFs.** Decide whether actively managed ETFs are eligible. If they are, tracking difference is no longer an efficiency measure in the same sense, benchmark Fit works differently, holdings disclosure may differ, active return is intentional, and portfolio-manager and process due diligence becomes relevant.
+
+**Priority 2: required before implementation**
+
+6. **UK tax.** Cover ISA, pension and general accounts, HMRC reporting-fund status, excess reportable income, accumulating classes, offshore funds, withholding tax, fund domicile and investor domicile, and obtain specialist tax advice where necessary.
+7. **Minimum-capital calibration.** Replace the illustrative assumptions with the actual platform dealing charges, currency charges, fractional-share support, contribution pattern and position-size constraints.
+8. **Data-provider assessment.** Determine the data required from issuer sites, index providers, exchanges, Bloomberg, Morningstar, LSEG and FactSet, assessed on coverage, history, point-in-time availability, reliability, licensing and automation suitability.
+
+**Priority 3: research enhancements**
+
+9. **Closure-risk model.** Start with AUM, AUM trend, fund age, flows, issuer range, product duplication and announced closures, and model later.
+10. **Performance and risk behaviour analysis.** Useful for understanding an ETF, but it does not block the eligibility and Fit framework.
+11. **Historical validation of the selection methodology.** This tests whether the process would have consistently selected robust vehicles. It is not a portfolio backtest and does not ask which ETFs produced the highest return.
+
+### L6. Sensitivity and robustness testing
+
+Before thresholds are accepted, the sensitivity of the Approved ETF Universe to reasonable changes in assumptions is tested:
+
+- **AUM floor.** Move the floor across a range and count how many ETFs enter or leave the universe.
+- **Fund-age threshold.** Move the threshold across the range of tiers.
+- **Score cutoff.** Move the minimum approval score and observe whether the universe changes radically.
+- **Weights.** Increase the weight on Fit, Efficiency, Issuer and Liquidity in turn, and check whether rankings stay reasonably stable.
+
+If small parameter changes alter the Approved Universe materially, the methodology is too brittle.
+
+Score redundancy is also tested. Several scoring variables may measure the same economic characteristic: the ongoing charge, tracking difference and implementation drag are likely to correlate, and so are AUM, traded value and the number of market makers. The tests are correlations, rank correlations, each variable's contribution to the score, and the sensitivity of the score to removing individual variables. The aim is to avoid weighting the same characteristic several times under different names.
+
+### L7. Research resolution and methodology change
+
+Each research item records how a finding replaces an assumption and creates a new methodology version.
+
+| Field | Content |
+| --- | --- |
+| Question | The research question |
+| Current assumption | The assumption in force |
+| Evidence required | What would settle the question |
+| Research outcome | The finding |
+| Methodology impact | Retain, change or remove the threshold |
+| Resolved date | When the question was settled |
+| Methodology version affected | The version in which the change takes effect |
+
+For example, the question of whether the 100 million pound level is an appropriate viability review threshold has the current assumption of 100 million pounds, requires European ETF closure and survival evidence, and ends with a decision to retain, change or remove the threshold in a named methodology version.
