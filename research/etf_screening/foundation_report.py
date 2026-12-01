@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data/etf_screening/processed"
 RULES = ROOT / "config/etf_screening/rule_applicability.yaml"
 PROFILE = ROOT / "config/etf_screening/research_universe_v1.yaml"
+SEGMENTS = ROOT / "config/etf_screening/segments.yaml"
 AUTHOR = "Yao Sun"
 # Same wording as the market-regime brief (the theme asks for identical fine print every time).
 FOOTER = ("This report is for research purposes only and is not investment advice; "
@@ -32,13 +33,28 @@ FOOTER = ("This report is for research purposes only and is not investment advic
 SOURCE_LABEL = "Issuer files saved 01/12/2026"
 BOTTOM = 252
 ISSUER_ORDER = ("iShares", "State Street", "Vanguard", "Xtrackers", "Invesco")
-MAIN_GAP = {
-    "iShares": "Index basis unconfirmed (4)",
-    "State Street": "No daily index",
-    "Vanguard": "No daily index",
-    "Xtrackers": "Index lags NAV by 10 days",
-    "Invesco": "No daily NAV or index",
-}
+COMPANY = {"iShares": "BlackRock", "State Street": "State Street Investment Management", "Vanguard": "Vanguard",
+           "Xtrackers": "DWS", "Invesco": "Invesco"}
+DOMICILE = {"IE": "Ireland", "LU": "Luxembourg"}
+# Columns of the issuer table, mapped from the asset classes in the factual table.
+SPLIT = (("Equity", ("equity",)), ("Sector", ("equity_sector",)), ("Factor", ("equity_factor",)),
+         ("Bonds", ("government_bond", "inflation_linked")), ("Credit", ("corporate_credit",)),
+         ("Cash", ("money_market",)))
+# Index A: (asset class, sub asset classes, segment ids that belong to the row).
+BROAD = ("EQ-GLOBAL-LMC", "EQ-GLOBAL-ALLCAP", "EQ-DM-LMC", "EQ-US-LARGE", "EQ-US-NASDAQ100", "EQ-EUROPE", "EQ-JAPAN")
+ASSET_SCOPE = (
+    ("Equity", "Broad market: global, developed markets, US large cap, Nasdaq-100, Europe, Japan", BROAD),
+    ("", "Size and region: US small cap, emerging markets", ("EQ-US-SMALL", "EQ-EM-ALLCAP", "EQ-EM-LMC")),
+    ("", "Sector: US technology, financials, health care, industrials, energy, materials, staples, discretionary, "
+         "utilities, real estate, communication; global semiconductors", "SEC-"),
+    ("", "Factor: value, quality, momentum, minimum volatility, dividend", "STY-"),
+    ("Government bonds", "US Treasuries (1-3, 7-10, 20+ years), euro government (1-3, 15-30 years), UK gilts, "
+                         "global government, emerging markets (US dollar and local currency)", "GOV-"),
+    ("Inflation-linked bonds", "US TIPS, UK index-linked gilts, global inflation-linked", "IL-"),
+    ("Corporate credit", "Investment grade (US dollar, euro, short duration, financials, non-financials) and "
+                         "high yield (US dollar, euro)", "CR-"),
+    ("Money market", "Euro overnight rate", "MM-"),
+)
 CLASS_NAMES = (("equity", "equity"), ("equity_sector", "sector"), ("equity_factor", "factor"),
                ("government_bond", "government bond"), ("inflation_linked", "inflation-linked"),
                ("corporate_credit", "credit"), ("money_market", "money market"))
@@ -128,21 +144,58 @@ def load():
     return folder, pd.read_csv(folder / "factual_table.csv")
 
 
-def coverage(table):
-    """Counts shown in the data table; every figure comes from the saved factual table."""
+def nature(issuer, part):
+    """One line on what the issuer brings to our set, derived from the funds themselves."""
+    classes = set(part["asset_class"])
+    if issuer == "iShares":
+        return f"Broadest range: {len(classes)} asset classes"
+    if issuer == "State Street":
+        sectors = int((part["asset_class"] == "equity_sector").sum())
+        return f"Sector specialist: {sectors} funds"
+    if issuer == "Vanguard":
+        return f"Low-cost core, {part['fee_pct'].min():.2f}%-{part['fee_pct'].max():.2f}%"
+    if issuer == "Xtrackers" and classes == {"equity", "money_market"}:
+        return "World equity and euro cash"
+    if issuer == "Invesco":
+        synthetic = int((part["structure"] == "Synthetic").sum())
+        return f"Nasdaq-100, {synthetic} synthetic funds"
+    return f"{len(part)} funds"
+
+
+def issuer_summary(table):
+    """Rows of the issuer table; every figure comes from the saved factual table."""
     rows = []
     for issuer in ISSUER_ORDER:
         part = table[table["issuer"] == issuer]
-        rows.append({"issuer": issuer, "funds": len(part), "nav": int(part["nav_start"].notna().sum()),
-                     "index": int((part["td_basis"] == "calculated").sum()),
-                     "holdings": int((part["holding_lines"].fillna(0) > 0).sum()), "gap": MAIN_GAP[issuer]})
+        domiciles = sorted({DOMICILE.get(isin[:2], isin[:2]) for isin in part["isin"]})
+        rows.append({"issuer": issuer, "company": COMPANY[issuer], "nature": nature(issuer, part),
+                     "domicile": ", ".join(domiciles), "funds": len(part),
+                     **{label: int(part["asset_class"].isin(keys).sum()) for label, keys in SPLIT}})
     if sum(row["funds"] for row in rows) != len(table):
         raise ValueError("Issuer rows do not cover every fund in the table")
     return rows
 
 
+def scope_rows(table, all_segments):
+    """Index A rows: sub asset classes with the funds selected so far; rejects gaps and double counting."""
+    rows, used = [], set()
+    for asset_class, subs, selector in ASSET_SCOPE:
+        ids = {s for s in all_segments if s.startswith(selector)} if isinstance(selector, str) else set(selector) & set(all_segments)
+        if used & ids:
+            raise ValueError("A segment appears in two scope rows")
+        used |= ids
+        funds = table[table["segment"].isin(ids)]
+        rows.append((asset_class, subs, (f"{len(funds)} ETFs" if len(funds) != 1 else "1 ETF", ", ".join(funds["ticker"]))))
+    if used != set(all_segments) or sum(int(r[2][0].split()[0]) for r in rows) != len(table):
+        raise ValueError("Scope rows do not cover every segment and fund")
+    return rows
+
+
 def table_block(report, y, columns, rows, *, size=9, gap=2):
-    """Borderless table: Antic header, Ink rule under it, Linen hairlines between rows."""
+    """Borderless table: Antic header, Ink rule under it, Linen hairlines between rows.
+
+    A left-aligned cell may be (main, sub): the sub line is set in Slate below the main text.
+    """
     step = size * .45
     for x, label, align, _ in columns:
         report.text(x, y, label.upper(), role="label", size=8.5, tracking=.6, align=align)
@@ -154,9 +207,11 @@ def table_block(report, y, columns, rows, *, size=9, gap=2):
             if align == "right":
                 report.number(x, y, cell, size=size)
                 continue
-            lines = report.wrap(cell, width, size=size)
-            for i, line in enumerate(lines):
-                report.text(x, y + i * step, line, size=size)
+            main, sub = cell if isinstance(cell, tuple) else (cell, "")
+            lines = [(line, "ink", size) for line in report.wrap(main, width, size=size)]
+            lines += [(line, "slate", size - .5) for line in (report.wrap(sub, width, size=size - .5) if sub else [])]
+            for i, (line, color, point) in enumerate(lines):
+                report.text(x, y + i * step, line, size=point, color=color)
             height = max(height, len(lines))
         y += height * step + gap
         report.line(y - 1.3)
@@ -166,7 +221,11 @@ def table_block(report, y, columns, rows, *, size=9, gap=2):
 
 def generate(output):
     folder, table = load()
-    rows = coverage(table)
+    rows = issuer_summary(table)
+    all_segments = [seg["segment_id"] for seg in yaml.safe_load(SEGMENTS.read_text())["segments"]]
+    scope = scope_rows(table, all_segments)
+    if not set(table["isin"].str[:2]) <= set(DOMICILE):
+        raise ValueError("A fund is domiciled outside Ireland and Luxembourg; review the introduction")
     fonts = ROOT / "assets/fonts"
     register_fonts(fonts)
     identity = style_identity(ROOT / "yao-secret-theme.md")
@@ -176,7 +235,6 @@ def generate(output):
     header = f"{AUTHOR}  |  {rendered.strftime('%d/%m/%Y')}"
     classes = table["asset_class"].value_counts()
     mix = ", ".join(f"{classes.get(key, 0)} {label}" for key, label in CLASS_NAMES)
-    calculated = int((table["td_basis"] == "calculated").sum())
 
     report = A4Report(fonts, source=SOURCE_LABEL, as_of="30/11/2026", footer=FOOTER,
                       title="ETF screening: research foundation | Yao's Secret")
@@ -192,28 +250,26 @@ def generate(output):
         "secondary consideration when screening and when defining the scope of investable ETFs."))
     y = report.heading(y, "What we collected")
     y = report.paragraph(25, y, (
-        f"So far we have pulled {len(table)} ETFs from {len(rows)} issuers: {mix}."),
-        size=9.5, role="strong", width=160, leading=1.4) + 1
-    y = table_block(report, y, [(25, "Issuer", "left", 30), (60, "Funds", "right", 0), (82, "Daily NAV", "right", 0),
-                                (106, "Daily index", "right", 0), (128, "Holdings", "right", 0),
-                                (134, "Main gap", "left", 51)],
-                    [(r["issuer"], r["funds"], r["nav"], r["index"], r["holdings"], r["gap"]) for r in rows]
-                    + [("Total", len(table), sum(r["nav"] for r in rows), sum(r["index"] for r in rows),
-                        sum(r["holdings"] for r in rows), "")])
+        "We assume the investor is a UK-based taxpayer who can buy listed ETFs through brokers such as Trading 212, "
+        "eToro and IG, so we look at UCITS ETFs. Because we plan to rotate tactically through the cycle, we need "
+        "low trading costs. We start with five issuers with long track records, large funds and regulated custody: "
+        "together they cover every asset class we need and publish holdings, fees and returns openly. More will "
+        f"follow. So far: {len(table)} ETFs."), size=9, width=160, leading=1.4) + 1
+    columns = [(25, "Issuer", "left", 22), (48, "Company and nature", "left", 40), (90, "Domicile", "left", 16)]
+    columns += [(x, label, "right", 0) for x, (label, _) in zip((120, 132.6, 145.2, 157.8, 170.4, 183), SPLIT)]
+    dash = lambda value: value if value else "-"  # noqa: E731
+    y = table_block(report, y, columns,
+                    [(r["issuer"], (r["company"], r["nature"]), r["domicile"], *(dash(r[label]) for label, _ in SPLIT))
+                     for r in rows]
+                    + [("Total", "", "", *(sum(r[label] for r in rows) for label, _ in SPLIT))], size=8, gap=1.0)
     y = report.paragraph(25, y + 1, (
-        "We are building a scorecard that shows how strong each ETF is as a favourable investment selection. At this "
-        "stage we deliberately leave out ETNs, leveraged ETFs and synthetic ETFs to keep the research simple; they "
-        "will be added later with further investment requirements. The three synthetic funds already collected "
-        "are held aside and not scored."), size=9, width=160, leading=1.4) + 3
+        "The table counts funds by asset class (bonds are government and inflation-linked; cash is money market). "
+        "Index A lists each asset class, its sub asset classes and the ETFs selected so far."),
+        size=9, width=160, leading=1.4) + 2
     y = report.paragraph(25, y, (
-        "For each fund we saved the issuer's own files: daily NAV and index history where offered, holdings, fees, "
-        "replication, benchmark, size and published returns. Where a daily index exists "
-        f"({calculated} funds) we calculate tracking difference and tracking error and check them against "
-        f"published returns. For the other {len(table) - calculated} funds we use reported figures, labelled lower "
-        "confidence, with tracking error left blank."), size=9, width=160, leading=1.4) + 3
-    y = report.paragraph(25, y, (
-        "Data runs to 30/11/2026; returns end between 31/10/2026 and 26/11/2026. Securities lending, spreads and "
-        "liquidity are not yet in."), size=8, color="slate", width=160, leading=1.3)
+        "We are building a scorecard of how strong each ETF is as a favourable investment selection. For now we "
+        "focus on plain index-tracking ETFs and leave out ETNs and leveraged ETFs; synthetic ETFs are only a small "
+        "reference set of three. All will be covered fully later, with further requirements."), size=9, width=160, leading=1.4)
     if y > BOTTOM:
         raise ValueError(f"Page 1 overflows ({y:.1f} mm)")
 
@@ -227,22 +283,32 @@ def generate(output):
         report.text(25, y - .4, str(number), size=17, role="heading", color="sand")
         report.text(33, y, title, size=9.5, role="strong")
         y = report.paragraph(33, y + 5, body, size=8.5, width=152, leading=1.4) + 2.4
+    y = report.paragraph(25, y + 2, "Index B explains each screen and how we measure it.", size=8, color="slate")
     if y > BOTTOM:
         raise ValueError(f"Page 2 overflows ({y:.1f} mm)")
 
-    # Page 3: what each screen means and how it is measured ------------------------------------
+    # Page 3: Index A, asset classes and ETF scope ------------------------------------------------
     report.page(header, "")
-    y = report.heading(32, "What each screen means")
+    y = report.heading(32, "Index A: asset classes and ETF scope")
+    y = table_block(report, y + 1, [(25, "Asset class", "left", 28), (55, "Sub asset class", "left", 62),
+                                    (121, "Selected ETF scope", "left", 64)], scope, size=8, gap=1.4)
+    if y > BOTTOM:
+        raise ValueError(f"Page 3 overflows ({y:.1f} mm)")
+
+    # Page 4: Index B, what each screen means and how it is measured -----------------------------
+    report.page(header, "")
+    y = report.heading(32, "Index B: what each screen means")
     y = table_block(report, y + 1, [(25, "Screen", "left", 28), (55, "What it means and why", "left", 78),
                                     (137, "How we measure it", "left", 48)], SCREENS, size=8, gap=1.2)
     if y > BOTTOM:
-        raise ValueError(f"Page 3 overflows ({y:.1f} mm)")
+        raise ValueError(f"Page 4 overflows ({y:.1f} mm)")
     report.save(output / "research-foundation.pdf")
 
     snapshot = [Path(__file__).resolve(), ROOT / "src/research_reporting/pdf.py",
-                ROOT / "src/research_reporting/__init__.py", ROOT / "yao-secret-theme.md", RULES, PROFILE]
-    shown = {"coverage": rows, "asset_class_mix": {k: int(v) for k, v in classes.items()}, "funds": len(table),
-             "calculated_tracking": calculated, "screens": [name for name, _, _ in SCREENS]}
+                ROOT / "src/research_reporting/__init__.py", ROOT / "yao-secret-theme.md", RULES, PROFILE, SEGMENTS]
+    shown = {"issuers": rows, "asset_class_mix": {k: int(v) for k, v in classes.items()}, "funds": len(table),
+             "index_a": [[a, b, list(c)] for a, b, c in scope],
+             "screens": [name for name, _, _ in SCREENS]}
     (output / "displayed-evidence.json").write_text(json.dumps(shown, indent=2) + "\n")
     manifest = {
         "schema_version": 1, "study_id": "etf_screening", "report": "research_foundation",
