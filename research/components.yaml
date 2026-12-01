@@ -101,3 +101,34 @@ components:
     assumptions: "Fixed 42-session window and baskets from spec.FEATURE; all six positive prices at 43 closes."
     restrictions: "No configurable lookback/basket in this version. Reconstructed availability is not verified PIT. No validated leading-signal claim."
     example: "resolve_component('cyclical_defensive_42', '1.0.0')(versions=versions, calendar=calendar, decisions=decisions)"
+
+  - name: etf_tracking_statistics
+    version: "1.0.0"
+    kind: transformation
+    purpose: Tracking difference and daily/weekly/monthly tracking error from matched fund and benchmark total-return levels.
+    entrypoint: research_library.etf.tracking:tracking_statistics
+    inputs: {frame: "Date-indexed positive levels with columns fund and benchmark, genuine NAV dates only (see align)"}
+    parameters: {windows: [1, 3, 5], spike_threshold: 0.05, review_threshold: 0.01}
+    outputs: Per-window statistics plus excluded and review-day gaps; inputs are not altered.
+    definition_files: [src/research_library/etf/tracking.py]
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_research_approval, evidence: [tests/test_etf_ishares.py]}
+    assumptions: "TD annualised on 365.25 days; weekly/monthly use complete periods; a daily gap above spike_threshold drops that day's return from both series."
+    restrictions: "The threshold is an uncalibrated convention and can remove a genuine move. Benchmark changes below the threshold are not detected."
+    example: "resolve_component('etf_tracking_statistics', '1.0.0')(frame=frame)"
+
+  - name: etf_total_return
+    version: "1.0.0"
+    kind: transformation
+    purpose: Split-adjusted NAV and total-return index with reinvested per-share distributions.
+    entrypoint: research_library.etf.returns:total_return
+    inputs: {nav: "Date-indexed unadjusted NAV", splits: "Optional {date: new shares per old}", distributions: "Optional per-share amounts by ex-date, in NAV currency"}
+    parameters: {}
+    outputs: Tuple of split-adjusted NAV and total-return index starting at 1.0.
+    definition_files: [src/research_library/etf/returns.py]
+    dependencies: [pandas]
+    validation: {status: engineering_tested_not_research_approval, evidence: [tests/test_etf_ssga.py]}
+    assumptions: "Distributions are as paid per share and reinvested at ex-date NAV; detect_splits requires share-count confirmation."
+    restrictions: "No currency conversion or tax. Splits without share-count data are not detected."
+    example: "resolve_component('etf_total_return', '1.0.0')(nav=nav)"
+

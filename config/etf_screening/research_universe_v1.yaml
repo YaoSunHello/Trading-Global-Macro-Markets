@@ -1,0 +1,169 @@
+# Screening specification, NOT an investment mandate. Values marked provisional/null are uncalibrated.
+schema_version: 1
+profile_id: research_universe_v1
+status: draft_not_frozen
+rule_register: config/etf_screening/rule_applicability.yaml
+segments: config/etf_screening/segments.yaml
+source_sha256: cfeec22490d09d5a1376145260843b77062626b48b6ff2600a974e7af22a5061
+selection_status_label: selected_for_research_universe
+not_assessed:
+- investor_suitability
+- order_size_capacity
+- tax
+- platform_and_account_access
+product_scope:
+  included:
+  - index_tracking_etf
+  deferred:
+  - active_etf
+  separate_register:
+  - etc
+  - etn
+  - non_fund_etp
+  excluded:
+  - leveraged
+  - inverse
+  - path_dependent
+score:
+  scale: 0-100
+  rating_map: 25 * (rating - 1)
+  component_weights:
+    efficiency: 0.35
+    tradability: 0.25
+    structure: 0.2
+    issuer: 0.2
+  efficiency_variants:
+    source_faithful:
+      td: 0.5
+      te: 0.3
+      ocf: 0.2
+    td_te_only:
+      td: 0.625
+      te: 0.375
+      ocf: 0.0
+  efficiency_variant_chosen: null
+  tradability_layers:
+    secondary: 0.5
+    underlying: 0.3
+    primary: 0.2
+  tradability_submetric_weights: null
+  structure_dimensions: equal weight over applicable
+  issuer_weights:
+    governance_conduct: 0.2
+    operational: 0.2
+    transparency: 0.2
+    segment_capability: 0.15
+    viability_closure: 0.1
+    lending_governance: 0.05
+    platform_commitment: 0.05
+    operating_history: 0.05
+  peer_minimum: 10
+  rating_anchors_reviewed: false
+  composite_cutoff: null
+  cutoff_experiments:
+  - 60
+  - 65
+  - 70
+  - 75
+  component_floors: null
+tracking:
+  windows_years:
+  - 1
+  - 3
+  - 5
+  primary_window_years: 3
+  scoring_frequency: monthly
+  diagnostic_frequency: daily
+  annualisation: null
+  minimum_matched_observations: null
+  max_gap_days: null
+# Evaluation standards by asset class (DRAFT, 1 Dec 2026, pending owner review). Structure only: every tolerance,
+# anchor and threshold is null until calibrated on real data. The methodology says no single tracking threshold applies
+# across equity, emerging-market and bond funds; these profiles keep the standards separate.
+# Keys match asset_class in segments.yaml. tracking_frequency overrides tracking.scoring_frequency for that class.
+evaluation_standards:
+  equity:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional}
+    tolerance_anchors: null
+    sampling_treatment: "Optimised or sampled physical replication is acceptable if tracking is stable; synthetic escalates (rule F5)."
+    return_basis_check: "Net, gross or net-of-tax index must be verified before tracking difference is compared across funds."
+    holdings_comparison: "Constituent count, top-10 weight, country and sector active share against the reference benchmark."
+    required_metrics: [concentration, country_weights, sector_weights, market_cap_coverage, securities_lending_return]
+  equity_sector:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional}
+    tolerance_anchors: null
+    sampling_treatment: "As equity."
+    return_basis_check: "As equity. Capped sector indices (35/20, 20% caps) are specific to each provider and must be recorded."
+    holdings_comparison: "Concentration is the main exposure risk: record top-3 and top-10 weights and number of holdings."
+    required_metrics: [concentration, top3_weight, top10_weight, holding_count, index_cap_rule]
+  equity_factor:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional}
+    tolerance_anchors: null
+    sampling_treatment: "As equity."
+    return_basis_check: "As equity. Factor index methodology and rebalance rules are part of the benchmark identity."
+    holdings_comparison: "Unintended exposures (size, sector, region) introduced by the factor screen."
+    required_metrics: [factor_methodology, rebalance_frequency, unintended_exposures, turnover]
+  government_bond:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "weekly versus monthly; daily is dominated by valuation-time differences in the data seen so far"}
+    tolerance_anchors: null
+    sampling_treatment: "Sampling is normal for bond funds and is not a flag by itself; the test is whether the sample reproduces the benchmark's duration, curve, currency and risk behaviour."
+    return_basis_check: "Total-return index, hedge treatment and currency must match the fund share class."
+    holdings_comparison: "Do not compare constituent count with the benchmark simply. Compare duration, curve, issuer, currency and credit."
+    required_metrics: [yield_to_maturity, effective_duration, weighted_average_maturity, issuer_concentration, sampling_rate, fixed_end_date_flag]
+  inflation_linked:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "as government_bond"}
+    tolerance_anchors: null
+    sampling_treatment: "As government_bond."
+    return_basis_check: "Inflation reference index and indexation lag must match; UK linkers, US TIPS and global linkers are different exposures."
+    holdings_comparison: "As government_bond, plus real yield, indexation lag and deflation-floor treatment."
+    required_metrics: [real_yield, effective_duration, indexation_lag, inflation_reference_index, maturity_distribution, deflation_floor]
+  corporate_credit:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "as government_bond"}
+    tolerance_anchors: null
+    sampling_treatment: "Sampling is normal; judge whether duration, spread, rating mix, sector and issuer concentration are reproduced."
+    return_basis_check: "Total-return index and hedge treatment; sector and quality screens are part of the benchmark identity."
+    holdings_comparison: "Credit-rating distribution, spread duration, option-adjusted spread, callable and securitised exposure."
+    required_metrics: [yield_to_worst, effective_duration, spread_duration, option_adjusted_spread, rating_distribution, issuer_concentration, callable_exposure, securitised_exposure, fixed_end_date_flag]
+  money_market:
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional}
+    tolerance_anchors: null
+    sampling_treatment: "Swap-based overnight-rate funds replicate the rate through a swap and a substitute basket; assess counterparty and collateral, not holdings overlap."
+    return_basis_check: "Reference rate (for example the euro short-term rate) and any rate adjustment; record benchmark changes."
+    holdings_comparison: "Substitute basket quality and counterparty exposure, not constituent overlap with the index."
+    required_metrics: [reference_rate, swap_counterparties, collateral_quality, substitute_basket]
+viability:
+  aum_escalate_below_gbp: 100000000
+  aum_review_below_gbp: 500000000
+  aum_fx_convention: null
+  age_escalate_below_years: 3
+  age_watchlist_below_years: 1
+  aum_trend_min_monthly_observations: 12
+liquidity:
+  quote_sampling_schedule: null
+  stressed_percentile: null
+  minimum_samples: null
+  target_history_months: 12
+freshness_limits_days:
+  nav: null
+  benchmark: null
+  holdings: null
+  quotes: null
+  ocf_and_documents: null
+  issuer_assessment: null
+cutoff_dates:
+  evidence_as_of: null
+  window_start: null
+  window_end: null
+missing_data:
+  na: reweight applicable items
+  ie: stays missing; report 0/100 bounds; blocks selection if required
+open_decisions:
+- efficiency variant
+- peer group definitions (proposed merges in segments.yaml) and absolute anchors for groups below the peer minimum
+- FX convention for GBP AUM thresholds
+- rating anchors
+- cutoff and floors
+- tracking minimums
+- tolerance anchors and tracking frequency for each asset-class profile (evaluation_standards)
+- liquidity sampling and submetric weights
+- freshness limits

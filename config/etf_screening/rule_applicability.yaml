@@ -1,0 +1,469 @@
+# Rule applicability register for research_universe_v1. DRAFT for owner review.
+# HX-* are source IDs; other IDs are labels derived from source section numbers.
+# treatment: applied | adapted | deferred. A deferred rule is never reported as Pass.
+schema_version: 1
+profile_id: research_universe_v1
+status: draft_pending_owner_review
+source_document: research/etf screening/ETF screening
+source_sha256: cfeec22490d09d5a1376145260843b77062626b48b6ff2600a974e7af22a5061
+rules:
+- rule_id: HX-01
+  source_section: G1
+  rule: Lawfully available to the investor; UK retail disclosure met
+  level: share_class_line
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1).
+- rule_id: HX-02
+  source_section: G1
+  rule: Non-UCITS structure whose retail access, tax and suitability cannot be confirmed
+  level: fund
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1). UCITS status
+    and legal form are still recorded.
+- rule_id: HX-03
+  source_section: G1
+  rule: Missing HMRC reporting-fund status in a taxable account
+  level: share_class
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1). Reporting status
+    is recorded where found.
+- rule_id: HX-04
+  source_section: G1
+  rule: Not available in any intended account type
+  level: share_class
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1).
+- rule_id: HX-05
+  source_section: G1
+  rule: Leveraged, inverse or path-dependent strategy
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: fail
+  reason: Applied with NO exception route; source allows a written exception. A screen design choice, not a risk-tolerance
+    claim.
+- rule_id: HX-06
+  source_section: G1
+  rule: Replication method undisclosed or unidentifiable
+  level: fund
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Objective structure test.
+- rule_id: HX-07
+  source_section: G1
+  rule: Material counterparty exposure with insufficient disclosure
+  level: fund
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Objective structure test. 'Material' still needs a numeric or documented anchor.
+- rule_id: HX-08
+  source_section: G1
+  rule: Return depends materially on a mechanism outside the exposure specification
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: fail
+  reason: '''Mandate'' replaced by the published segment specification.'
+- rule_id: HX-09
+  source_section: G1
+  rule: Unbounded or inadequately controlled loss mechanism
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: fail
+  reason: Judged against the segment specification, not an investor mandate.
+- rule_id: HX-10
+  source_section: G1
+  rule: Objective, benchmark, provider, selection or weighting rules unidentifiable
+  level: fund
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Transparency test.
+- rule_id: HX-11
+  source_section: G1
+  rule: Critical data (holdings, NAV, prospectus) permanently unavailable after escalation
+  level: fund
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Escalate first. Our own missing collection route is not permanent unavailability.
+- rule_id: HX-12
+  source_section: G1
+  rule: Fit gate outcome is Fail
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: fail
+  reason: Fit is judged against a neutral segment specification.
+- rule_id: HX-13
+  source_section: G1
+  rule: Issuer not a regulated asset manager or below minimum transparency
+  level: issuer
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Objective issuer test. Minimum transparency standard needs a reviewed checklist.
+- rule_id: HX-14
+  source_section: G1
+  rule: Announced closure or liquidation
+  level: fund
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Objective viability event.
+- rule_id: HX-15
+  source_section: G1
+  rule: Line liquidity insufficient at the investor's size
+  level: trading_line
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: No order size exists. Observable liquidity is still scored under M6.
+- rule_id: C2-DOMICILE
+  source_section: C2
+  rule: Record domicile and its consequences; no automatic score advantage
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: descriptive
+  reason: Record facts; investor-tax consequences deferred.
+- rule_id: C2-REPLICATION
+  source_section: C2
+  rule: 'Physical: candidate; unstable sampling or synthetic: escalate'
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Also listed in F5/G3.
+- rule_id: C2-DERIVATIVES
+  source_section: C2
+  rule: Material derivatives must be transparent and understood
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Leveraged/inverse use falls under HX-05.
+- rule_id: C2-LENDING
+  source_section: C2
+  rule: Undisclosed securities-lending policy
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective disclosure test.
+- rule_id: C3-DISTRIBUTION
+  source_section: C3
+  rule: Accumulating preferred in growth phase
+  level: share_class
+  treatment: deferred
+  outcome_when_triggered: descriptive
+  reason: Investor phase preference. Record both classes.
+- rule_id: C3-CURRENCY
+  source_section: C3
+  rule: Record base, class and look-through currency
+  level: share_class
+  treatment: applied
+  outcome_when_triggered: required_data
+  reason: Needed for like-for-like comparison.
+- rule_id: C3-HEDGING
+  source_section: C3
+  rule: Unexplained hedge cost or hedge tracking
+  level: share_class
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Hedged and unhedged are separate segments' variants.
+- rule_id: C4-AUM
+  source_section: C4
+  rule: Fund AUM below GBP 100m escalates; 100-500m closure assessment (provisional)
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Provisional. Needs an FX convention; MacroDB has no GBP/USD series.
+- rule_id: C4-AGE
+  source_section: C4
+  rule: Fund age under 3 years escalates; under 1 year watchlist (provisional)
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Evidence-availability rule; not a second score penalty (M2).
+- rule_id: C4-ISSUER
+  source_section: C4
+  rule: Issuer minimum standard
+  level: issuer
+  treatment: applied
+  outcome_when_triggered: fail
+  reason: Implemented through HX-13; size alone never qualifies.
+- rule_id: C5-TRANSPARENCY
+  source_section: C5
+  rule: Strategy methodology documented and repeatable
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Fully unidentifiable falls under HX-10.
+- rule_id: C5-MIN-DATA
+  source_section: C5
+  rule: Minimum data set available
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: escalate
+  reason: UK-specific items removed; see H12.
+- rule_id: C6-LINE
+  source_section: C6
+  rule: Each line assessed; eligible exchange is a hard constraint
+  level: trading_line
+  treatment: adapted
+  outcome_when_triggered: required_data
+  reason: Investor-eligible exchange deferred; line identity and liquidity retained.
+- rule_id: PREF-UCITS-GBP
+  source_section: C1/L3
+  rule: UCITS preferred; GBP lines default
+  level: fund_line
+  treatment: deferred
+  outcome_when_triggered: descriptive
+  reason: Optional report views only; no score advantage or default exclusion.
+- rule_id: PRODUCT-SCOPE
+  source_section: L3/L5
+  rule: Index-tracking ETFs only; active ETFs and non-fund ETPs listed separately
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: out_of_scope_register
+  reason: Active deferred; ETC/ETN never relabelled as ETFs.
+- rule_id: E7-FIT
+  source_section: E7
+  rule: 'Fit: Pass / noted differences / conditions / Escalate / Fail'
+  level: fund
+  treatment: adapted
+  outcome_when_triggered: gate
+  reason: '''Pass with conditions'' roles and allocation limits are portfolio concepts; only accepted recorded differences
+    are allowed.'
+- rule_id: E-PORTFOLIO-ROLE
+  source_section: E2/E5
+  rule: Economic purpose as portfolio role; fund overlap test
+  level: portfolio
+  treatment: deferred
+  outcome_when_triggered: descriptive
+  reason: Specifications describe exposure only; overlap is recorded, never a rejection.
+- rule_id: F5-SYNTHETIC
+  source_section: F5/G3
+  rule: Synthetic replication
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-SAMPLING
+  source_section: F5/G3
+  rule: Sampling with unstable tracking
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-DERIVATIVES
+  source_section: F5/G3
+  rule: Material derivatives usage
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-LENDING
+  source_section: F5/G3
+  rule: High lending utilisation or unclear collateral
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-CONCENTRATION
+  source_section: F5/G3
+  rule: Counterparty or collateral concentration
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-HEDGE-DRAG
+  source_section: F5/G3
+  rule: Unexplained hedge drag
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-COMPLEXITY
+  source_section: F5/G3
+  rule: Unjustified high complexity
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-RECENT-CHANGE
+  source_section: F5/G3
+  rule: Recent replication, domicile or lending change
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-CRITICAL-IE
+  source_section: F5/G3
+  rule: Insufficient evidence on a critical structural criterion
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Objective vehicle-quality trigger.
+- rule_id: F5-NON-UCITS
+  source_section: F5
+  rule: Non-UCITS structure suitable for the investor
+  level: fund
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1). Non-UCITS alone
+    does not escalate.
+- rule_id: G3-FIT-ESCALATE
+  source_section: G3
+  rule: Fit outcome is Escalate
+  level: fund
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Unresolved Fit question.
+- rule_id: G3-LIQUIDITY
+  source_section: G3
+  rule: Liquidity beyond a review level
+  level: trading_line
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Review level not yet calibrated.
+- rule_id: D-ISSUER-EVENT
+  source_section: D5/G3
+  rule: Unresolved material conduct or operational finding
+  level: issuer_scope
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Only the affected scope is placed on watchlist.
+- rule_id: D-CRITICAL-IE
+  source_section: D4
+  rule: IE on governance, operations or transparency
+  level: issuer
+  treatment: applied
+  outcome_when_triggered: escalate
+  reason: Missing evidence is not a rating of 1.
+- rule_id: H12-REGULATORY
+  source_section: H12
+  rule: Investor accessibility and account status
+  level: share_class
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1).
+- rule_id: H12-LIQUIDITY
+  source_section: H12
+  rule: Liquidity evidence appropriate to trade size
+  level: trading_line
+  treatment: adapted
+  outcome_when_triggered: required_data
+  reason: Observable spread and underlying evidence required; size test deferred.
+- rule_id: H12-OTHER
+  source_section: H12
+  rule: Identity, Fit, structure, efficiency and governance evidence packages
+  level: all
+  treatment: applied
+  outcome_when_triggered: required_data
+  reason: Critical or IE mandatory field blocks selection.
+- rule_id: I-CAPITAL
+  source_section: I
+  rule: Minimum capital, position size and portfolio capacity
+  level: investor
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Never used to reject or to limit universe size.
+- rule_id: A-MANDATE
+  source_section: A
+  rule: Objectives, capital, reserve, investor inputs
+  level: investor
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Investor, platform or account dependent; no mandate exists at this stage (plan section 1).
+- rule_id: M1-WEIGHTS
+  source_section: M1
+  rule: Efficiency 35 / Tradability 25 / Structure 20 / Issuer 20
+  level: score
+  treatment: applied
+  outcome_when_triggered: score
+  reason: Provisional.
+- rule_id: M2-M4-EFFICIENCY
+  source_section: M2-M4
+  rule: TD 50 / TE 30 / OCF 20
+  level: score
+  treatment: adapted
+  outcome_when_triggered: score
+  reason: Two calibration variants because OCF is already inside TD; owner choice required.
+- rule_id: M5-PEERS
+  source_section: M5
+  rule: Percentiles with peer minimum 10, else anchors
+  level: score
+  treatment: applied
+  outcome_when_triggered: score
+  reason: Provisional; anchors not yet written.
+- rule_id: M6-TRADABILITY
+  source_section: M6
+  rule: Secondary 50 / underlying 30 / primary 20
+  level: score
+  treatment: adapted
+  outcome_when_triggered: score
+  reason: Trade-size ratio deferred.
+- rule_id: M7-STRUCTURE
+  source_section: M7/F3
+  rule: Equal-weighted applicable structural ratings
+  level: score
+  treatment: adapted
+  outcome_when_triggered: score
+  reason: Replication rating must not re-score realised tracking.
+- rule_id: M8-ISSUER
+  source_section: M8/D
+  rule: Eight issuer dimensions with source weights
+  level: score
+  treatment: adapted
+  outcome_when_triggered: score
+  reason: Segment capability must not re-add the same fund's tracking difference.
+- rule_id: M9-APPROVAL
+  source_section: M9
+  rule: Gates, cutoff and component floors
+  level: selection
+  treatment: adapted
+  outcome_when_triggered: gate
+  reason: Outcome is selected_for_research_universe, not Approved. Cutoff and floors unset.
+- rule_id: M10-M11-MISSING
+  source_section: M10-M11
+  rule: NA reweights; IE stays missing; confidence separate
+  level: score
+  treatment: adapted
+  outcome_when_triggered: score
+  reason: Plan adds 0-100 uncertainty bounds; incomplete required score cannot be selected.
+- rule_id: M12-M13-ROBUSTNESS
+  source_section: M12-M13/L6
+  rule: Weight, cutoff, peer and outlier sensitivity
+  level: validation
+  treatment: applied
+  outcome_when_triggered: validation
+  reason: Required before parameters are frozen.
+- rule_id: M14-PIT
+  source_section: M14/B5
+  rule: Only information available at the selection date
+  level: all
+  treatment: adapted
+  outcome_when_triggered: validation
+  reason: Current screen only; no historical selection claim.
+- rule_id: M15-NOT-SCORED
+  source_section: M15
+  rule: Returns, Sharpe, volatility, yield, domicile, labels not scored
+  level: score
+  treatment: applied
+  outcome_when_triggered: score
+  reason: Applied unchanged.
+- rule_id: J-MONITORING
+  source_section: J
+  rule: Evidence refresh and re-screening
+  level: monitoring
+  treatment: adapted
+  outcome_when_triggered: monitoring
+  reason: No orders, switching or rebalance engine.
+- rule_id: J5-REPLACEMENT
+  source_section: J5
+  rule: Replacement and transition cost
+  level: portfolio
+  treatment: deferred
+  outcome_when_triggered: deferred
+  reason: Portfolio decision.
+- rule_id: K-ANNUAL
+  source_section: K
+  rule: Annual re-screening checklist
+  level: monitoring
+  treatment: adapted
+  outcome_when_triggered: monitoring
+  reason: Investor circumstance, account and trade-size items deferred.

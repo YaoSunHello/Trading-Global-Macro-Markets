@@ -1,0 +1,65 @@
+{
+  "study_id": "etf_screening",
+  "generated_at": "2026-12-01T11:53:59.917296+00:00",
+  "scope": "latest stored coverage screen only; not calendar completeness, PIT replay, or research approval",
+  "quality_scope": "quality/gap flags cover all stored history and require study-window review",
+  "requirements_sha256": "d59e92eb991d4746bf056d66f6336494cfcdd87e25e4c727c304f0005fa0d911",
+  "items": [
+    {
+      "requirement": {
+        "series_id": "UCITS_ETF01.adj_close",
+        "provider": "yahoo",
+        "field": "adj_close",
+        "start": "2021-11-30",
+        "end": "2026-11-30",
+        "require_pit": false,
+        "end_tolerance_days": 0,
+        "purpose": "Existing CSPX listing-price discovery probe; five-year window plus initial price. Not NAV or tracking evidence."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "needs_update",
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "2010-09-15",
+        "last_date": "2026-11-25",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series UCITS_ETF01.adj_close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "ETF.PROPOSED.SHARE_CLASS.nav_total_return",
+        "provider": "issuer_official_proposed",
+        "field": "nav_total_return",
+        "start": "2021-11-30",
+        "end": "2026-11-30",
+        "require_pit": false,
+        "end_tolerance_days": 0,
+        "purpose": "Explicit unregistered placeholder exposing the NAV input gap; replace with verified share-class and provider identities before collection."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "unregistered_mapping"
+      ]
+    },
+    {
+      "requirement": {
+        "series_id": "INDEX.PROPOSED.MATCHED.total_return",
+        "provider": "index_official_proposed",
+        "field": "total_return",
+        "start": "2021-11-30",
+        "end": "2026-11-30",
+        "require_pit": false,
+        "end_tolerance_days": 0,
+        "purpose": "Explicit unregistered placeholder exposing matching benchmark gap; not an instruction to add invented series."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "unregistered_mapping"
+      ]
+    }
+  ]
+}

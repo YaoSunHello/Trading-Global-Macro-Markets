@@ -1,0 +1,27 @@
+study_id: etf_screening
+availability_policy: Current evidence screen only; no historical selection claim. Discovery probes are not scoring inputs.
+data:
+  - series_id: UCITS_ETF01.adj_close
+    provider: yahoo
+    field: adj_close
+    start: '2021-11-30'
+    end: '2026-11-30'
+    require_pit: false
+    end_tolerance_days: 0
+    purpose: Existing CSPX listing-price discovery probe; five-year window plus initial price. Not NAV or tracking evidence.
+  - series_id: ETF.PROPOSED.SHARE_CLASS.nav_total_return
+    provider: issuer_official_proposed
+    field: nav_total_return
+    start: '2021-11-30'
+    end: '2026-11-30'
+    require_pit: false
+    end_tolerance_days: 0
+    purpose: Explicit unregistered placeholder exposing the NAV input gap; replace with verified share-class and provider identities before collection.
+  - series_id: INDEX.PROPOSED.MATCHED.total_return
+    provider: index_official_proposed
+    field: total_return
+    start: '2021-11-30'
+    end: '2026-11-30'
+    require_pit: false
+    end_tolerance_days: 0
+    purpose: Explicit unregistered placeholder exposing matching benchmark gap; not an instruction to add invented series.

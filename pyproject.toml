@@ -12,6 +12,7 @@ dependencies = ["duckdb>=1.0", "pandas>=2.0", "pyarrow>=14", "requests>=2.31", "
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 monthly-report = ["pypdf>=5", "PyMuPDF>=1.24,<2", "exchange-calendars==4.11.3", "matplotlib>=3.8"]
+etf = ["openpyxl>=3.1", "pypdf>=5"]
 backtest = ["backtrader==1.9.78.123"]
 vix-study = ["backtrader==1.9.78.123", "exchange-calendars==4.11.3", "matplotlib>=3.8"]
 themed-report = ["reportlab>=4.4,<5", "matplotlib>=3.8", "PyMuPDF>=1.24,<2"]
