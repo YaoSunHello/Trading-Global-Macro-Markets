@@ -1,0 +1,49 @@
+schema_version: 1
+study_id: REPLACE_ME
+release_version: "0.1.0"
+status: candidate  # approved_research requires documented human review; never live-trading approval
+research_question: null
+paper_references: []
+methodology: null
+study_plan: null
+code:
+  git_commit: null
+  source_snapshot_manifest: null  # Required for code not recoverable from the recorded commit
+  dependency_versions: null
+data:
+  catalog_snapshot: null
+  gap_assessment: null
+  source_and_transformation_manifests: []
+  availability_and_quality_decisions: []
+components: []  # Name, implementation version/hash, parameters, supplied definition configuration
+fitted_models: []  # Artifact/hash, implementation reference, train period, preprocessing, split/refit policy
+reuse_summary:
+  reused: []
+  extended: []
+  added: []
+  registry_references: []
+  new_implementation_rationale: null
+reproduction:
+  command: null
+  expected_outputs: []
+reporting:
+  report: null
+  charts: []
+  theme_spec_sha256: null
+  font_and_layout_review: null
+  exceptions: []
+validation:
+  evidence: []
+  benchmark_and_cost_review: null
+  leakage_and_survivorship_review: null
+  robustness_checks: []
+  failure_cases: []
+  known_limitations: []
+review:
+  status: pending
+  reviewer: null
+  approval_date: null
+  evidence: null
+  applicability_conditions: []
+  live_trading_approved: false
+artifacts: {}  # Relative path -> SHA-256, including the final report and chart/model artifacts

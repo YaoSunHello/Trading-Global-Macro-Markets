@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "study_id": "market_regime",
+  "release_version": "2026-11-25-theme-1.0.0",
+  "status": "candidate_presentation_revision_not_approved_research",
+  "generated_at": "2026-11-27T16:27:32.919123+00:00",
+  "data_as_of": "2026-11-25T23:11:23.284989+00:00",
+  "new_data_collection": false,
+  "methodology_changed": false,
+  "live_trading_approved": false,
+  "source_archive": "research/market_regime/actual_runs/20261125T231059Z-6fbd7372",
+  "source_manifest_sha256": "0770a792b44ef146772c5ef3228e4ef0fddb87c568015a5177aeb8028006180d",
+  "source_artifacts": {
+    "metrics.csv": "bd8f5814f7560037ab2e97d4eb764d7bc55ec627014e4d831d6771a8f4c41ea8",
+    "metrics_lag1.csv": "a1692bfb03af194b21df81170298a19eadb66ed4783e5d5eedab8e0846566a57",
+    "identities.csv": "ac28cdc6ddedb75f798ef71e44abc0a6a619ce55abd4e9f3c65edeb4bf3bf3e3",
+    "price_metrics.csv": "ef6f074930203b1116e1d772621e3c0f8a80cf796c66baab62c034be21ad8619",
+    "price_identities.csv": "35a5a35bfa9094abc598d69b45047452c0dd20ccc2667c06a531fa926e1323e0",
+    "top_candidates.csv": "cbc2b984a24ac1ba5cbf7a3d9870d13b7a6a90510904c2c4c370e2413d68df9d",
+    "bottom_candidates.csv": "9b1fd7173ca495f7df9e12d753fdb0d65a98c8fca0872a82fc1a6f057f1f8e63",
+    "coverage.csv": "81382542592598f8b1bdd3710434349701bc5c6356abe4248988d6ce59e5e227",
+    "ranking_own_life_stressed.csv": "17cf2004f9f4cafdd16990a21f0c05830888047de49b2129ecdd5d4d61aa64b8",
+    "ranking_config.json": "1f7520018aacaab8406553664a9a2b9555487e53f61bb2add8017eff8e60019f",
+    "methodology.json": "2e29465e29fc0df4710301590f2724a10f6c3ea1858c31dcd10bdc4868b92896",
+    "performance_spec.json": "b3da41e698ed21d4e835168cbdd1e2cc57a37214ef57d26cb4bac0ef8375169e",
+    "live_snapshot/summary.json": "f5af73de18bc70bcfc77aac423041aeae84209bfc3c9716253375e18cb81d9da",
+    "inputs/historical_labels.parquet": "9c6bd7f9ac079b76e0d689fb0f66c49afad4e9707bed1313e1da4af91012b406"
+  },
+  "reporting": {
+    "name": "Yao's Secret",
+    "spec_sha256": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "implementation_sha256": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "available_fonts": {
+      "Cormorant Garamond": true,
+      "Inter": true,
+      "Antic": true,
+      "Noto Serif SC": false,
+      "Noto Sans SC": false
+    },
+    "page_format": "A4 portrait",
+    "margins_mm": {
+      "sides": 25,
+      "top_bottom": 22
+    },
+    "font_artifacts": {
+      "assets/fonts/README.md": "0496da997f03c8362d6ee2628fefef6ddcaf4831e264eec84a73a217ace909ad",
+      "assets/fonts/antic/Antic-Regular.ttf": "c5452292fc4356733af7b2d75d3a22ce4f782a519fce1ae9229947f1a5e39c89",
+      "assets/fonts/antic/OFL.txt": "c1f8e0feb0babaacf774b971bcfd791e44125b9d61ff074e4c20924e9661556e",
+      "assets/fonts/cormorant-garamond/CormorantGaramond-Medium.ttf": "d20258ecf7fcbe046e0dd1703791974110031c685a56c16caf6728b8fcc3fffe",
+      "assets/fonts/cormorant-garamond/CormorantGaramond-Regular.ttf": "aba4d0a0205a57abc489db3c1c1531b4f4e59fbe5c596912be5a3b821a06efc0",
+      "assets/fonts/cormorant-garamond/CormorantGaramond-SemiBold.ttf": "de1b7923fbc20ce742f6498d085ad0b64dc3625efbd8bdb2f01dc70e1e7a6edd",
+      "assets/fonts/cormorant-garamond/OFL.txt": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956",
+      "assets/fonts/inter/Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
+      "assets/fonts/inter/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "assets/fonts/inter/Inter-SemiBold.ttf": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3",
+      "assets/fonts/inter/LICENSE.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    "pages": {
+      "market-regime.pdf": 2,
+      "etf-performance.pdf": 14
+    }
+  },
+  "scope": {
+    "measured_etfs": 35,
+    "proposed_etf_rows": 38,
+    "unranked_price_series": 43
+  },
+  "methodology": "Frozen convention-v1.3+M1, detector v1.2/1.2-S1, performance-0.3",
+  "reuse": {
+    "reused": [
+      "Frozen metrics/ranks/labels and original source archive",
+      "research_reporting palette, chart export and font registration",
+      "accepted_window / regime_episodes and existing replay/seal validation"
+    ],
+    "added": [
+      {
+        "name": "yao_a4_report",
+        "version": "1.0.0",
+        "parameters": {},
+        "registry": "research/components.yaml",
+        "implementation": "src/research_reporting/pdf.py"
+      }
+    ],
+    "rationale": "The reviewed A2 renderer cannot provide the requested A4 typography/layout without changing pinned code. Add a reusable presentation-only template, not duplicate analytics."
+  },
+  "code": {
+    "git_commit": "fe02a14a29bcdbcc94fc8c81297dfbee3ea8ca6f",
+    "dirty_source_snapshot": {
+      "research/market_regime/themed_report.py": "688860b8a0323540aea99feb121693b85e815cd3f3ec97a09067288aa85ede0d",
+      "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+      "src/research_reporting/pdf.py": "fc10abc1a352ca72e4eff434bdca63b7f1a6226c567b57f0c0c135ac798035b8",
+      "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+      "research/components.yaml": "4ad1e409ae9d3444ee04c37a1281edc6f06823819b0d878a0ad58dd2b81ba97d"
+    }
+  },
+  "dependencies": {
+    "matplotlib": "3.10.1",
+    "reportlab": "4.4.2",
+    "PyMuPDF": "1.28.2",
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.0",
+    "fonttools": "4.56.0",
+    "Pillow": "11.1.0"
+  },
+  "reproduction_command": "PYTHONPATH=src:. python -m research.market_regime.themed_report --source research/market_regime/actual_runs/20261125T231059Z-6fbd7372 --out research/releases/market_regime/NEW_VERSION",
+  "review": {
+    "status": "pending_human_research_review",
+    "approval_date": null,
+    "conditions": [
+      "Retrospective saved-input evidence; not a refreshed live assessment",
+      "Own-currency/unequal-history and measurement limitations retained"
+    ]
+  },
+  "artifacts": {
+    "charts/regime-timeline.png": "8b5eabce7219a627c0b914ccef2de43b86fe12e84b52467f24277be599950f43",
+    "charts/regime-timeline.svg": "469a3151a0d69b3d3114c89fca00fa7d7a7f28cc5d5cddd95fce30a6ac47e5c5",
+    "code_snapshot/research/components.yaml": "4ad1e409ae9d3444ee04c37a1281edc6f06823819b0d878a0ad58dd2b81ba97d",
+    "code_snapshot/research/market_regime/themed_report.py": "688860b8a0323540aea99feb121693b85e815cd3f3ec97a09067288aa85ede0d",
+    "code_snapshot/src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "code_snapshot/src/research_reporting/pdf.py": "fc10abc1a352ca72e4eff434bdca63b7f1a6226c567b57f0c0c135ac798035b8",
+    "code_snapshot/yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "displayed-evidence.json": "d620c3dfaba64781a7ecc0d086800a07fd1235c62ccdd527d038d3f675b2129d",
+    "etf-performance.pdf": "006465576ac816d440a78b6969eb5f0c20822fd2f8e7918006159c4de11704e2",
+    "market-regime.pdf": "e62f5a34bf8c12975e0b9b1ae81755b27fb5baad7560af98cf2bcfa61fd5379d",
+    "validation.json": "665a77edd09d9856204f2c9ef36818a11c3b8ad95db63c309109f8067957fd6d"
+  },
+  "validation": "validation.json"
+}

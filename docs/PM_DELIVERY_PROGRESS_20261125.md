@@ -38,7 +38,8 @@ through **25 November**, and published `monthly_runs/latest.pdf`.
 Current rules-based result: **Early Recession, stressed**.
 
 Final combined regression scope: **121 tests passed in 26.39 seconds**
-(`tmp/monthly-validation-final.txt`). Exact-output feature caching was checked
+(the redundant scratch receipt was removed during the 2026-11-27 cleanup;
+this result is retained here). Exact-output feature caching was checked
 against the original detector across exclusions; frozen detector files remain
 unchanged. Actual concurrent invocation was rejected before a second writer.
 The initial slower trial was deliberately interrupted without publication;

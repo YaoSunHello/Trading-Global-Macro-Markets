@@ -3,7 +3,10 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from pathlib import Path
 import sys
+
+import yaml
 
 from . import catalog, db
 from .access import MacroDB
@@ -28,6 +31,11 @@ def main(argv=None) -> int:
     p.add_argument("--series", nargs="*"); p.add_argument("--full", action="store_true", help="rebuild every series")
     p = sub.add_parser("report", help="write coverage & quality reports")
     p.add_argument("--series", nargs="*")
+    p = sub.add_parser("catalog-report", help="read-only dataset/source/coverage/storage/update inventory")
+    p.add_argument("--out", type=Path)
+    p = sub.add_parser("assess-data", help="read-only pre-study coverage gap screen; never fetches data")
+    p.add_argument("requirements", type=Path)
+    p.add_argument("--out", type=Path)
     p = sub.add_parser("export", help="export Parquet snapshots")
     p = sub.add_parser("query", help="print series data")
     p.add_argument("series", nargs="+"); p.add_argument("--start"); p.add_argument("--end")
@@ -48,9 +56,31 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     kw = {k: v for k, v in (("home", a.home), ("config_dir", a.config)) if v}
     st = Settings(**kw)
-    con = db.connect(st)
-    registry = ProviderRegistry.from_yaml(st.providers_yaml)
+    read_only = a.cmd in {"catalog-report", "assess-data"}
+    con = db.connect(st, read_only=read_only)
 
+    if read_only:
+        try:
+            from .research import assess_gaps, data_catalog
+
+            registry = ProviderRegistry.from_yaml(st.providers_yaml)
+            inventory = data_catalog(con, st, registry)
+            if a.cmd == "catalog-report":
+                output = a.out or st.reports_dir / "data_catalog.csv"
+                output.parent.mkdir(parents=True, exist_ok=True)
+                inventory.to_csv(output, index=False)
+                print(output)
+                return 0
+            assessment = assess_gaps(inventory, yaml.safe_load(a.requirements.read_text()))
+            text = json.dumps(assessment, indent=2, default=str)
+            if a.out:
+                a.out.parent.mkdir(parents=True, exist_ok=True)
+                a.out.write_text(text + "\n")
+            print(text)
+            return 2 if any(item["issues"] for item in assessment["items"]) else 0
+        finally:
+            con.close()
+    registry = ProviderRegistry.from_yaml(st.providers_yaml)
     if a.cmd == "init":
         print(json.dumps(catalog.sync_all(con, st, registry)))
     elif a.cmd == "ingest":

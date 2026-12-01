@@ -1,0 +1,20 @@
+# Copy into a new study workspace; these dates are an example, not today's freshness target.
+study_id: example_macro_hypothesis
+availability_policy: "Explicitly reconstruct restated market availability; no historical-vintage claim."
+data:
+  - series_id: US.CPI.ALL_ITEMS.SA
+    provider: fred
+    field: value
+    start: "1994-01-01"
+    end: "2026-10-01"
+    require_pit: true
+    end_tolerance_days: 0
+    purpose: Inflation inputs, including the separately specified warm-up period.
+  - series_id: SPY.adj_close
+    provider: yahoo
+    field: adj_close
+    start: "1994-01-03"
+    end: "2026-11-25"
+    require_pit: false
+    end_tolerance_days: 0
+    purpose: Benchmark; exact exchange-calendar and adjusted-price checks still required.

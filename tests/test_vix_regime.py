@@ -39,6 +39,36 @@ def fixture():
     return versions, rule, MarketData(bars), closes
 
 
+@pytest.mark.parametrize("drawdown", [False, True])
+def test_shared_comparison_rendering_preserves_wealth_and_drawdown_values(tmp_path, monkeypatch, drawdown):
+    from research.vix_regime import run
+    import research_reporting
+
+    _, _, markets, closes = fixture()
+    equity = pd.Series([100_000., 90_000., 110_000., 100_000., 105_000.], index=closes)
+    frame = pd.DataFrame({"timestamp": closes, "equity": equity.to_numpy(), "strategy": "XOP"})
+    original = frame.copy(deep=True)
+    captured = {}
+    monkeypatch.setattr(research_reporting, "font_status", lambda: {"Inter": True})
+
+    def capture(figure, path, **disclosure):
+        captured["strategy"] = figure.axes[0].lines[0].get_ydata()
+        captured["asset"] = figure.axes[0].lines[1].get_ydata()
+        captured["spy"] = figure.axes[0].lines[2].get_ydata()
+        captured["disclosure"] = disclosure
+        return path
+
+    monkeypatch.setattr(run, "export_chart", capture)
+    path = run.plot_comparison(tmp_path, [frame], markets, drawdown=drawdown)
+    expected = equity / equity.cummax().clip(lower=100_000) - 1 if drawdown else equity / 100_000
+    np.testing.assert_array_equal(captured["strategy"], expected)
+    np.testing.assert_array_equal(captured["asset"], np.zeros(5) if drawdown else np.ones(5))
+    np.testing.assert_array_equal(captured["spy"], np.zeros(5) if drawdown else np.ones(5))
+    assert "not a historical vintage cutoff" in captured["disclosure"]["as_of"]
+    assert path.name == ("drawdowns.png" if drawdown else "comparison.png")
+    pd.testing.assert_frame_equal(frame, original)
+
+
 def test_backwardation_and_equality_hold_etf_contango_holds_spy():
     versions, rule, _, closes = fixture()
     signals = generate_signals(rule, pair_inputs(versions, "XOP"), closes)

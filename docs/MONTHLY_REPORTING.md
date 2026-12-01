@@ -86,6 +86,11 @@ exposures remain research limitations, not guarantees of future performance.
 
 ## Archive and troubleshooting
 
+Follow the [workspace retention policy](WORKSPACE_RETENTION.md) during monthly
+maintenance. Pinned baselines and published/meaningful revisions remain
+protected. Never partially prune a sealed archive or generate previews inside
+it; exact file inventories are checked as well as hashes.
+
 `research/market_regime/monthly_runs/YYYY-MM/RUN-ID/` contains the PDF and preview,
 metrics, identity and ranking tables, price/provenance Parquets, live input and
 prior-state snapshots, quality reports, code/configuration copies, status and

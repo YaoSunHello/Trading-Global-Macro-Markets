@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "study_id": "market_regime",
+  "report": "regime_brief",
+  "version": "2026-11-28-v1",
+  "status": "candidate_presentation_not_approved_research",
+  "live_trading_approved": false,
+  "generated_at": "2026-11-28T15:52:49.556495+00:00",
+  "data_as_of": "2026-11-25T23:11:23.284989+00:00",
+  "new_data_collection": false,
+  "methodology_changed": false,
+  "source_archive": "research/market_regime/actual_runs/20261125T231059Z-6fbd7372",
+  "source_artifacts": {
+    "manifest.json": "0770a792b44ef146772c5ef3228e4ef0fddb87c568015a5177aeb8028006180d",
+    "live_snapshot/summary.json": "f5af73de18bc70bcfc77aac423041aeae84209bfc3c9716253375e18cb81d9da",
+    "inputs/historical_labels.parquet": "9c6bd7f9ac079b76e0d689fb0f66c49afad4e9707bed1313e1da4af91012b406",
+    "live_snapshot/assessment.parquet": "2119a5f64a60e877309aeafec13fac02ab88f069f34581ac450eebcc0ea7c4be",
+    "live_snapshot/freshness.csv": "f81a6e46490add4bedc6a52f25d209e2b69bb2953539cf5f7334d622bff3b730"
+  },
+  "display_conventions": {
+    "dates": "dd/mm/yyyy",
+    "header": "author and render date only",
+    "footer": "This report is for research purposes only and is not investment advice; any accompanying video is for entertainment purposes only."
+  },
+  "reuse": {
+    "reused": [
+      "yao_a4_report@1.0.0 (optional footer argument added, default unchanged)",
+      "themed_report.timeline",
+      "performance_report.accepted_window",
+      "run.verify_run",
+      "sealed labels/assessment/freshness of the 25/11/2026 archive"
+    ],
+    "added": [
+      "research/market_regime/regime_brief.py (narrative + four theme line charts)"
+    ],
+    "rationale": "Existing themed report is pinned to an ETF-focused narrative and footer; the brief needs a different story order without touching that release."
+  },
+  "reporting": {
+    "name": "Yao's Secret",
+    "spec_sha256": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "implementation_sha256": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "available_fonts": {
+      "Cormorant Garamond": true,
+      "Inter": true,
+      "Antic": true,
+      "Noto Serif SC": false,
+      "Noto Sans SC": false
+    },
+    "pages": 7
+  },
+  "code": {
+    "git_commit": "fe02a14a29bcdbcc94fc8c81297dfbee3ea8ca6f",
+    "dirty_source_snapshot": {
+      "research/market_regime/regime_brief.py": "6012a1b98753886c22610e0babba3b7ed6aff11ba36918e5ab89c5c4cd3a1cf7",
+      "src/research_reporting/pdf.py": "cbd8d2946615cdae7487f721cf9bd948db4b8c588ed57cb08e10bdd17b2da675",
+      "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+      "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed"
+    }
+  },
+  "dependencies": {
+    "matplotlib": "3.10.1",
+    "reportlab": "4.5.1",
+    "PyMuPDF": "1.28.2",
+    "pandas": "3.1.1"
+  },
+  "reproduction_command": "PYTHONPATH=src:. python -m research.market_regime.regime_brief --out <new dir>",
+  "review": {
+    "status": "pending_human_research_review"
+  },
+  "artifacts": {
+    "code_snapshot/research/market_regime/regime_brief.py": "6012a1b98753886c22610e0babba3b7ed6aff11ba36918e5ab89c5c4cd3a1cf7",
+    "code_snapshot/src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "code_snapshot/src/research_reporting/pdf.py": "cbd8d2946615cdae7487f721cf9bd948db4b8c588ed57cb08e10bdd17b2da675",
+    "code_snapshot/yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "displayed-evidence.json": "5b5e25effaf160edf0a4b49c162aa45997ebc7130b12be4a7162b3a8e3d193c0",
+    "regime-brief.pdf": "0eaab630f4f19be52530006695bed7c9d3d4a5f886613695cf4fc3b5706bc4da"
+  }
+}

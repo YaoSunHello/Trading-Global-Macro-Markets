@@ -2,6 +2,7 @@ signals:
   - signal_id: cyclical_defensive_42_v1
     status: candidate_unvalidated
     definition_version: "1.0.0"
+    component_reference: {name: cyclical_defensive_42, version: "1.0.0", registry: research/components.yaml}
     definition: research/equity_treasury/spec.py::FEATURE
     implementation: research/equity_treasury/feature.py
     provenance: macrodb Yahoo adjusted closes, Bronze IDs and raw-response hashes

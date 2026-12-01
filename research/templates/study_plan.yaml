@@ -1,0 +1,32 @@
+schema_version: 1
+study_id: REPLACE_ME
+stage: exploratory
+research_question: null
+paper_references: []  # DOI/URL/citation and the precise claim/section being tested
+hypothesis: null
+falsification_criteria: null
+time_horizon: null
+asset_search:
+  studies_checked: []
+  component_registry_queries: []
+  data_catalog_snapshot: null
+data_requirements: data_requirements.yaml
+gap_assessment: null
+gap_decisions: []  # Missing/stale data, targeted refresh/backfill decision and reason
+reuse:
+  reused: []  # Stable name, version, parameters and component.provenance()
+  extended: []  # Compatibility decision, new version if needed
+  added: []  # Shared path, registry name/version, tests, and why existing assets do not fit
+  new_implementation_rationale: null  # "No new implementation" is a valid explicit answer
+methodology:
+  universe: null
+  primary_outcomes: []
+  benchmarks: []
+  execution_and_costs: null
+  availability_and_survivorship: null
+  validation_and_robustness: []
+  exploratory_vs_confirmatory: null
+components: []
+fitted_models: []  # See docs/REUSE_FIRST_RESEARCH.md; implementations and fitted artifacts are separate
+reproduction_command: null
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md

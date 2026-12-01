@@ -77,6 +77,18 @@ before outcomes. Do not edit code during a run or overwrite prior outputs.
 
 ## Reading results
 
+New wealth charts and notebook drawdown charts share the renderer derived from
+[Yao's Secret](../yao-secret-theme.md). Sources, dates, palette and export
+formats are centralized; missing brand fonts are disclosed rather than
+silently treated as compliant. See [style adoption and remaining work](REPORTING_STYLE.md).
+Historical images and frozen numerical results are not overwritten.
+
+Repeated historical contango/cash runs have been reduced to
+[compact retained evidence](../research/vix_regime/retained_results/INDEX.md).
+Complete representatives of the distinct historical methods and the current
+ETF/SPY rotation remain under `research/vix_regime/runs/`; the index explains
+which payloads were shared. These methods must not be conflated.
+
 Open the new run's `SUMMARY.md` and `comparison.png`. `comparison.csv` compares
 net portfolio outcomes; `primary_signal_summary.csv` shows the primary
 conditional signal outcomes. `signal_comparison.csv` retains all declared

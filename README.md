@@ -1,139 +1,281 @@
-# macrodb — historical financial & economic database
+# Systematic macro trading research
 
-Provider-agnostic, free-data-first database for quantitative research. DuckDB + Parquet,
-Bronze → Silver (+ shared reference data). **Gold, signals, features and backtests are out of scope.**
+Turn paper-based hypotheses into reproducible evidence about macro trading
+signals and strategies. The workflow connects source research, a shared economic
+and market database, statistical signal evaluation, portfolio backtests, and
+graphical reports explaining what worked, what failed, and why.
 
-> The database defines the data. Provider adapters determine how to acquire it. Downstream research determines how to use it.
+**Current stage:** building and checking a consistent backtesting framework and
+defining a rigorous research methodology. Existing studies and engineering
+checks are a foundation, not proof that the framework is fully validated or
+that any strategy will be profitable. This is ongoing, collaborative research
+and engineering work, not a live trading system.
 
-```bash
-python3 -m pip install -e '.[dev]'     # or: PYTHONPATH=src
-macrodb init && macrodb ingest --provider ecb treasury && macrodb build-silver && macrodb report
-python3 -m pytest                       # 97 tests, no network needed
+## Reporting identity
+
+[Yao's Secret theme](yao-secret-theme.md) is the source of truth for the visual
+identity of **all new reports and report components**: warm Paper backgrounds,
+Ink text, restrained Sky accents, fixed chart colours, typography, and formats.
+Preserve this file and any supporting fonts, templates, and reusable styling
+during cleanup. Styling must never change a signal, backtest assumption,
+benchmark, sample, or reported result.
+
+The shared `src/research_reporting/` component provides scoped Matplotlib
+defaults, PNG/PDF/SVG chart export, source/as-of/disclaimer captions, palette
+and heatmap primitives, font checks, and opt-in HTML/A4 CSS. For example:
+
+```python
+from research_reporting import chart_style, export_chart, register_fonts
+import matplotlib.pyplot as plt
+
+register_fonts("assets/fonts")  # licensed local Inter/Cormorant/Antic faces; no download
+with chart_style():  # use require_fonts=True when final typography must be enforced
+    fig, ax = plt.subplots()
+    ax.plot(dates, values)  # supplied by the research; styling never selects data
+    ax.set(title="A factual takeaway", ylabel="Measure and units")
+    export_chart(fig, "chart.png", source="Actual source", as_of="YYYY-MM-DD")
+    plt.close(fig)
 ```
 
-| Doc | Contents |
+**Applied now:** new VIX runner wealth charts and notebook drawdown charts use
+the same themed renderer, with unchanged numerical series and 1456-pixel-wide
+PNG export. New VIX runs record the theme and implementation hashes and font
+availability. Existing report files and sealed historical runs are unchanged.
+
+**New themed PDFs:** the market-regime snapshot and full ETF/price-series
+analysis now have a separate A4 portrait presentation revision using embedded
+Inter, Cormorant Garamond and Antic, from the unchanged theme specification.
+See [the reports and offline reproduction command](docs/THEMED_MARKET_REPORTS.md).
+The shared PDF template is registered as `yao_a4_report@1.0.0`.
+
+**Still needed:** supply Noto Chinese fonts when generating Chinese reports,
+migrate other legacy inflation/pairs/HTML/PDF generators, and review integration
+into the monthly publisher. The English fonts are bundled locally under
+`assets/fonts/`, not installed system-wide; register them before rendering.
+The hash-pinned monthly publisher remains on its reviewed A2 landscape format;
+the new PDFs do **not** silently replace that reviewed configuration.
+CSS and colour helpers alone do not make a report compliant. See
+[reporting style: implementation and alignment](docs/REPORTING_STYLE.md).
+
+## Research workflow and standards
+
+**Check existing assets -> assess gaps -> reuse or extend components -> run
+research -> validate -> publish an approved research version.**
+
+Before collecting data, implementing a feature, or launching a new study, read
+the [study/findings index](research/studies.yaml), search the
+[versioned component registry](research/components.yaml), and assess actual
+local coverage using the existing central registrations:
+
+```bash
+python -m macrodb.cli catalog-report
+python -m macrodb.cli assess-data research/templates/data_requirements.yaml \
+  --out data/reports/example-gap-assessment.json
+```
+
+These commands are read-only and never fetch data. The catalog records sources,
+fields, frequencies, coverage, storage and update modes. Exit 2 from the gap
+screen means action/review is needed; a reuse candidate still needs calendar,
+vintage and study-specific quality checks. Refresh only identified gaps where
+the provider supports it; document unavoidable full requests/backfills.
+
+Use the [study/release templates](research/templates/), document reused/added
+assets and why any new implementation is needed, and resolve supported
+components through `research_library` with **name, version and parameters**.
+Shared fitting code is separate from fitted artifacts, which require training
+periods, preprocessing and split/refit provenance.
+
+[The full workflow and promotion criteria](docs/REUSE_FIRST_RESEARCH.md) and
+[repository instructions](AGENTS.md) make these checks part of everyday work.
+Future finalized versions belong in [research/releases/](research/releases/README.md).
+None of the existing studies has been retroactively approved under this policy.
+Human research approval requires reproducible evidence, robustness/limitations,
+style review and dated applicability conditions; it is **not live-trading
+authorization**. Publish new versions rather than overwriting old conclusions.
+
+1. Define the economic mechanism, signal, universe, timing, primary outcomes,
+   benchmarks, and failure criteria before inspecting performance. Record
+   exploratory alternatives separately; do not silently tune a frozen study.
+2. Enrich the shared database and ingestion pipeline first. Research consumes
+   stored data rather than independently downloading replacement inputs.
+   Preserve source responses, observation versions, availability clocks,
+   quality flags, and explicit missing-data decisions.
+3. Use consistent, disclosed price, currency, cash, sizing, execution, and cost
+   assumptions within each comparison. Include appropriate benchmarks and
+   transaction costs where portfolios are simulated. Not all older studies
+   share one engine or the same assumptions.
+4. Guard against look-ahead and survivorship bias. Availability filtering,
+   later-session execution, fixed-universe disclosures, and versioned inputs
+   help, but reconstructed market history is not a genuine historical vintage
+   archive. Current-membership samples do not establish survivorship-free results.
+5. Examine statistical and economic significance, dependence, multiple
+   comparisons, sample size, sensitivity, and out-of-sample evidence as the
+   study permits. Some studies implement cycle/block uncertainty and robustness
+   checks; others are explicitly descriptive. There is no universal
+   significance or holdout-validation gate today.
+6. Report performance, risk, drawdowns, regime dependence, exposure, costs,
+   robustness, and failure cases, not just headline returns. Retain the frozen
+   definitions, input identities, limitations, and conclusions needed to
+   reproduce and interpret the evidence.
+
+The [signal design guide](docs/SIGNAL_DESIGN_GUIDE.md) describes the engineering
+contract; individual study documents remain authoritative for their methods.
+
+## What exists today
+
+| Component | Implemented scope and status |
 |---|---|
-| [docs/SCHEMA.md](docs/SCHEMA.md) | ER diagram, table semantics, point-in-time model, DQ flags |
-| [docs/PROVIDERS.md](docs/PROVIDERS.md) | provider status, selection record, **limitations** |
-| [docs/ONBOARDING.md](docs/ONBOARDING.md) | add a dataset / add a provider / daily use / Python API |
-| [docs/SIGNAL_DESIGN_GUIDE.md](docs/SIGNAL_DESIGN_GUIDE.md) | engineering contract for future strategy work: signal intent, position sizing, Backtrader execution and acceptance checks |
-| [docs/VIX_REGIME.md](docs/VIX_REGIME.md) | six independent VIX-regime candidate/SPY tests, frozen baseline, timing and data limitations |
-| [docs/MONTHLY_REPORTING.md](docs/MONTHLY_REPORTING.md) | monthly refresh/report command, archived runs and final-export integration requirements |
+| `src/macrodb/` | DuckDB, raw-response archive, versioned Bronze/Silver observations, reference data, provider adapters, quality reports, and Parquet exports. Signals and portfolio logic stay downstream. |
+| `src/signal_backtest/` | Availability-aware inputs, signal-only forward outcomes, fixed-allocation sizing, optional Backtrader execution, cost/fill ledgers, performance summaries, and frozen run provenance. Includes a hand-calculated offline example. |
+| `src/research_reporting/` | Shared presentation primitives derived from `yao-secret-theme.md`; adopted by VIX chart generation, not yet by every legacy report. |
+| `src/research_reporting/pdf.py`, `assets/fonts/` | Reusable English A4 PDF layout and licensed embedded fonts; applied to the separate themed market-regime/ETF presentation. |
+| `src/research_library/`, `research/components.yaml` | Searchable versioned references and provenance for selected existing calculations; no duplicate formulas or automatic scientific validation. |
+| `research/inflation_states/` | Inflation-state detection, revision/delay diagnostics, Treasury outcomes, sensitivity tables, figures, and findings. |
+| `research/policy_cycles/`, `hiking_cycles/`, `equity_treasury/` | Database-backed studies of policy states, hiking-cycle completion, and cyclical/defensive equity relative strength versus Treasury outcomes. Each retains its own frozen specification and limitations. |
+| `research/vix_regime/` | Six independent ETF/SPY rotation backtests using the shared simulator, comparison plots, drawdowns, and descriptive signal results. |
+| `research/market_regime/` | Frozen regime diagnostics, conditional ETF comparisons, saved-input replay, and one-page PDF delivery with monthly refresh orchestration. Conditional historical performance is not itself a tradable portfolio backtest. |
+| `research/pairs_regime/` | Exploratory pairs-trading notebook with its own engine and disclosed current-membership bias; not migrated into the shared simulator. |
 
-Layout: `config/` (providers, reference, catalog) · `src/macrodb/` (schema.sql, providers/, ingest, silver, access,
-reports, cli) · `tests/` · `data/` (gitignored: DuckDB, raw archive, Parquet, reports).
+Statistical outputs do not establish a validated leading signal. Synthetic
+examples demonstrate implementation behavior, not market evidence. No live
+broker integration, general portfolio optimizer, or broadly validated strategy
+library is claimed.
 
-## Monthly market-regime report
+## Workspace map
 
-Run `./monthly-report` from this folder. It selects the local environment,
-refreshes actual research inputs, computes the current assessment and historical
-ETF comparison, and publishes `research/market_regime/monthly_runs/latest.pdf`
-after validation. Current reviewed coverage is partial: 23/38 fund lines; FX
-and index gaps remain explicit. Use `./monthly-report --check` for setup checks.
-See [tomorrow's handoff](docs/TOMORROW_HANDOFF.md) and [monthly operations](docs/MONTHLY_REPORTING.md).
+| Path | Contents |
+|---|---|
+| `config/` | Provider, series, reference, and monthly-delivery configuration |
+| `data/` | Local database, unique raw inputs, current Parquet snapshots, quality reports, and backtest runs; gitignored |
+| `research/` | Study code, notebooks, pinned diagnostic baselines, and local run archives |
+| `research/studies.yaml`, `research/templates/`, `research/releases/` | Existing-study discovery, reusable planning/manifests, and protected future versioned research releases |
+| `results/` | Retained findings, frozen definitions, audit tables, and figures for the earlier macro studies |
+| `docs/` | Methodology, schema, source reviews, implementation contracts, and historical handoffs |
+| `tests/` | Offline unit and integration checks |
+| `tools/` | Preserved PDF rendering/layout helpers, outside disposable scratch space |
+| `tmp/`, `output/` | Local scratch/previews and auxiliary exports; not the source of truth |
 
-## Deliverable map
+Keep `tests/`: it protects timing, calculations, reproducibility, and rendering
+contracts. `tools/` is optional for the core pipeline, but preserves useful
+manual PDF helpers. `tmp/` is not required by the applications; it can be
+recreated when needed. The obsolete validation logs and empty folder were
+removed after their meaningful result was confirmed in the delivery notes.
 
-1. Schema docs → `docs/SCHEMA.md` · 2. Reference tables → `ref_*` · 3. Bronze → `bronze_observation` ·
-4. Silver → `silver_observation` · 5. Adapters → `providers/` (FRED/ALFRED, ECB, Treasury, Yahoo, Stooq) ·
-6. Registry → `config/providers.yaml`, `registry.py` · 7. Raw archive → `archive.py`, `prov_raw_response` ·
-8. Access → `MacroDB` · 9. Point-in-time → `MacroDB.as_of/vintages`, `availability_*` · 10. Reports → `reports.py` ·
-11. Tests → `tests/` · 12. Onboarding → `docs/ONBOARDING.md`.
+Research papers, reference books, final PDFs, and unique acquisition evidence
+are retained. Historical handoffs describe their original stage and can be
+superseded by current configuration and publication records.
+See [workspace retention and cleanup](docs/WORKSPACE_RETENTION.md) before
+removing generated files.
 
-## Known limitations (details in docs/PROVIDERS.md)
+## Environment and data
 
-* FRED/ALFRED adapter is live-verified (key via `.env`/`FRED_API_KEY`). Long daily series (>2000 vintage dates, e.g. DGS10) are stored as current values only, without vintages.
-* Stooq is currently blocked by a JS challenge; Yahoo is unofficial/personal-use. Both are disabled by default.
-* IG, Trading 212, BLS, BEA, Bank of England adapters are not implemented.
-* Only FRED/ALFRED provides true vintages; other providers are point-in-time from first ingestion only and are
-  flagged `pit_reliable = FALSE`.
-* Daily completeness uses weekdays, ignoring exchange holidays.
-* Single-writer DuckDB; no concurrent ingestion.
-
-## Inflation-state study (Coding Task 3)
-
-`research/inflation_states/` reframes the question from "predict Treasury returns" to "can inflation level and momentum
-states be detected in real time, how stable are they, and do Treasury outcomes differ across them". The earlier factor-vs-Treasury-return forecasting work was removed as irrelevant to section 5.1. Methodology and hypotheses: `docs/INFLATION_STATES.md`.
-
-```bash
-PYTHONPATH=src:. python3 -m research.inflation_states          # freeze definitions -> detection -> outcomes -> figures
-PYTHONPATH=src:. python3 -m research.inflation_states.report   # results/inflation_states/FINDINGS.md + hypothesis_scorecard.csv
-```
-
-Outputs are in `results/inflation_states/` (state history with availability provenance, detection-quality and robustness
-tables, conditional Treasury outcomes, drawdown episodes, figures, `FINDINGS.md`). Definitions are frozen and hashed
-(`spec_frozen.json`) before outcomes are computed; the outcome stage refuses to run if they change.
-
-## Policy-cycle study (section 5.2)
-
-`research/policy_cycles/` reconstructs official scheduled decisions and intermeeting target changes from
-February 1994, classifies four real-time policy states, and evaluates model-estimated 2Y/8Y forward excess
-returns plus one fixed long-only 8Y-duration-versus-bills rule. Sources, timing assumptions, costs, cycle
-inference limits, the reserved split and the single inflation comparison are documented in
-[docs/POLICY_CYCLES.md](docs/POLICY_CYCLES.md). Findings: `results/policy_cycles/FINDINGS.md`.
+Python 3.10+ is declared in `pyproject.toml`. From the workspace root:
 
 ```bash
-PYTHONPATH=src python3 -m macrodb.cli ingest --provider fred fomc
-PYTHONPATH=src python3 -m macrodb.cli build-silver
-PYTHONPATH=src:. python3 -m research.policy_cycles
+python3 -m venv .venv-monthly
+.venv-monthly/bin/python -m pip install -e '.[dev,backtest,vix-study,monthly-report]'
+source .venv-monthly/bin/activate
 ```
 
-Policy target series and source-backed FOMC events are ingested centrally by `macrodb` before research.
-The study reads DuckDB only; result CSVs are audit exports, not standalone input datasets.
+An existing working `.venv-monthly` can be reused. Optional extras supply
+Backtrader, exchange calendars, plotting, and PDF validation; core MacroDB does
+not require portfolio-execution or PDF dependencies. The exploratory pairs
+notebook has additional notebook-specific imports; it is not an installed CLI.
 
-## Hiking-cycle completion study (section 5.3)
-
-`research/hiking_cycles/` compares buying duration at the first scheduled hold with one frozen,
-numerical-only completion filter using real-time CPI, ECI wages and long-term expected inflation.
-Missing required inputs block activation; communications classification is explicitly deferred.
-Methodology: [docs/HIKING_CYCLES.md](docs/HIKING_CYCLES.md).
-Findings and frozen inputs: `results/hiking_cycles/`.
+The local database and credentials are **not included in Git**. Restore them
+from your own protected copy or populate the database using configured
+providers. Keep API keys in the ignored `.env` or environment, never in code,
+reports, or cleanup manifests. `MACRODB_HOME` and `MACRODB_CONFIG` override the
+default `data/` and `config/` directories.
 
 ```bash
-PYTHONPATH=src:. python3 -m research.hiking_cycles
+# Create/synchronize a new database; ingest only the selected enabled providers.
+python -m macrodb.cli init
+python -m macrodb.cli ingest --provider ecb treasury
+python -m macrodb.cli build-silver
+python -m macrodb.cli report
+python -m macrodb.cli export
 ```
 
-## Equity relative strength and Treasury outcomes
+These example providers alone do not supply every study's inputs. Consult
+[provider limitations](docs/PROVIDERS.md),
+[onboarding](docs/ONBOARDING.md), and the relevant study's data requirements
+before a refresh. Ingestion uses incremental catch-up by default; `--full` is
+for explicitly needed history, not routine cleanup. DuckDB is single-writer.
 
-`research/equity_treasury/` tests one fixed 42-session cyclical/defensive sector total-return
-feature against forward Treasury excess returns and yield changes. SYN8Y/three months is primary;
-other targets, horizons and subgroup results are exploratory. Definitions and input hashes freeze
-before outcomes, with the existing reserved-cycle split and whole-cycle uncertainty gate.
-The [methodology](docs/EQUITY_TREASURY.md) documents the proxy, reconstructed market availability
-and data gaps; [findings](results/equity_treasury/FINDINGS.md) distinguish weak descriptive
-associations from validated leading information. The feature is a candidate in
-`research/signal_pool.yaml`; portfolio allocation rules are unchanged.
+Only FRED/ALFRED supplies true vintages for supported series; some long daily
+series are current-history only. Yahoo histories are unofficial and restated;
+Stooq can be blocked. Missing sources and conservative availability assumptions
+must remain visible. eToro currently requests its latest 1,000 candles rather
+than strictly new dates. See [schema](docs/SCHEMA.md) and
+[appendix source status](docs/SYSTEMATIC_TRADING_SOURCES.md).
+
+## Running research and reports
+
+Run commands from the workspace root with the environment activated. Offline
+examples require no database or network and create a fresh, uniquely named
+directory under `data/backtests/` when `--out` is omitted:
 
 ```bash
-PYTHONPATH=src:. python3 -m research.equity_treasury.run --freeze-only
-PYTHONPATH=src:. python3 -m research.equity_treasury
+python -m signal_backtest --mode signal
+python -m signal_backtest
+python -m signal_backtest --signal-mode incremental
+python -m pytest -q
 ```
 
-## Systematic Trading appendix data sources
+The first command evaluates signals; the next two also simulate portfolios.
+Each run writes frozen provenance and readable reports.
+See the [signal research user guide](docs/SIGNAL_PROFITABILITY_USER_GUIDE.md)
+and [backtesting API/assumptions](docs/SIGNAL_BACKTESTING.md).
 
-Appendix A's eight sources were audited; see [source status and refresh commands](docs/SYSTEMATIC_TRADING_SOURCES.md).
-OECD US composite leading indicators are connected and loaded. Kenneth French monthly factor mappings and
-an adapter are available but disabled pending a successful download from this environment.
-
-## Reusable signal evaluation and portfolio simulation
-
-`src/signal_backtest/` is a separate downstream package governed by
-[the signal design guide](docs/SIGNAL_DESIGN_GUIDE.md). It provides point-in-time
-snapshots, validated rules, signal-only forward labels, all-asset fixed sizing,
-optional Backtrader execution, guarded performance metrics and frozen run provenance.
-Existing studies and their frozen artifacts are unchanged.
+Database-backed study entry points:
 
 ```bash
-python3 -m pip install -e '.[dev,backtest]'  # Backtrader pinned; core macrodb does not require it
-python3 -m signal_backtest --mode signal --out data/backtests/demo-signal
-python3 -m signal_backtest --out data/backtests/demo-portfolio
-python3 -m signal_backtest --signal-mode incremental --out data/backtests/demo-incremental
+PYTHONPATH=src:. python -m research.inflation_states
+PYTHONPATH=src:. python -m research.inflation_states.report
+PYTHONPATH=src:. python -m research.policy_cycles
+PYTHONPATH=src:. python -m research.hiking_cycles
+PYTHONPATH=src:. python -m research.equity_treasury
+PYTHONPATH=src:. python -m research.vix_regime --reconstruct-market-availability
 ```
 
-These offline examples demonstrate correctness, not profitability; each run needs
-a new output directory. Start with the
-[signal profitability user guide](docs/SIGNAL_PROFITABILITY_USER_GUIDE.md) for
-running your own rule and interpreting its signal and net portfolio reports.
-[Engineering/API details](docs/SIGNAL_BACKTESTING.md)
-cover timing, sizing, order lifecycles, metric definitions and an explicitly
-reconstructed local-MacroDB option.
+The earlier macro studies write into their existing `results/` directories;
+preserve reviewed outputs before deliberately rerunning them. The VIX runner
+creates a new run and explicitly labels reconstructed availability.
+Study methods and interpretation:
+[inflation](docs/INFLATION_STATES.md),
+[policy](docs/POLICY_CYCLES.md), [hiking](docs/HIKING_CYCLES.md),
+[equity/Treasury](docs/EQUITY_TREASURY.md), and [VIX](docs/VIX_REGIME.md).
+
+Monthly market-regime delivery:
+
+```bash
+./monthly-report --check
+./monthly-report
+./monthly-report --month 2026-10
+```
+
+`--check` validates setup and pinned artifacts without refreshing data. A normal
+run refreshes inputs, computes, renders, validates, and publishes only on
+success. See [monthly operations](docs/MONTHLY_REPORTING.md). The current
+configuration targets the sealed 35-measured-ETF baseline dated 2026-11-25;
+identity/source gaps and research limitations remain. The expanded live monthly
+refresh has not been independently end-to-end verified. Existing archived
+delivery and replay checks must not be presented as that verification.
+
+Latest publication: `research/market_regime/monthly_runs/latest.pdf` and
+`latest.json`; retained fixed delivery:
+`research/market_regime/final_report/report_final.pdf`. Publication receipts
+record their actual cutoff; an old PDF is not fresh research.
+
+## Ongoing development
+
+The next work is methodological and engineering validation: reconcile
+assumptions across studies, strengthen bias and robustness checks, review
+source/identity gaps, and verify expanded refresh/report execution. Existing
+tests check concrete behavior, not universal methodological correctness.
+
+Over time the shared foundation should support broader paper-driven strategy
+research, portfolio construction, and risk-management experiments. Those are
+future research directions, not implemented or validated capabilities inferred
+from the current descriptive studies.

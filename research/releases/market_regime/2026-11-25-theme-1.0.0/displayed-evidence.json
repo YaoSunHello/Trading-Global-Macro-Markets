@@ -1,0 +1,3452 @@
+[
+  {
+    "panel": "state",
+    "name": "Growth G",
+    "value": -0.6328882263406963
+  },
+  {
+    "panel": "state",
+    "name": "Growth 63-update mean",
+    "value": 0.09171777710174066
+  },
+  {
+    "panel": "state",
+    "name": "Inflation I",
+    "value": -0.881664849823449
+  },
+  {
+    "panel": "state",
+    "name": "Stress S",
+    "value": 2.214319892336726
+  },
+  {
+    "panel": "Highest conditional Sharpe",
+    "instrument_id": "ETF01",
+    "sharpe": 1.0130159319956047,
+    "sharpe_ci_low": 0.13267966595727318,
+    "sharpe_ci_high": 1.9860632768332942,
+    "n_unique_label_sessions": 612,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Highest conditional Sharpe",
+    "instrument_id": "ETF09",
+    "sharpe": 0.9712316810309821,
+    "sharpe_ci_low": -0.09470235375495939,
+    "sharpe_ci_high": 2.2425405739678395,
+    "n_unique_label_sessions": 490,
+    "n_episodes": 21
+  },
+  {
+    "panel": "Highest conditional Sharpe",
+    "instrument_id": "ETF05",
+    "sharpe": 0.9482424172850302,
+    "sharpe_ci_low": 0.13996822268375206,
+    "sharpe_ci_high": 1.886182656280458,
+    "n_unique_label_sessions": 612,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Highest conditional Sharpe",
+    "instrument_id": "ETF06",
+    "sharpe": 0.9332364466497587,
+    "sharpe_ci_low": 0.08559943738629307,
+    "sharpe_ci_high": 1.9369127994363513,
+    "n_unique_label_sessions": 616,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Highest conditional Sharpe",
+    "instrument_id": "ETF13",
+    "sharpe": 0.9194785340428595,
+    "sharpe_ci_low": -0.03106670042439009,
+    "sharpe_ci_high": 2.1414943006421305,
+    "n_unique_label_sessions": 557,
+    "n_episodes": 23
+  },
+  {
+    "panel": "Lowest conditional Sharpe",
+    "instrument_id": "ETF25",
+    "sharpe": -0.2720534277099665,
+    "sharpe_ci_low": -1.1328201761434713,
+    "sharpe_ci_high": 0.5899736528178084,
+    "n_unique_label_sessions": 616,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Lowest conditional Sharpe",
+    "instrument_id": "ETF28",
+    "sharpe": -0.0489602291009158,
+    "sharpe_ci_low": -0.8324721068782488,
+    "sharpe_ci_high": 0.6686734230234034,
+    "n_unique_label_sessions": 616,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Lowest conditional Sharpe",
+    "instrument_id": "ETF26",
+    "sharpe": 0.11173527580294552,
+    "sharpe_ci_low": -0.7286036691435557,
+    "sharpe_ci_high": 0.9702689586243503,
+    "n_unique_label_sessions": 616,
+    "n_episodes": 25
+  },
+  {
+    "panel": "Lowest conditional Sharpe",
+    "instrument_id": "ETF16",
+    "sharpe": 0.13701417448586906,
+    "sharpe_ci_low": -0.9287839213011597,
+    "sharpe_ci_high": 1.377459874951345,
+    "n_unique_label_sessions": 436,
+    "n_episodes": 19
+  },
+  {
+    "panel": "Lowest conditional Sharpe",
+    "instrument_id": "ETF37",
+    "sharpe": 0.15684690496466705,
+    "sharpe_ci_low": -0.5381886748138444,
+    "sharpe_ci_high": 1.4259670593363445,
+    "n_unique_label_sessions": 557,
+    "n_episodes": 23
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF01",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 1.1396866932277556,
+    "volatility": 0.12656892721815496,
+    "n_unique_label_sessions": 1100,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF01",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.741745071701992,
+    "volatility": 0.13042529561431254,
+    "n_unique_label_sessions": 1165,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF01",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.23914037608242536,
+    "volatility": 0.18128464601496633,
+    "n_unique_label_sessions": 615,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF01",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 1.0130159319956047,
+    "volatility": 0.2114163612092596,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF01",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.7296780497986824,
+    "volatility": 0.14587442408081802,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF02",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.41936967490577187,
+    "volatility": 0.19513058504545736,
+    "n_unique_label_sessions": 821,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF02",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.6868123721299743,
+    "volatility": 0.18473590190562197,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF02",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.40581943919674796,
+    "volatility": 0.2238864600407059,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF02",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.5608036219842177,
+    "volatility": 0.2636004227445683,
+    "n_unique_label_sessions": 493,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF02",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.0010721013621027146,
+    "volatility": 0.21153937771588938,
+    "n_unique_label_sessions": 264,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF03",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.6759123068703016,
+    "volatility": 0.20418938662594027,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF03",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.3202237528123564,
+    "volatility": 0.16177478166475884,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF03",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.002619149088759176,
+    "volatility": 0.18620150587278111,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF03",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.29278425763427,
+    "volatility": 0.2377543924666709,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF03",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.6246453730049303,
+    "volatility": 0.165978740705758,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF04",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.4627946074197498,
+    "volatility": 0.15797701973117154,
+    "n_unique_label_sessions": 823,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF04",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.16104432928903178,
+    "volatility": 0.1778897929402915,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF04",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.3898530587260101,
+    "volatility": 0.22095596977440965,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF04",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9097888385965957,
+    "volatility": 0.25895302971905176,
+    "n_unique_label_sessions": 493,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF04",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.5781816434289265,
+    "volatility": 0.16446776048471587,
+    "n_unique_label_sessions": 286,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF05",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.5856864565438642,
+    "volatility": 0.15962370152208316,
+    "n_unique_label_sessions": 1102,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF05",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.3669409848956308,
+    "volatility": 0.14318393058056966,
+    "n_unique_label_sessions": 1165,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF05",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.5016249267857364,
+    "volatility": 0.1882824566763113,
+    "n_unique_label_sessions": 617,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF05",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9482424172850302,
+    "volatility": 0.22723979620320908,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF05",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.2428234646474114,
+    "volatility": 0.17728740446115154,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF06",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.5362059827337451,
+    "volatility": 0.23334651280005664,
+    "n_unique_label_sessions": 1103,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF06",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.7088755272612172,
+    "volatility": 0.12980283512654653,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF06",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.2790824575607331,
+    "volatility": 0.16322350114908957,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF06",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9332364466497587,
+    "volatility": 0.18533265240933922,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF06",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.6564369598605783,
+    "volatility": 0.15025285553206194,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF08",
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF08",
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF08",
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF08",
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF08",
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF09",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8095433505826891,
+    "volatility": 0.14231704290023,
+    "n_unique_label_sessions": 766,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF09",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.9424058128844282,
+    "volatility": 0.14196399682660765,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF09",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.5725241915847368,
+    "volatility": 0.19025235910887156,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF09",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9712316810309821,
+    "volatility": 0.2299702942218449,
+    "n_unique_label_sessions": 490,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF09",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.8822515290660091,
+    "volatility": 0.16318833166456798,
+    "n_unique_label_sessions": 259,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF10",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.2650577396435872,
+    "volatility": 0.13414986398759718,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF10",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.2898316241322183,
+    "volatility": 0.13205682513763783,
+    "n_unique_label_sessions": 1115,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF10",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.6335587610566239,
+    "volatility": 0.14478610578305534,
+    "n_unique_label_sessions": 556,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF10",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.6747407641584203,
+    "volatility": 0.1795513461742362,
+    "n_unique_label_sessions": 607,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF10",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.39461781680376873,
+    "volatility": 0.3513592336703015,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF11",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.7997480704876198,
+    "volatility": 0.12819911019413896,
+    "n_unique_label_sessions": 766,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF11",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.1908354526681408,
+    "volatility": 0.12145036202024889,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF11",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.5421073150520859,
+    "volatility": 0.1806070227033761,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF11",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9015895194145614,
+    "volatility": 0.21146389773555013,
+    "n_unique_label_sessions": 490,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF11",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.03419148490709897,
+    "volatility": 0.15009054154630438,
+    "n_unique_label_sessions": 259,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF12",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.7994518166949095,
+    "volatility": 0.1539819315317778,
+    "n_unique_label_sessions": 766,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF12",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.8963553917480358,
+    "volatility": 0.164627856947613,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF12",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.2894884873028146,
+    "volatility": 0.21681450470987898,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF12",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.49996801145308467,
+    "volatility": 0.22801227361985665,
+    "n_unique_label_sessions": 490,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF12",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.5370510407254856,
+    "volatility": 0.13601478617716944,
+    "n_unique_label_sessions": 259,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF13",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.33981514276635794,
+    "volatility": 0.09784252221868858,
+    "n_unique_label_sessions": 1018,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF13",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.3802161375772173,
+    "volatility": 0.0940216758788967,
+    "n_unique_label_sessions": 1012,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF13",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.11310924116781139,
+    "volatility": 0.12334844549029811,
+    "n_unique_label_sessions": 545,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF13",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.9194785340428595,
+    "volatility": 0.16066601732366148,
+    "n_unique_label_sessions": 557,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF13",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.011968964206142702,
+    "volatility": 0.10207843178446278,
+    "n_unique_label_sessions": 294,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF14",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 1.0003580816241446,
+    "volatility": 0.19573453521113715,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF14",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.176825193300862,
+    "volatility": 0.18680921947097526,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF14",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.17120459792097426,
+    "volatility": 0.23934520812867488,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF14",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.8400046348658428,
+    "volatility": 0.29051525068327116,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF14",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.8716247979921844,
+    "volatility": 0.19948283318912774,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF15",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.6963917224931497,
+    "volatility": 0.3280751708964001,
+    "n_unique_label_sessions": 318,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF15",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.9599039797074185,
+    "volatility": 0.4509975143779066,
+    "n_unique_label_sessions": 136,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF15",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.7486597193878283,
+    "volatility": 0.4165530328172961,
+    "n_unique_label_sessions": 112,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF15",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 1.77502453930344,
+    "volatility": 0.3988391067271549,
+    "n_unique_label_sessions": 118,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF15",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 2.8634876887058245,
+    "volatility": 0.2546515267895763,
+    "n_unique_label_sessions": 27,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF16",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8111672993922421,
+    "volatility": 0.1779002284354689,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF16",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.2368950430354526,
+    "volatility": 0.17848548358747504,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF16",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.3346959109717037,
+    "volatility": 0.2169124378275119,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF16",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.13701417448586906,
+    "volatility": 0.28457666952402555,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF16",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.16543441917760343,
+    "volatility": 0.1956172183215691,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF17",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.41781594782720277,
+    "volatility": 0.14510786595156383,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF17",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.1324435670233937,
+    "volatility": 0.14209470129017876,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF17",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.09457926283146141,
+    "volatility": 0.1672482853872036,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF17",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.4441417261563273,
+    "volatility": 0.2102182362163674,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF17",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.5188928554328086,
+    "volatility": 0.1592804591821953,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF18",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8822181754671655,
+    "volatility": 0.1651258399384219,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF18",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.9000303983317685,
+    "volatility": 0.15973175260510358,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF18",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.43377814115316043,
+    "volatility": 0.19417628200745787,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF18",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.7589234730731954,
+    "volatility": 0.26445391304347554,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF18",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.02835011050895789,
+    "volatility": 0.1836386778880623,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF19",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.637191121724383,
+    "volatility": 0.23053989214850618,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF19",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.14020039974967363,
+    "volatility": 0.25406877337808453,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF19",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.3200296449803837,
+    "volatility": 0.2980960909422766,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF19",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.48300271356522095,
+    "volatility": 0.3846421130012131,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF19",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.38695182490971897,
+    "volatility": 0.2943987517904532,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF20",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.7694368055287508,
+    "volatility": 0.1742597465650637,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF20",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.7593947709147866,
+    "volatility": 0.163147695048949,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF20",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.6196787281279029,
+    "volatility": 0.2110372284754708,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF20",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.7766387974598835,
+    "volatility": 0.26141106338791464,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF20",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.23545882649910777,
+    "volatility": 0.21179250830933763,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF21",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.5382305114986291,
+    "volatility": 0.12212858663358231,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF21",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 1.167364263853474,
+    "volatility": 0.11870858686284683,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF21",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.23935128456143417,
+    "volatility": 0.1475910659171396,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF21",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.6701171887875996,
+    "volatility": 0.1846863935879466,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF21",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.8647237381791879,
+    "volatility": 0.12609984545508518,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF22",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8549197816035107,
+    "volatility": 0.18518264679776208,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF22",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.780076477226176,
+    "volatility": 0.16663962201704655,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF22",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.25789523164930095,
+    "volatility": 0.23578387074735263,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF22",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.652916143360512,
+    "volatility": 0.282041064623848,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF22",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.019998281785055593,
+    "volatility": 0.21349103569690975,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF23",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.018828628740027456,
+    "volatility": 0.1568861587654567,
+    "n_unique_label_sessions": 679,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF23",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.8241825524896305,
+    "volatility": 0.1526452951621436,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF23",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.36648002409089236,
+    "volatility": 0.17648359623371612,
+    "n_unique_label_sessions": 521,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF23",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.7364612591065731,
+    "volatility": 0.2501511524896279,
+    "n_unique_label_sessions": 436,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF23",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.3029000882902229,
+    "volatility": 0.16939477255001967,
+    "n_unique_label_sessions": 218,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF24",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.4795436268338378,
+    "volatility": 0.1739418460251649,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF24",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.5907258881018539,
+    "volatility": 0.16244305053068064,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF24",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.5575948572553046,
+    "volatility": 0.19196415603088512,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF24",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.17301401168396108,
+    "volatility": 0.2307543509363759,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF24",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.9895805961380334,
+    "volatility": 0.18596906642721506,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF25",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.39482452920748856,
+    "volatility": 0.07431614681714144,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF25",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.2772754239753589,
+    "volatility": 0.07772055001465158,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF25",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.9559763651117079,
+    "volatility": 0.10815240637622821,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF25",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": -0.2720534277099665,
+    "volatility": 0.0956340180489797,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF25",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.9888110045963969,
+    "volatility": 0.09187613163958809,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF26",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.6326226406887179,
+    "volatility": 0.08822042240524315,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF26",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.3578585214585783,
+    "volatility": 0.09203644647285204,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF26",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.887148179930373,
+    "volatility": 0.13461438683606455,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF26",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.11173527580294552,
+    "volatility": 0.11006292784916903,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF26",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 1.0462877781838902,
+    "volatility": 0.10646637100332776,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF27",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.546336776266203,
+    "volatility": 0.13240506398604815,
+    "n_unique_label_sessions": 766,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF27",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": -0.19279386436700224,
+    "volatility": 0.11647410594124145,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF27",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.2982895718292633,
+    "volatility": 0.14499657081830697,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF27",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.41510050755081085,
+    "volatility": 0.20358961041739806,
+    "n_unique_label_sessions": 453,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF27",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.6430720050619311,
+    "volatility": 0.13380372866433327,
+    "n_unique_label_sessions": 224,
+    "sufficient": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF28",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.5276284364639297,
+    "volatility": 0.0846723694728315,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF28",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.7001526895060413,
+    "volatility": 0.08625689426616034,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF28",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.8857010863718744,
+    "volatility": 0.1233430040540788,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF28",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": -0.0489602291009158,
+    "volatility": 0.11910286315362072,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF28",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.9394394788821302,
+    "volatility": 0.10429264990707578,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF29",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.07239287540981032,
+    "volatility": 0.12134078165776177,
+    "n_unique_label_sessions": 1101,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF29",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.11837605691034382,
+    "volatility": 0.10178215501060289,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF29",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.3363386238412191,
+    "volatility": 0.08502508538530865,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF29",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.4413717927421023,
+    "volatility": 0.28270851595279445,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF29",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -1.0685734317110909,
+    "volatility": 0.1960988696592159,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF30",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.07559356829608999,
+    "volatility": 0.14555818604042983,
+    "n_unique_label_sessions": 1099,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF30",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": -0.002079857104060703,
+    "volatility": 0.11420430397588004,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF30",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": 0.11026682777099502,
+    "volatility": 0.14637646431637275,
+    "n_unique_label_sessions": 620,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF30",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.20161856733730107,
+    "volatility": 0.13981923423667,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF30",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.20645536501699324,
+    "volatility": 0.13464950286556712,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF31",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.2934695875268435,
+    "volatility": 0.06137120850953798,
+    "n_unique_label_sessions": 1102,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF31",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": -0.22501518122184475,
+    "volatility": 0.05517209790547134,
+    "n_unique_label_sessions": 1165,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF31",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -1.1426358362033755,
+    "volatility": 0.06217085162923392,
+    "n_unique_label_sessions": 617,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF31",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.50180307721022,
+    "volatility": 0.08071171716209379,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF31",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": -0.9134545331774682,
+    "volatility": 0.06891108588788224,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF32",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.2543111723340952,
+    "volatility": 0.10317681841642223,
+    "n_unique_label_sessions": 1102,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF32",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": -0.007917374271169939,
+    "volatility": 0.058454205845968804,
+    "n_unique_label_sessions": 1165,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF32",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.9209427806118489,
+    "volatility": 0.08727880707722505,
+    "n_unique_label_sessions": 617,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF32",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.8938196789050957,
+    "volatility": 0.12840013981409387,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF32",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.1757722790583033,
+    "volatility": 0.09167725622229958,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF33",
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF33",
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF33",
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF33",
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF33",
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF34",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.04086963902514313,
+    "volatility": 0.06397322933442746,
+    "n_unique_label_sessions": 1102,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF34",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.06479032328306569,
+    "volatility": 0.054213468525084074,
+    "n_unique_label_sessions": 1165,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF34",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.47520159241346355,
+    "volatility": 0.07842959846565684,
+    "n_unique_label_sessions": 617,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF34",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.6664859919362184,
+    "volatility": 0.12245305681531253,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF34",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.874494248388323,
+    "volatility": 0.07511727269094721,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF35",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.6539849566250222,
+    "volatility": 0.03080370449881813,
+    "n_unique_label_sessions": 1103,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF35",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.7392765342161094,
+    "volatility": 0.026669536247264206,
+    "n_unique_label_sessions": 1168,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF35",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.594179252960181,
+    "volatility": 0.04290694882850426,
+    "n_unique_label_sessions": 622,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF35",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.36358780780310074,
+    "volatility": 0.06508764352177654,
+    "n_unique_label_sessions": 616,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF35",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.34358858883472276,
+    "volatility": 0.0454380228075379,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF36",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.5345928475076753,
+    "volatility": 0.05602553095982423,
+    "n_unique_label_sessions": 1102,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF36",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.24688814538796786,
+    "volatility": 0.05402949227804897,
+    "n_unique_label_sessions": 1113,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF36",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.32669994944160596,
+    "volatility": 0.07061411743773019,
+    "n_unique_label_sessions": 566,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF36",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.8995558950595869,
+    "volatility": 0.11871626330353444,
+    "n_unique_label_sessions": 612,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF36",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.02609370452638934,
+    "volatility": 0.08237035617821196,
+    "n_unique_label_sessions": 330,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF37",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.34058902533108437,
+    "volatility": 0.020655155886681507,
+    "n_unique_label_sessions": 900,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF37",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.017061982794794612,
+    "volatility": 0.017459767424218002,
+    "n_unique_label_sessions": 937,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF37",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.42313783351754797,
+    "volatility": 0.024801609465764155,
+    "n_unique_label_sessions": 528,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF37",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.15684690496466705,
+    "volatility": 0.06715379609589531,
+    "n_unique_label_sessions": 557,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF37",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.501892207123908,
+    "volatility": 0.021915241011574847,
+    "n_unique_label_sessions": 294,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF38",
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8007898495220447,
+    "volatility": 0.0277993424215569,
+    "n_unique_label_sessions": 952,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF38",
+    "regime": "OVERHEATING",
+    "displayed": true,
+    "value": 0.8356874679653837,
+    "volatility": 0.022942492217399975,
+    "n_unique_label_sessions": 934,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF38",
+    "regime": "STAGFLATION",
+    "displayed": true,
+    "value": -0.5904748496946012,
+    "volatility": 0.04031982430179872,
+    "n_unique_label_sessions": 536,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF38",
+    "regime": "EARLY_RECESSION",
+    "displayed": true,
+    "value": 0.2840231927245109,
+    "volatility": 0.0675023436653363,
+    "n_unique_label_sessions": 562,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF38",
+    "regime": "LATE_RECESSION",
+    "displayed": true,
+    "value": 0.13040189350172154,
+    "volatility": 0.039796095194542275,
+    "n_unique_label_sessions": 294,
+    "sufficient": true
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF39",
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF39",
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF39",
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF39",
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "funds",
+    "instrument_id": "ETF39",
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 1,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.010338146917693665,
+    "volatility": 0.06366841112469343,
+    "n_unique_label_sessions": 429,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 1,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 1,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 1,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 1,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 2,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.01449565015060142,
+    "volatility": 0.0696068014664255,
+    "n_unique_label_sessions": 445,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 2,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 2,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 2,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 2,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 5,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.07825458201571976,
+    "volatility": 0.0925223892311343,
+    "n_unique_label_sessions": 445,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 5,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 5,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 5,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 5,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 6,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.012738766139686518,
+    "volatility": 0.07540459670472939,
+    "n_unique_label_sessions": 445,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 6,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 6,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 6,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 6,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 17,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.2879176236828834,
+    "volatility": 0.31646998524612197,
+    "n_unique_label_sessions": 431,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 17,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 17,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 17,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 17,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 18,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.33512683867381526,
+    "volatility": 0.16707922556495777,
+    "n_unique_label_sessions": 428,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 18,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 18,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 18,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 18,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 19,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.5836541238195371,
+    "volatility": 0.3325214489127492,
+    "n_unique_label_sessions": 430,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 19,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 19,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 19,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 19,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 21,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.00148410066949255,
+    "volatility": 0.26160409252209793,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 21,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 21,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 21,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 21,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 22,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.17558876875129578,
+    "volatility": 0.5566398411838219,
+    "n_unique_label_sessions": 431,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 22,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 22,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 22,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 22,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 25,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.021063579374909113,
+    "volatility": 0.06016508598373523,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 25,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 25,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 25,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 25,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 40,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.26214192494844574,
+    "volatility": 0.3252103106706042,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 40,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 40,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 40,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 40,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 91,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.2814296717476055,
+    "volatility": 0.43686859716226045,
+    "n_unique_label_sessions": 428,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 91,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 91,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 91,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 91,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 92,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.06204909955939606,
+    "volatility": 0.273855464717614,
+    "n_unique_label_sessions": 429,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 92,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 92,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 92,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 92,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 93,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.07552966791321916,
+    "volatility": 0.19197700232331075,
+    "n_unique_label_sessions": 426,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 93,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 93,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 93,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 93,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 96,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.8049883588618377,
+    "volatility": 0.4707845878133167,
+    "n_unique_label_sessions": 422,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 96,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 96,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 96,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 96,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 97,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.10757666045191452,
+    "volatility": 0.2971835469741921,
+    "n_unique_label_sessions": 412,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 97,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 97,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 97,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 97,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 311,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.12717251613886196,
+    "volatility": 0.45030384989782524,
+    "n_unique_label_sessions": 384,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 311,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 311,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 311,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 311,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 317,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.18115153743027554,
+    "volatility": 0.29613617448391943,
+    "n_unique_label_sessions": 386,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 317,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 317,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 317,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 317,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 318,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.2630928206683219,
+    "volatility": 0.24850750974858907,
+    "n_unique_label_sessions": 386,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 318,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 318,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 318,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 318,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 319,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.4740580411299193,
+    "volatility": 0.7344069682276511,
+    "n_unique_label_sessions": 425,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 319,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 319,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 319,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 319,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 324,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.16664919038072798,
+    "volatility": 0.3402293801953737,
+    "n_unique_label_sessions": 377,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 324,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 324,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 324,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 324,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 325,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.11468577235965732,
+    "volatility": 0.2580986483553394,
+    "n_unique_label_sessions": 395,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 325,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 325,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 325,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 325,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 331,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.14535774645480715,
+    "volatility": 0.25840647715663256,
+    "n_unique_label_sessions": 429,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 331,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 331,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 331,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 331,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 332,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.12667231049831618,
+    "volatility": 0.2165970495118621,
+    "n_unique_label_sessions": 429,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 332,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 332,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 332,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 332,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 333,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.16238572259728706,
+    "volatility": 0.2935659066739953,
+    "n_unique_label_sessions": 441,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 333,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 333,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 333,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 333,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 334,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.06439805535218822,
+    "volatility": 0.34888103838974294,
+    "n_unique_label_sessions": 429,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 334,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 334,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 334,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 334,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 335,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.2655715047529122,
+    "volatility": 0.32358305147379157,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 335,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 335,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 335,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 335,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 336,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.48869279230312684,
+    "volatility": 0.3503056096549429,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 336,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 336,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 336,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 336,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 337,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.09149741245304278,
+    "volatility": 0.14512656927840348,
+    "n_unique_label_sessions": 423,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 337,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 337,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 337,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 337,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 338,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.07991421365792674,
+    "volatility": 0.41898672522469027,
+    "n_unique_label_sessions": 423,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 338,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 338,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 338,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 338,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 339,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.002676655028360637,
+    "volatility": 0.15489905017701877,
+    "n_unique_label_sessions": 438,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 339,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 339,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 339,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 339,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 340,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.07713415535751657,
+    "volatility": 0.21948231317055492,
+    "n_unique_label_sessions": 438,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 340,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 340,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 340,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 340,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 341,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.25312247844117053,
+    "volatility": 0.300779971803634,
+    "n_unique_label_sessions": 444,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 341,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 341,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 341,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 341,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 343,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": -0.13300189477823382,
+    "volatility": 0.276572172525319,
+    "n_unique_label_sessions": 438,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 343,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 343,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 343,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 343,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 344,
+    "regime": "GOLDILOCKS",
+    "displayed": true,
+    "value": 0.0686955892313961,
+    "volatility": 0.17938270353502067,
+    "n_unique_label_sessions": 438,
+    "sufficient": true
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 344,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 344,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 344,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 344,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 379,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 379,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 379,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 379,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 379,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 380,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 380,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 380,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 380,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 380,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 381,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 381,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 381,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 381,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 381,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 382,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 382,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 382,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 382,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 382,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 387,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 387,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 387,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 387,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 387,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 388,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 388,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 388,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 388,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 388,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 389,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 389,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 389,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 389,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 389,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 422,
+    "regime": "GOLDILOCKS",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 422,
+    "regime": "OVERHEATING",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 422,
+    "regime": "STAGFLATION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 422,
+    "regime": "EARLY_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "prices",
+    "instrument_id": 422,
+    "regime": "LATE_RECESSION",
+    "displayed": false
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF01",
+    "base": 1.0130159319956047,
+    "stressed": 1.152274079090769,
+    "lag1": 1.1294089121381539
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF09",
+    "base": 0.9712316810309821,
+    "stressed": 0.9427105434574097,
+    "lag1": 0.8054732566619963
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF05",
+    "base": 0.9482424172850302,
+    "stressed": 0.9590469569747705,
+    "lag1": 0.910674328303025
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF06",
+    "base": 0.9332364466497587,
+    "stressed": 0.9293966646682993,
+    "lag1": 1.0443558446459786
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF13",
+    "base": 0.9194785340428595,
+    "stressed": 0.817975930485869,
+    "lag1": 0.8871811522293697
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF25",
+    "base": -0.2720534277099665,
+    "stressed": -0.41829760275402333,
+    "lag1": -0.13826269026391658
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF28",
+    "base": -0.0489602291009158,
+    "stressed": -0.3698631077617433,
+    "lag1": 0.025368179854187885
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF26",
+    "base": 0.11173527580294552,
+    "stressed": -0.3386981675880864,
+    "lag1": 0.2302481305994216
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF16",
+    "base": 0.13701417448586906,
+    "stressed": null,
+    "lag1": -0.0150940321502758
+  },
+  {
+    "panel": "sensitivities",
+    "instrument_id": "ETF37",
+    "base": 0.15684690496466705,
+    "stressed": -0.20347822603689664,
+    "lag1": 0.22088613341885402
+  }
+]

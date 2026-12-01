@@ -1,0 +1,77 @@
+schema_version: 1
+# Discovery index, not an approval ledger. Existing reviews retain their original scope.
+studies:
+  - study_id: inflation_states
+    question: Can inflation states be detected in real time, and do Treasury outcomes differ?
+    code: research/inflation_states
+    methodology: docs/INFLATION_STATES.md
+    findings: results/inflation_states/FINDINGS.md
+    reusable_assets: [research/inflation_states/pit_panel.py, research/inflation_states/classify.py, research/targets.py]
+    status: legacy_results_available
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: policy_cycles
+    question: How do Treasury outcomes vary across source-backed policy-cycle states?
+    code: research/policy_cycles
+    methodology: docs/POLICY_CYCLES.md
+    findings: results/policy_cycles/FINDINGS.md
+    reusable_assets: [research/policy_cycles/states.py, research/policy_cycles/events.py]
+    status: legacy_results_available
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: hiking_cycles
+    question: Does a fixed completion filter improve on acting at the first scheduled hold?
+    code: research/hiking_cycles
+    methodology: docs/HIKING_CYCLES.md
+    findings: results/hiking_cycles/FINDINGS.md
+    reusable_assets: [research/hiking_cycles/signals.py, research/policy_cycles/states.py]
+    status: legacy_results_available
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: equity_treasury
+    question: Does cyclical/defensive sector relative strength contain useful Treasury information?
+    code: research/equity_treasury
+    methodology: docs/EQUITY_TREASURY.md
+    findings: results/equity_treasury/FINDINGS.md
+    reusable_assets: [cyclical_defensive_42, treasury_par_bond_return]
+    status: candidate_unvalidated
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: vix_regime
+    question: How do six independent VIX-driven ETF/SPY portfolios compare with buy-and-hold?
+    code: research/vix_regime
+    methodology: docs/VIX_REGIME.md
+    findings: research/vix_regime/runs/20261123T192228-2c9d55cb/SUMMARY.md
+    reusable_assets: [vix_maturity_slope_rotation, src/signal_backtest, src/research_reporting]
+    status: descriptive_in_sample
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: market_regime
+    question: What do fixed market-regime labels imply about conditional historical ETF performance?
+    code: research/market_regime
+    methodology: docs/MARKET_REGIME.md
+    findings: research/market_regime/final_report/publication.json
+    historical_reviews: [docs/LABEL_REVIEW.md, docs/FINAL_REPORT_RESEARCH_REVIEW.md, docs/FINAL_REPORT_BRIEF.md]
+    reusable_assets: [research/market_regime/analysis.py, research/market_regime/replay_v13.py]
+    status: historical_reviews_with_scope_limitations
+    presentation_versions:
+      - version: 2026-11-25-theme-1.0.0
+        manifest: research/releases/market_regime/2026-11-25-theme-1.0.0/manifest.json
+        status: candidate_presentation_revision_not_approved_research
+    reuse_record: retrospective_audit_pending
+    approved_releases: []
+
+  - study_id: pairs_regime
+    question: Does a regime-switching spread model support a sector-restricted pairs strategy?
+    code: research/pairs_regime/pairs_regime.ipynb
+    methodology: research/pairs_regime/pairs_regime.ipynb
+    findings: null
+    reusable_assets: []
+    status: exploratory_notebook_model_not_promoted
+    reuse_record: retrospective_audit_pending
+    approved_releases: []

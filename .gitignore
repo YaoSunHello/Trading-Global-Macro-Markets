@@ -3,12 +3,20 @@ reports/
 __pycache__/
 *.egg-info/
 .pytest_cache/
+.ipynb_checkpoints/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.coverage
+htmlcov/
 .env
 .venv-monthly/
 .DS_Store
 *.epub
 
 # Generated research archives and local rendering scratch files
+# Keep research/components.yaml, studies.yaml, templates/ and releases/ versioned.
+# Do not add a blanket research/ or */runs-style ignore that hides release evidence.
 /tmp/
 /output/
 /research/market_regime/runs/

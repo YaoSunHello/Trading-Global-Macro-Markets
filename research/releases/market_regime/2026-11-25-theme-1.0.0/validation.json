@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-27T16:31:43.683531+00:00",
+  "displayed_values_match_frozen_tables": true,
+  "coverage": {
+    "fund_cells": 190,
+    "price_cells": 215,
+    "rank_rows": 10,
+    "sensitivity_rows": 10
+  },
+  "all_saved_metrics_replayed_exactly_both_lags": true,
+  "original_source_seals_verified": 7,
+  "all_pdf_pages_visually_checked": true,
+  "pdf_pages_checked": 16,
+  "embedded_english_brand_fonts_checked": true,
+  "a4_dimensions_and_margins_checked": true,
+  "theme_file_unchanged": true,
+  "new_data_collection": false,
+  "research_approval": false,
+  "review_type": "assistant rendering/evidence verification; human research review remains pending"
+}

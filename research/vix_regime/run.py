@@ -18,6 +18,7 @@ from signal_backtest.signals import SignalDefinition
 from signal_backtest.sizing import SizingSpec
 from .data import CANDIDATES, load_data, pair_inputs
 from .rule import VixRegimeRule
+from research_reporting import COLORS, SERIES, chart_style, export_chart, style_identity
 
 
 def study(out, *, start=None, end=None, reconstruct=False, signal_mode="precomputed"):
@@ -30,6 +31,8 @@ def study(out, *, start=None, end=None, reconstruct=False, signal_mode="precompu
                               signal_mode=signal_mode)
     reporting = ReportingSpec()
     sources = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(__file__).parent.glob("*.py"))}
+    theme_path = Path(__file__).resolve().parents[2] / "yao-secret-theme.md"
+    presentation = style_identity(theme_path)
     spec = {"study": "VIX maturity-slope ETF/SPY rotation", "candidates": CANDIDATES,
             "fallback": "SPY", "signal": "previous-session VIX >= VIX3M selects candidate; otherwise SPY",
             "equality": "candidate", "invalid": "cash", "eVRP": "not tested",
@@ -37,7 +40,8 @@ def study(out, *, start=None, end=None, reconstruct=False, signal_mode="precompu
             "horizons": (1, 5, 21, 63), "primary_horizon": 21,
             "start": decisions[0], "end": decisions[-1], "sessions": len(decisions),
             "inference": "descriptive only; no p-values, ranking validation or reserved-period claim",
-            "source_hashes": sources, "exchange_calendars": importlib.metadata.version("exchange-calendars")}
+            "source_hashes": sources, "exchange_calendars": importlib.metadata.version("exchange-calendars"),
+            "reporting_style": presentation}
     bundle = FrozenRun.create(out, spec, all_markets.identities())
     bundle.write_frame("index_data", versions)
     bundle.write_frame("market_data", pd.concat([all_markets.bars(a).reset_index().assign(asset=a) for a in (*CANDIDATES, "SPY")], ignore_index=True))
@@ -152,10 +156,12 @@ def study(out, *, start=None, end=None, reconstruct=False, signal_mode="precompu
                                  f"{r['backwardation_or_equal_labels']} |")
         lines[pos:pos] = primary_lines + ["", "These are overlapping gross forward outcomes, not compoundable portfolio returns.", ""]
         (bundle.path / "SUMMARY.md").write_text("\n".join(lines) + "\n")
-        _plot(bundle.path, curves, all_markets)
+        plot_comparison(bundle.path, curves, all_markets)
         current_sources = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(Path(__file__).parent.glob("*.py"))}
         if current_sources != sources:
             raise RuntimeError("Study source changed during the frozen run")
+        if style_identity(theme_path) != presentation:
+            raise RuntimeError("Report style changed during the frozen run")
         bundle.verify(spec, all_markets.identities())
         bundle.write_json("run_metadata", {"status": "complete", "frozen_sha256": bundle.sha256,
                                            "completed_at": datetime.now(timezone.utc).isoformat()})
@@ -165,25 +171,46 @@ def study(out, *, start=None, end=None, reconstruct=False, signal_mode="precompu
         raise
 
 
-def _plot(out, curves, markets):
+def plot_comparison(out, curves, markets, *, drawdown=False):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, axes = plt.subplots(3, 2, figsize=(13, 12))
-    for ax, frame in zip(axes.flat, curves):
-        asset = frame.strategy.iloc[0]
-        prices = markets.bars(asset).close
-        ax.plot(frame.timestamp, frame.equity / 100_000, label="Backwardation ETF / contango SPY (net)")
-        ax.plot(prices.index, prices / prices.iloc[0], linestyle="--", label=f"{asset} buy-and-hold")
-        spy = markets.bars("SPY").close
-        ax.plot(spy.index, spy / spy.iloc[0], color="black", linestyle=":", label="S&P 500 (SPY) buy-and-hold")
-        ax.set(yscale="log", ylabel="Wealth / initial capital", title=asset)
-        ax.legend(fontsize=8)
-        ax.grid(alpha=.2)
-    fig.suptitle("VIX regime rotation versus S&P 500 and ETF buy-and-hold")
-    fig.tight_layout(rect=(0, .02, 1, .97))
-    fig.savefig(out / "comparison.png", dpi=160)
-    plt.close(fig)
+    from matplotlib.ticker import PercentFormatter
+
+    with chart_style():
+        fig, axes = plt.subplots(3, 2, figsize=(13, 12))
+        try:
+            for ax, frame in zip(axes.flat, curves):
+                asset = frame.strategy.iloc[0]
+                equity = pd.Series(frame.equity.to_numpy(), index=pd.to_datetime(frame.timestamp, utc=True))
+                prices = markets.bars(asset).close
+                spy = markets.bars("SPY").close
+                if drawdown:
+                    prices, spy = prices.reindex(equity.index), spy.reindex(equity.index)
+                    strategy = equity / equity.cummax().clip(lower=100_000) - 1
+                    prices, spy = prices / prices.cummax() - 1, spy / spy.cummax() - 1
+                    ax.yaxis.set_major_formatter(PercentFormatter(1))
+                else:
+                    strategy = equity / 100_000
+                    prices, spy = prices / prices.iloc[0], spy / spy.iloc[0]
+                    ax.set_yscale("log")
+                ax.plot(strategy.index, strategy, color=SERIES[0], label="Strategy (net)")
+                ax.plot(prices.index, prices, color=COLORS["slate"], linestyle="--",
+                        label=f"{asset} buy-and-hold")
+                ax.plot(spy.index, spy, color=COLORS["slate"], linestyle=":",
+                        label="SPY buy-and-hold")
+                ax.set(ylabel="Drawdown" if drawdown else "Wealth / initial capital",
+                       title=f"{asset}: strategy and benchmarks")
+                ax.legend(fontsize=8)
+            fig.suptitle("VIX regime rotation: historical " + ("drawdowns" if drawdown else "wealth"))
+            as_of = max(pd.to_datetime(frame.timestamp, utc=True).max() for frame in curves).date()
+            return export_chart(
+                fig, Path(out) / ("drawdowns.png" if drawdown else "comparison.png"),
+                source="Yahoo via MacroDB; reconstructed adjusted history; frictionless buy-and-hold",
+                as_of=f"{as_of} (last plotted session, not a historical vintage cutoff)",
+            )
+        finally:
+            plt.close(fig)
 
 
 def main():

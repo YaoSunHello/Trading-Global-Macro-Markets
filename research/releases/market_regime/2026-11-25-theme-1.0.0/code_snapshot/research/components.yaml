@@ -1,0 +1,103 @@
+schema_version: 1
+# Versions below identify the initial registry contracts, not retroactive strategy approval.
+# Add new versions rather than silently changing the meaning of an existing name/version.
+components:
+  - name: yao_a4_report
+    version: "1.0.0"
+    kind: presentation
+    purpose: Shared themed A4 portrait PDF pages, tables, side notes and embedded vector charts.
+    entrypoint: research_reporting.pdf:A4Report
+    inputs: {font_directory: "Licensed local font directory", source: "Actual data sources", as_of: "Actual data cutoff", title: "Report title"}
+    parameters: {}
+    outputs: A4Report builder; save produces a PDF with embedded fonts.
+    definition_files: [src/research_reporting/__init__.py, yao-secret-theme.md]
+    dependencies: [reportlab, PyMuPDF, matplotlib]
+    validation: {status: rendering_tested_not_research_approval, evidence: [tests/test_themed_reports.py, docs/THEMED_MARKET_REPORTS.md]}
+    assumptions: "English body/figures use licensed Inter, Cormorant Garamond and Antic faces; columns use fixed digit advances."
+    restrictions: "Presentation only; callers supply and freeze actual evidence. Chinese reports need validated Noto fonts. No automatic research approval."
+    example: "resolve_component('yao_a4_report', '1.0.0')(font_directory='assets/fonts', source='Actual sources', as_of='YYYY-MM-DD', title='Report title')"
+
+  - name: observation_momentum
+    version: "1.0.0"
+    kind: signal_rule
+    purpose: Fractional trailing return and fixed long/short threshold conditions.
+    entrypoint: signal_backtest.signals:MomentumRule
+    inputs: {definition: "SignalDefinition with explicit asset/series mappings and output units"}
+    parameters: {lookback: 1, entry_threshold: 0.0, exit_threshold: 0.0}
+    outputs: "Signal rule; evaluate bounded snapshots through the existing pipeline"
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_strategy_validated, evidence: [tests/test_signal_pipeline.py]}
+    assumptions: "Observation lookback, not automatically exchange sessions; positive usable inputs; no forward fill."
+    restrictions: "Record the supplied SignalDefinition/configuration as well as this registry reference."
+    example: "resolve_component('observation_momentum', '1.0.0', {'lookback': 20})(definition=definition)"
+
+  - name: treasury_par_bond_return
+    version: "1.0.0"
+    kind: return_model
+    purpose: Model-estimated holding return of a semiannual par-coupon Treasury proxy.
+    entrypoint: research.targets:par_bond_return
+    inputs: {y0: decimal yield array at entry, y1: decimal yield array at exit, tau: elapsed years array}
+    parameters: {n_years: 8.0}
+    outputs: NumPy array of model-estimated total returns.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_with_model_limitations, evidence: [tests/test_research.py]}
+    assumptions: "Coupon accrual plus clean-price change; constant-maturity approximation."
+    restrictions: "Not observed investable bond returns; ignores curve roll-down differences, accrued-interest conventions and financing."
+    example: "resolve_component('treasury_par_bond_return', '1.0.0', {'n_years': 8.0})(y0=y0, y1=y1, tau=tau)"
+
+  - name: treasury_bill_investment_yield
+    version: "1.0.0"
+    kind: transformation
+    purpose: Convert a 91-day bill bank-discount percentage quote to investment yield.
+    entrypoint: research.targets:tbill_investment_yield
+    inputs: {d_pct: discount quote in percent}
+    parameters: {}
+    outputs: Annualized decimal investment yield.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested, evidence: [tests/test_research.py]}
+    assumptions: "91-day bill; 365*d/(360-91*d), where d is the decimal discount quote."
+    restrictions: "Not an overnight cash model or a generic day-count/currency conversion."
+    example: "resolve_component('treasury_bill_investment_yield', '1.0.0')(d_pct=5.0)"
+
+  - name: monthly_formation_calendar
+    version: "1.0.0"
+    kind: calendar
+    purpose: Monthly formation, reconstructed H.15 availability and lagged execution calendar.
+    entrypoint: research.calendar_pit:Calendar
+    inputs: {sessions: sorted historical session dates}
+    parameters: {lag: 2}
+    outputs: Calendar exposing formation dates, execution dates and availability timestamps.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_with_clock_assumptions, evidence: [tests/test_research.py]}
+    assumptions: "Monthly decision grid; H.15 next-session 16:30 ET publication convention."
+    restrictions: "Caller must enforce suitable lag (normally >=2); the class accepts other lags. Not a universal exchange/publication calendar."
+    example: "resolve_component('monthly_formation_calendar', '1.0.0', {'lag': 2})(sessions=sessions)"
+
+  - name: vix_maturity_slope_rotation
+    version: "1.0.0"
+    kind: signal_rule
+    purpose: Prior-session VIX/VIX3M candidate-versus-SPY selection.
+    entrypoint: research.vix_regime.rule:VixRegimeRule
+    inputs: {definition: SignalDefinition, session_dates: "Sorted unique exchange dates including warm-up"}
+    parameters: {candidate: XOP}
+    outputs: Holdings-independent VIX regime signal rule.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_descriptive_research_only, evidence: [tests/test_vix_regime.py]}
+    assumptions: "VIX >= VIX3M selects candidate, otherwise SPY; invalid inputs are non-actionable."
+    restrictions: "Reconstructed next-midnight availability; not futures roll yield or eVRP; preserve the exact session calendar."
+    example: "resolve_component('vix_maturity_slope_rotation', '1.0.0', {'candidate': 'IEF'})(definition=definition, session_dates=session_dates)"
+
+  - name: cyclical_defensive_42
+    version: "1.0.0"
+    kind: fixed_feature
+    purpose: Fixed six-sector ETF cyclical/defensive trailing relative-strength proxy.
+    entrypoint: research.equity_treasury.feature:build_feature
+    inputs: {versions: "Six adjusted-close version frames keyed by symbol", calendar: "SPY session dates", decisions: "Formation dates"}
+    parameters: {}
+    outputs: Feature frame with timing, missingness and Bronze lineage.
+    definition_files: [research/equity_treasury/spec.py]
+    dependencies: [numpy, pandas]
+    validation: {status: candidate_unvalidated, evidence: [tests/test_equity_treasury.py, docs/EQUITY_TREASURY.md]}
+    assumptions: "Fixed 42-session window and baskets from spec.FEATURE; all six positive prices at 43 closes."
+    restrictions: "No configurable lookback/basket in this version. Reconstructed availability is not verified PIT. No validated leading-signal claim."
+    example: "resolve_component('cyclical_defensive_42', '1.0.0')(versions=versions, calendar=calendar, decisions=decisions)"

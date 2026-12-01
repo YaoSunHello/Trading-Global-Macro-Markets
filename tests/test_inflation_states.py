@@ -409,20 +409,23 @@ def test_real_vintages_truncated_at_decision_date_reproduce_the_panel_row():
     """On the real database: rebuilding a decision's inputs from ONLY the rows that existed at that date gives the identical
     row. Any dependence on later data (revisions, later observations, later calibration) would break this."""
     import warnings
+    from contextlib import closing
     from pathlib import Path
+    from macrodb import MacroDB
     if not Path("data/macrodb.duckdb").exists():
         pytest.skip("no local database")
     warnings.simplefilter("ignore")
     from research.data import Inputs
-    inp = Inputs()
-    for sid in S.MEASURES.values():
-        v = inp.versions(sid)
-        dec = pd.DatetimeIndex(["1999-03-31", "2008-09-30", "2014-02-28", "2022-06-30"])
-        for F in dec:
-            if F < v["availability_ts"].min():
-                continue
-            full, _ = P.build_panel(v, pd.DatetimeIndex([F]), sid, "T")
-            trunc, _ = P.build_panel(v[v["availability_ts"] < F.normalize() + pd.Timedelta(days=1)], pd.DatetimeIndex([F]), sid, "T")
-            num = [c for c in full.columns if full[c].dtype.kind == "f"]
-            pd.testing.assert_frame_equal(full[num], trunc[num])
-            assert (full["release_ts"] <= full["decision_ts"]).all()
+    with closing(MacroDB(read_only=True)) as db:
+        inp = Inputs(db)
+        for sid in S.MEASURES.values():
+            v = inp.versions(sid)
+            dec = pd.DatetimeIndex(["1999-03-31", "2008-09-30", "2014-02-28", "2022-06-30"])
+            for F in dec:
+                if F < v["availability_ts"].min():
+                    continue
+                full, _ = P.build_panel(v, pd.DatetimeIndex([F]), sid, "T")
+                trunc, _ = P.build_panel(v[v["availability_ts"] < F.normalize() + pd.Timedelta(days=1)], pd.DatetimeIndex([F]), sid, "T")
+                num = [c for c in full.columns if full[c].dtype.kind == "f"]
+                pd.testing.assert_frame_equal(full[num], trunc[num])
+                assert (full["release_ts"] <= full["decision_ts"]).all()
