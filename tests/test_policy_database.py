@@ -12,7 +12,6 @@ from macrodb.ingest import Ingester
 from macrodb.http import ProviderError
 from macrodb.policy import PolicyIngester, ROOT, Sources
 from macrodb.providers.base import SeriesRequest
-from research.policy_cycles.events import policy_inputs
 
 
 def legacy_cache(settings):
@@ -64,10 +63,6 @@ def test_offline_migration_centralizes_raw_targets_events_and_lineage(migrated, 
     assert synced.execute("SELECT count(*) FROM prov_policy_target_lineage").fetchone()[0] == 3
     assert synced.execute("SELECT count(*) FROM bronze_observation WHERE realtime_start IS NOT NULL").fetchone()[0] == 0
     db = MacroDB(settings, con=synced)
-    events, event_text, level_text = policy_inputs(db)
-    assert events.target_kind.tolist() == ["single", "range"]
-    assert events.timing_basis.tolist() == ["date_only_next_day", "statement_clock_time"]
-    assert "1994-02-04" in event_text and "2008-12-16" in level_text
     rid, sha = synced.execute("SELECT response_id,content_sha256 FROM prov_raw_response WHERE provider_id='fomc' LIMIT 1").fetchone()
     assert hashlib.sha256(db.raw_response(rid)).hexdigest() == sha
     again = ingester.import_cache(path, "2024-03-01")
@@ -146,12 +141,6 @@ def test_current_only_target_adapter_never_fabricates_vintages(registry, http, s
     req = SeriesRequest("fred", "DFEDTAR", ["value"], "D", {"history_end": "2008-12-15"})
     result = registry.get("fred").fetch(req, since=datetime(2026, 1, 1).date())
     assert not result.pages and len(http.calls) == 1
-
-
-def test_research_requires_central_inputs_not_output_csvs(synced, settings, tmp_path):
-    (tmp_path / "policy_events.csv").write_text("a fake research-side input is not a database input")
-    with pytest.raises(RuntimeError, match="database"):
-        policy_inputs(MacroDB(settings, con=synced))
 
 
 def test_new_rate_change_cannot_be_misclassified_as_hold_before_fred_updates():

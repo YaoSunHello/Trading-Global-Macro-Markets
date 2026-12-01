@@ -73,35 +73,6 @@ components:
     restrictions: "Caller must enforce suitable lag (normally >=2); the class accepts other lags. Not a universal exchange/publication calendar."
     example: "resolve_component('monthly_formation_calendar', '1.0.0', {'lag': 2})(sessions=sessions)"
 
-  - name: vix_maturity_slope_rotation
-    version: "1.0.0"
-    kind: signal_rule
-    purpose: Prior-session VIX/VIX3M candidate-versus-SPY selection.
-    entrypoint: research.vix_regime.rule:VixRegimeRule
-    inputs: {definition: SignalDefinition, session_dates: "Sorted unique exchange dates including warm-up"}
-    parameters: {candidate: XOP}
-    outputs: Holdings-independent VIX regime signal rule.
-    dependencies: [numpy, pandas]
-    validation: {status: engineering_tested_descriptive_research_only, evidence: [tests/test_vix_regime.py]}
-    assumptions: "VIX >= VIX3M selects candidate, otherwise SPY; invalid inputs are non-actionable."
-    restrictions: "Reconstructed next-midnight availability; not futures roll yield or eVRP; preserve the exact session calendar."
-    example: "resolve_component('vix_maturity_slope_rotation', '1.0.0', {'candidate': 'IEF'})(definition=definition, session_dates=session_dates)"
-
-  - name: cyclical_defensive_42
-    version: "1.0.0"
-    kind: fixed_feature
-    purpose: Fixed six-sector ETF cyclical/defensive trailing relative-strength proxy.
-    entrypoint: research.equity_treasury.feature:build_feature
-    inputs: {versions: "Six adjusted-close version frames keyed by symbol", calendar: "SPY session dates", decisions: "Formation dates"}
-    parameters: {}
-    outputs: Feature frame with timing, missingness and Bronze lineage.
-    definition_files: [research/equity_treasury/spec.py]
-    dependencies: [numpy, pandas]
-    validation: {status: candidate_unvalidated, evidence: [tests/test_equity_treasury.py, docs/EQUITY_TREASURY.md]}
-    assumptions: "Fixed 42-session window and baskets from spec.FEATURE; all six positive prices at 43 closes."
-    restrictions: "No configurable lookback/basket in this version. Reconstructed availability is not verified PIT. No validated leading-signal claim."
-    example: "resolve_component('cyclical_defensive_42', '1.0.0')(versions=versions, calendar=calendar, decisions=decisions)"
-
   - name: etf_tracking_statistics
     version: "1.0.0"
     kind: transformation
@@ -131,4 +102,3 @@ components:
     assumptions: "Distributions are as paid per share and reinvested at ex-date NAV; detect_splits requires share-count confirmation."
     restrictions: "No currency conversion or tax. Splits without share-count data are not detected."
     example: "resolve_component('etf_total_return', '1.0.0')(nav=nav)"
-
