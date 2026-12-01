@@ -17,7 +17,7 @@ from research.etf_screening.common import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data/etf_screening/processed"
-CHECKLIST = ROOT / "research/etf screening/DOWNLOAD_CHECKLIST.md"
+CHECKLIST = ROOT / "research/etf_screening/docs/DOWNLOAD_CHECKLIST.md"
 SEGMENTS = ROOT / "config/etf_screening/segments.yaml"
 PROFILE = ROOT / "config/etf_screening/research_universe_v1.yaml"
 AS_OF = pd.Timestamp("2026-11-30")

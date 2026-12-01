@@ -73,8 +73,8 @@ Proposed implementation paths, not existing commands or components:
 
 - `src/macrodb/etf/`: structured ingestion/import, temporal identity links, evidence and as-of reads; schema migrations under the central MacroDB package.
 - `src/research_library/etf/`: reusable benchmark alignment, tracking, liquidity, gates and score calculations; pure functions with no HTTP or database writes.
-- `research/etf_screening/`: importable runner, validation and report orchestration. Keep this package separate from the owner's space-containing document folder.
-- `research/etf screening/`: source document, this plan, study specification and review documents. Runners accept its path explicitly.
+- `research/etf_screening/`: importable runner, validation and report orchestration (Python package, no spaces in the path).
+- `research/etf_screening/docs/`: source document, this plan, study specification and review documents, nested inside the package folder. Runners accept its path explicitly.
 - `config/etf_screening/`: versioned segment definitions, screening profile, metric conventions, rating anchors, calibration choices and freshness policy. Provider and dataset registration remains in the central provider/catalog files.
 - Unique candidate runs under `data/research/etf_screening/<run-id>/`; reviewed releases only under `research/releases/etf_screening/<version>/`.
 
@@ -237,11 +237,11 @@ Existing inventory commands are usable now. The runner commands below are propos
 
 ```bash
 PYTHONPATH=src:. python3 -m macrodb.cli catalog-report
-PYTHONPATH=src:. python3 -m macrodb.cli assess-data 'research/etf screening/planning/data_requirements.yaml'
+PYTHONPATH=src:. python3 -m macrodb.cli assess-data 'research/etf_screening/docs/planning/data_requirements.yaml'
 
 # Proposed read-only research workflow after central data ingestion
 PYTHONPATH=src:. python3 -m research.etf_screening.run \
-  --spec 'research/etf screening/study_plan.yaml' \
+  --spec 'research/etf_screening/docs/study_plan.yaml' \
   --profile config/etf_screening/research_universe_v1.yaml \
   --as-of VERIFIED_UTC_CUTOFF --out data/research/etf_screening/UNIQUE_RUN
 PYTHONPATH=src:. python3 -m research.etf_screening.validate --run UNIQUE_RUN

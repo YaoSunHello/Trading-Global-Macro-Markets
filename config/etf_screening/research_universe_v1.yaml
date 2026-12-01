@@ -104,21 +104,21 @@ evaluation_standards:
     holdings_comparison: "Unintended exposures (size, sector, region) introduced by the factor screen."
     required_metrics: [factor_methodology, rebalance_frequency, unintended_exposures, turnover]
   government_bond:
-    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "weekly versus monthly; daily is dominated by valuation-time differences in the data seen so far"}
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: owner_decided, owner_decision: "monthly for all asset classes, 1 Dec 2026"}
     tolerance_anchors: null
     sampling_treatment: "Sampling is normal for bond funds and is not a flag by itself; the test is whether the sample reproduces the benchmark's duration, curve, currency and risk behaviour."
     return_basis_check: "Total-return index, hedge treatment and currency must match the fund share class."
     holdings_comparison: "Do not compare constituent count with the benchmark simply. Compare duration, curve, issuer, currency and credit."
     required_metrics: [yield_to_maturity, effective_duration, weighted_average_maturity, issuer_concentration, sampling_rate, fixed_end_date_flag]
   inflation_linked:
-    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "as government_bond"}
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: owner_decided, owner_decision: "monthly for all asset classes, 1 Dec 2026"}
     tolerance_anchors: null
     sampling_treatment: "As government_bond."
     return_basis_check: "Inflation reference index and indexation lag must match; UK linkers, US TIPS and global linkers are different exposures."
     holdings_comparison: "As government_bond, plus real yield, indexation lag and deflation-floor treatment."
     required_metrics: [real_yield, effective_duration, indexation_lag, inflation_reference_index, maturity_distribution, deflation_floor]
   corporate_credit:
-    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: provisional, open_question: "as government_bond"}
+    tracking_frequency: {scoring: monthly, diagnostics: [daily, weekly], status: owner_decided, owner_decision: "monthly for all asset classes, 1 Dec 2026"}
     tolerance_anchors: null
     sampling_treatment: "Sampling is normal; judge whether duration, spread, rating mix, sector and issuer concentration are reproduced."
     return_basis_check: "Total-return index and hedge treatment; sector and quality screens are part of the benchmark identity."

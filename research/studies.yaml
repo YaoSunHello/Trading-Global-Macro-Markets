@@ -79,10 +79,10 @@ studies:
   - study_id: etf_screening
     question: Which ETFs meet a capital-independent vehicle-quality screen within comparable exposure segments?
     code: research/etf_screening
-    methodology: research/etf screening/ENGINEERING_PLAN.md
-    study_plan: research/etf screening/study_plan.yaml
+    methodology: research/etf_screening/docs/ENGINEERING_PLAN.md
+    study_plan: research/etf_screening/docs/study_plan.yaml
     findings: null
     reusable_assets: [src/macrodb, src/research_library, src/signal_backtest/provenance.py, src/research_reporting]
     status: milestone_1_draft_pending_owner_review
-    reuse_record: research/etf screening/study_plan.yaml
+    reuse_record: research/etf_screening/docs/study_plan.yaml
     approved_releases: []

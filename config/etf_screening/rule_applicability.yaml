@@ -4,7 +4,7 @@
 schema_version: 1
 profile_id: research_universe_v1
 status: draft_pending_owner_review
-source_document: research/etf screening/ETF screening
+source_document: research/etf_screening/docs/ETF screening
 source_sha256: cfeec22490d09d5a1376145260843b77062626b48b6ff2600a974e7af22a5061
 rules:
 - rule_id: HX-01
