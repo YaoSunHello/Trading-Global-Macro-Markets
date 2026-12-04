@@ -1,0 +1,374 @@
+{
+  "assessment_session": "2026-12-01",
+  "assessment_cutoff": "2026-12-01T23:59:59+00:00",
+  "retrieved_at": "2026-12-02T09:53:43.203432+00:00",
+  "status": "RECONSTRUCTED_DATED_ASSESSMENT",
+  "historical_live_or_pit_claim": false,
+  "regime": "EARLY_RECESSION",
+  "regime_raw": "EARLY_RECESSION",
+  "stressed": true,
+  "G": -0.41458661193148677,
+  "G_mean63": 0.06862053090991584,
+  "I": -0.7978081074798375,
+  "S": 1.7035336468391125,
+  "persisted_state_start": "2026-11-19",
+  "baseline": "research/market_regime/actual_runs/20261125T231059Z-6fbd7372",
+  "baseline_manifest_sha256": "0770a792b44ef146772c5ef3228e4ef0fddb87c568015a5177aeb8028006180d",
+  "accepted_prefix_preserved": true,
+  "timing_policy": "Fixed conservative source clocks; collected after target date; reconstructed not historical live/PIT.",
+  "methodology": {
+    "version": "1.2",
+    "semantics": "1.2-S1",
+    "long_window": 200,
+    "ratio_window": 55,
+    "z_min": 504,
+    "z_window": 1260,
+    "stress_window": 252,
+    "vol_window": 21,
+    "growth_mean_window": 63,
+    "dead_band": 0.25,
+    "clip": 4.0,
+    "std_floor": 1e-12,
+    "growth_min": 2,
+    "inflation_min": 2,
+    "stress_min": 3,
+    "dwell": 5,
+    "stress_threshold": 2.0,
+    "stress_off": 5,
+    "inputs": [
+      {
+        "series_id": "SPX.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "IXIC.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "XLY.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "XLP.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "HG.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "GC.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "VIX.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "US.TREASURY.CMT.10Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "US.BREAKEVEN.5Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "US.CREDIT.BAA10Y.SPREAD",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "OIL.BRENT.SPOT",
+        "provider": "fred",
+        "rule": "brent_seven_days",
+        "max_stale": 12,
+        "calendars": [
+          "US_BANK",
+          "UK_BANK"
+        ],
+        "role": "detector"
+      },
+      {
+        "series_id": "US.TREASURY.CMT.2Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.TBILL.3M.DISCOUNT",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.BREAKEVEN.10Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.BREAKEVEN.5Y5Y_FWD",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.TIPS.REAL.CMT.5Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.TIPS.REAL.CMT.10Y",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.FED_FUNDS.TARGET.SINGLE",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.FED_FUNDS.TARGET.UPPER",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "DXY.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "USD.BROAD.INDEX",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.CREDIT.HY.OAS",
+        "provider": "fred",
+        "rule": "fred_next_session_18",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.FINANCIAL_CONDITIONS.NFCI",
+        "provider": "fred",
+        "rule": "vintage_only",
+        "max_stale": 12,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.CPI.ALL_ITEMS.SA",
+        "provider": "fred",
+        "rule": "vintage_only",
+        "max_stale": 75,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "US.CPI.CORE.SA",
+        "provider": "fred",
+        "rule": "vintage_only",
+        "max_stale": 75,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      },
+      {
+        "series_id": "VIX3M.close",
+        "provider": "yahoo",
+        "rule": "yahoo_midnight",
+        "max_stale": 5,
+        "calendars": [
+          "US_BANK"
+        ],
+        "role": "context"
+      }
+    ],
+    "regimes": [
+      "UNDEFINED",
+      "GOLDILOCKS",
+      "OVERHEATING",
+      "STAGFLATION",
+      "EARLY_RECESSION",
+      "LATE_RECESSION"
+    ],
+    "features": {
+      "g_spx": [
+        "SPX.close"
+      ],
+      "g_ixic": [
+        "IXIC.close"
+      ],
+      "g_cycdef": [
+        "XLY.close",
+        "XLP.close"
+      ],
+      "g_cugold": [
+        "HG.close",
+        "GC.close"
+      ],
+      "i_breakeven": [
+        "US.BREAKEVEN.5Y"
+      ],
+      "i_oil": [
+        "OIL.BRENT.SPOT"
+      ],
+      "s_vix": [
+        "VIX.close"
+      ],
+      "s_rates": [
+        "US.TREASURY.CMT.10Y"
+      ],
+      "s_oil": [
+        "OIL.BRENT.SPOT"
+      ],
+      "s_credit": [
+        "US.CREDIT.BAA10Y.SPREAD"
+      ]
+    },
+    "price_field": "close",
+    "std_ddof": 1,
+    "availability": "PIT=max(original,rule); ingestion_only=approved rule, reconstructed, PIT=false",
+    "vintage_date": "next ET midnight after realtime_start; real published_at never moved earlier",
+    "windows": "valid original observations; ratios on intersecting dates; no carried observations",
+    "G63": "new contributor identity tuple, including membership changes; equal scores not deduplicated",
+    "staleness": "XNYS index minus left-search of usable_ts ET date; stale iff age>limit",
+    "missing": "source-calendar nulls are nonpublication; other explicit nulls invalidate; no resurrection",
+    "fed_hiking": "as-of SINGLE through 2008-12-15 then UPPER; change over 63 XNYS sessions>=0.25pp",
+    "reset": "axis, regime persistence and stress reset after any UNDEFINED; retain G history",
+    "outliers": "never filter Silver OUTLIER; clip axis z only; max stress unclipped",
+    "feature_formulas": {
+      "g_spx": "z(log(SPX/MA200))",
+      "g_ixic": "z(log(IXIC/MA200))",
+      "g_cycdef": "z(log((XLY/XLP)/MA55))",
+      "g_cugold": "z(log((HG/GC)/MA55))",
+      "i_breakeven": "z(BE5-MA200(BE5))",
+      "i_oil": "z(log(Brent/MA200))",
+      "s_vix": "z252(VIX level)",
+      "s_rates": "z252(std21(diff(10Y yield in bp)))",
+      "s_oil": "z252(std21(diff(log(Brent))))",
+      "s_credit": "z252(BAA10Y level)"
+    },
+    "vintage_initialization": "A released backfilled curve initializes native rolling features immediately; emit nothing before the genuine release. Later revisions recompute current features, never past emitted labels.",
+    "estimated_inputs": "Exclude all stored estimates, even after creation, in this diagnostic",
+    "USD_selection_rule": "Prefer DXY.close iff live fetch, positivity, no XNYS gaps beyond source holidays, and finality pass; otherwise USD.BROAD.INDEX. Correlation is informational, never a gate.",
+    "recession_mean": "requires full G63 history for weak/low split",
+    "return_pairing": "L(t) uses before-open data; paired only with close(t)->close(t+1)",
+    "sample_end": "last completed session with all three axis minima; retain undefined rows in exports",
+    "limitations": "reconstructed market history; Yahoo close remains split-restated; no performance"
+  }
+}

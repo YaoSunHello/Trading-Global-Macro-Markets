@@ -1,0 +1,18 @@
+{
+  "assessment_date": "2026-12-01",
+  "retrieval_date": "2026-12-02",
+  "report": "research/market_regime/regime_briefs/2026-12-01-v1/regime-brief.pdf",
+  "report_sha256": "230a6e218529d994d8e4776733be9807aed5bc7f8da8e536a803c267668e269c",
+  "historical_live_or_pit_claim": false,
+  "publication_status": "dated_deliverable_pending_human_research_review",
+  "release_promoted": false,
+  "central_refresh": {
+    "batch_id": "20261202T095154-938abcb7",
+    "tasks": 11,
+    "ok": 11,
+    "errors": 0,
+    "rows_new": 37
+  },
+  "scope": "11 market-regime detector inputs; no ETF performance refresh",
+  "original_archives_preserved": true
+}

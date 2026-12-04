@@ -23,6 +23,25 @@ studies:
     study_plan: research/etf_screening/docs/study_plan.yaml
     findings: null
     reusable_assets: [src/macrodb, src/research_library, src/signal_backtest/provenance.py, src/research_reporting]
-    status: milestone_1_draft_pending_owner_review
+    status: frozen_v1_0_exploratory_not_approved
+    freeze_record: research/etf_screening/docs/V1_FREEZE.md
     reuse_record: research/etf_screening/docs/study_plan.yaml
+    approved_releases: []
+
+  - study_id: regime_top3_vs_spx
+    question: Does equal-weighting the three historically strongest exposures in the prevailing regime beat S&P 500 buy-and-hold (GBP, walk-forward, net of costs)?
+    code: research/market_regime/regime_top3_backtest.py
+    findings: research/market_regime/regime_top3_backtest/20261202T145605Z/RESULTS.md
+    reusable_assets: [research/market_regime/actual_runs/20261125T231059Z-6fbd7372, src/signal_backtest/execution.py, src/macrodb, src/research_reporting]
+    status: exploratory_result_negative_not_approved
+    data_addition: FX.EURGBP.ECB_REF (config/catalog.yaml, 2026-12-02) to derive GBPUSD
+    approved_releases: []
+
+  - study_id: regime_consolidated_report
+    question: What does the market-regime model tell us, how did the in-scope exposures behave in each regime, and why is regime knowledge not by itself a strategy?
+    code: research/market_regime/regime_consolidated_report.py
+    findings: research/market_regime/consolidated_report/
+    reusable_assets: [research/market_regime/regime_research_report.py, research/market_regime/regime_research_data.py, research/market_regime/regime_forward_study.py, research/market_regime/regime_top3_engine_runs/20261202T152731Z, src/research_reporting]
+    status: consolidated_presentation_not_approved_research
+    note: Re-uses saved results only; no detector, universe or strategy change. regime_research_report.py gained optional hooks (default behaviour unchanged).
     approved_releases: []

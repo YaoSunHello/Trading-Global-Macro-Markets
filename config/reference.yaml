@@ -22,6 +22,7 @@ units:
   - {unit_id: persons_k, name: Persons (thousands), dimension: persons, to_base_factor: 1000.0}
   - {unit_id: count, name: Count / shares, dimension: count, to_base_factor: 1.0}
   - {unit_id: usd_per_eur, name: US dollars per euro, dimension: fx_usd_per_eur, to_base_factor: 1.0}
+  - {unit_id: gbp_per_eur, name: British pounds per euro, dimension: fx_gbp_per_eur, to_base_factor: 1.0}
 
 fields:
   - {field_id: value, description: "Single-valued observation (macro series, rates, index level)"}

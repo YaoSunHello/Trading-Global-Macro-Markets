@@ -1,0 +1,2 @@
+order_ref,asset_id,submitted_ts,fill_ts,size,price,notional,commission,execution_reference_price,slippage_cost,equity_at_submission
+1,ETF01,2016-06-15 15:30:00+00:00,2016-06-16 07:00:00+00:00,691.0,136.984032636808,94655.96655203433,94.65596655203433,136.84718545135667,94.56140514686919,100000.0

@@ -1,0 +1,201 @@
+{
+  "sha256": "2c83e63f5ed6e77ae5d409bb9f22f1d4fe2125c36e248b165cb17413729ea861",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "1.9.78.123",
+        "duckdb": "1.5.4",
+        "macrodb": "0.1.0",
+        "numpy": "2.2.4",
+        "pandas": "2.2.3",
+        "pyarrow": "25.0.0"
+      },
+      "dirty": true,
+      "git_head": "ebceaea48d2a4899d328e6abfa86e58bd6efb28f",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "479236c3719c50f06b91c8129c9657aafe9d734e7a9ddb79f8b778c9283d9b5f"
+    },
+    "configuration": {
+      "evaluation": {
+        "benchmark": null,
+        "bootstrap_reps": 500,
+        "conditions": [],
+        "continuous": true,
+        "cycles": [],
+        "decision_frequency": "session_close",
+        "dependence": "descriptive_only",
+        "horizons_sessions": [
+          63
+        ],
+        "label_end": "session_close",
+        "label_start": "next_open",
+        "min_independent_cycles": 6,
+        "min_observations": 36,
+        "reserved_from": null,
+        "reserved_note": "Reserved is not automatically a blind out-of-sample test",
+        "seed": 17,
+        "targets": [
+          "ETF01"
+        ]
+      },
+      "execution": {
+        "capital_plan": "reductions_first_then_additions",
+        "cheat_on_close": false,
+        "cheat_on_open": false,
+        "commission_fraction": 0.0,
+        "execution": "market_next_open",
+        "failure_retry": "until_target_changes",
+        "initial_cash": 100000.0,
+        "replacement": "cancel_then_replan",
+        "runonce": false,
+        "signal_mode": "precomputed",
+        "slippage_cap_within_bar": true,
+        "slippage_fraction": 0.0,
+        "volume_participation": null
+      },
+      "mode": "both",
+      "point_in_time": {
+        "policy": {
+          "allow_estimates": false,
+          "allow_ingestion_only": false,
+          "allow_reconstructed": true,
+          "vintage_timezone": "America/New_York"
+        },
+        "requirements": [
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF01.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF10.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF13.adj_close"
+          }
+        ],
+        "universe": {
+          "assets": [
+            "ETF01",
+            "ETF10",
+            "ETF13"
+          ],
+          "kind": "fixed",
+          "membership_sha256": "fe41e80557b01ef4b4d1bb162dee291ba250e76feb4e75aa9e41b3c1891dce28",
+          "note": "Fixed set of 33 verified London-listed ETFs with complete common-calendar bars"
+        }
+      },
+      "position_sizer": {
+        "invest_fraction": 0.95,
+        "rounding": "floor to whole adjusted units",
+        "type": "score_is_target_weight"
+      },
+      "price_convention": {
+        "availability_note": "Yahoo restated history, GBP-converted at ECB daily reference rates; all OHLC scaled by adj_close/close; high/low widened to the open/close envelope; bad zero-volume bars and sessions missing for any ETF removed",
+        "basis": "uniformly_adjusted_ohlc",
+        "corporate_actions": "uniform_back_adjustment",
+        "dividends": "embedded_in_all_adjusted_prices",
+        "instrument_kind": "observed_tradable",
+        "reconstructed": true
+      },
+      "reporting": {
+        "annual_risk_free": 0.0,
+        "benchmark": "ETF01",
+        "min_cagr_days": 365,
+        "min_risk_periods": 20,
+        "reserved_from": null,
+        "sessions_per_year": 252
+      },
+      "rule": {
+        "definition": {
+          "asset_series": {
+            "ETF01": "UCITS_ETF01.adj_close",
+            "ETF10": "UCITS_ETF10.adj_close",
+            "ETF13": "UCITS_ETF13.adj_close"
+          },
+          "decision_frequency": "session_close",
+          "outputs": [
+            "score"
+          ],
+          "rule_id": "regime_top3_quarterly_D",
+          "score_direction": "higher means a larger target allocation",
+          "score_units": "target_weight_fraction",
+          "version": "1"
+        },
+        "label": "Static Top 3 (Sharpe, training window)",
+        "schedule_sha256": "957ca74afa7f72a2207b7e499d5fb6bf89531c9af47d0ecef9da4739206610f7",
+        "type": "scheduled_weight"
+      },
+      "signal_definition": {
+        "asset_series": {
+          "ETF01": "UCITS_ETF01.adj_close",
+          "ETF10": "UCITS_ETF10.adj_close",
+          "ETF13": "UCITS_ETF13.adj_close"
+        },
+        "decision_frequency": "session_close",
+        "outputs": [
+          "score"
+        ],
+        "rule_id": "regime_top3_quarterly_D",
+        "score_direction": "higher means a larger target allocation",
+        "score_units": "target_weight_fraction",
+        "version": "1"
+      },
+      "sizing": {
+        "allocation": 1.0,
+        "allocation_by_asset": {},
+        "allow_leverage": false,
+        "allow_short": false,
+        "cash_reserve": 0.0,
+        "conflict": "exit",
+        "cost_buffer": 0.0,
+        "gross_limit": 1.0,
+        "invalid_reduce_fraction": 0.5,
+        "invalid_response": "retain",
+        "lot_sizes": {},
+        "max_leverage": 1.0,
+        "net_max": 1.0,
+        "net_min": 0.0,
+        "per_asset_limit": 1.0,
+        "rebalance": "on_change",
+        "rebalance_every": 1,
+        "repeated_entry": "ignore",
+        "reversal": "close_then_reverse",
+        "shared_capital": "pro_rata",
+        "tolerance_weight": 0.0,
+        "weight_interpretation": "fraction_of_current_equity"
+      }
+    },
+    "frozen_at": "2026-12-02T15:28:34.888880+00:00",
+    "inputs": {
+      "decision_inputs": "98ad7879bb3e461ecdce88d70e4ce757335011d21a720747b70392560d448840",
+      "market:ETF01": "8ed5daac3a9578244c7e972b76a867b808068ec69fc0b70b780925b37594d118",
+      "market:ETF10": "62ad03e894f9ecdc2b0ab94b28002de79d329cf4b1ee79c37d3c9a85c2a201f1",
+      "market:ETF13": "9a81ab8ef4c34d43819b54cb5075a7c349a9f57710e0f0b337ba7982789bd5c3",
+      "market_source:adj_close_versions:ETF01": "53c98c58b396f1e7e07b3e81982b9d2801ba51066dc2faaecf75dcd140d13434",
+      "market_source:adj_close_versions:ETF10": "7338414aa20cc5b3ce302f45763f2831279429258736826f6fbf53651859928c",
+      "market_source:adj_close_versions:ETF13": "15decf2c4955c156af17e300295929bbf87ac5e25d1d5e757fba5d4676454a12",
+      "signals": "7811e0dbc1c29433718b9edecce83c0a97a04389eb062d05093c63a48727ea7b"
+    }
+  }
+}

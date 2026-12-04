@@ -1,0 +1,29 @@
+{
+  "built_at": "20261202T112417Z",
+  "sealed_run": "20261125T231059Z-6fbd7372",
+  "segments_total": 46,
+  "segments_available": 35,
+  "unavailable": [
+    "CR-EUR-HY",
+    "CR-EUR-NONFIN",
+    "EQ-GLOBAL-ALLCAP",
+    "EQ-GLOBAL-LMC",
+    "EQ-US-NASDAQ100",
+    "GOV-EM-LOCAL",
+    "GOV-GBP-ALL",
+    "IL-GBP",
+    "IL-GLOBAL",
+    "MM-EUR",
+    "SEC-US-COMM"
+  ],
+  "common_period": [
+    "2015-07-10",
+    "2026-11-25"
+  ],
+  "late_starters": [
+    "SEC-US-DISCR",
+    "SEC-US-FIN",
+    "SEC-GL-SEMI"
+  ],
+  "pages": 41
+}

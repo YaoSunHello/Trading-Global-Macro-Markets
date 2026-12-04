@@ -1,0 +1,35 @@
+instrument_id,sample,overlay,regime,sharpe,sharpe_ci_low,sharpe_ci_high,rank,asset_class,sub_asset_class,display_label,ticker
+ETF01,own_life,all,EARLY_RECESSION,1.0130159319956047,0.1326796659572731,1.9860632768332944,1,Regional equity,US large cap,US large-cap equities,CSPX.L
+ETF09,own_life,all,EARLY_RECESSION,0.971231681030982,-0.0947023537549593,2.2425405739678395,2,Equity styles,Global value,Developed-market value equities,IWVL.L
+ETF05,own_life,all,EARLY_RECESSION,0.9482424172850302,0.139968222683752,1.886182656280458,3,Regional equity,Japan,Japan equities,IJPA.L
+ETF06,own_life,all,EARLY_RECESSION,0.9332364466497588,0.085599437386293,1.9369127994363513,4,Regional equity,Developed-market equities — MSCI World,Developed-market equities,SWDA.L
+ETF13,own_life,all,EARLY_RECESSION,0.9194785340428596,-0.03106670042439,2.1414943006421305,5,Equity styles,Global minimum volatility,Developed-market low-volatility equities,MVOL.L
+ETF04,own_life,all,EARLY_RECESSION,0.9097888385965957,-0.0335539327308181,2.1326563481038394,6,Regional equity,Emerging markets,Emerging-market equities,EIMI.L
+ETF11,own_life,all,EARLY_RECESSION,0.9015895194145614,-0.1070106534361534,2.027782863683777,7,Equity styles,Global quality,Developed-market quality equities,IWQU.L
+ETF36,own_life,all,EARLY_RECESSION,0.8995558950595869,-0.0752075452648424,2.4137901286301284,8,Corporate bonds,USD high yield,USD high-yield corporate bonds,IHYU.L
+ETF32,own_life,all,EARLY_RECESSION,0.8938196789050957,-0.2971163569160003,3.0461188624773485,9,Government bonds,EM USD sovereign / quasi-sovereign,"EM government bonds, USD-denominated",IEMB.L
+ETF14,own_life,all,EARLY_RECESSION,0.8400046348658428,-0.0535990516283249,1.8445619230608856,10,Sectors / industries,US technology,US technology equities,SXLK.L
+ETF20,own_life,all,EARLY_RECESSION,0.7766387974598835,-0.3760922025888902,2.018629268797501,11,Sectors / industries,US materials,US materials equities,SXLB.L
+ETF18,own_life,all,EARLY_RECESSION,0.7589234730731954,-0.3520021042185674,2.102080494582294,12,Sectors / industries,US industrials,US industrial equities,SXLI.L
+ETF23,own_life,all,EARLY_RECESSION,0.7364612591065731,-0.2304522445166816,2.002268836980394,13,Sectors / industries,US utilities,US utility equities,SXLU.L
+ETF10,own_life,all,EARLY_RECESSION,0.6747407641584203,-0.1453651404547221,1.6617303653682198,14,Equity styles,US dividend growth / income — multi-sector,US dividend-growth equities,USDV.L
+ETF21,own_life,all,EARLY_RECESSION,0.6701171887875996,-0.3364232313164034,1.8285183561741307,15,Sectors / industries,US consumer staples,US consumer-staples equities,SXLP.L
+ETF34,own_life,all,EARLY_RECESSION,0.6664859919362184,-0.2139579056260942,2.160060842858263,16,Corporate bonds,USD investment grade,USD investment-grade corporate bonds,LQDE.L
+ETF22,own_life,all,EARLY_RECESSION,0.652916143360512,-0.4438572776598901,1.9263728136942908,17,Sectors / industries,US consumer discretionary,US consumer-discretionary equities,SXLY.L
+ETF02,own_life,all,EARLY_RECESSION,0.5608036219842177,-0.591515701881766,1.7756195092850595,18,Regional equity,US small cap,US small-cap equities,R2US.L
+ETF31,own_life,all,EARLY_RECESSION,0.50180307721022,-0.2938475801033756,1.3557634747691147,19,Government bonds,Developed G7 government bonds,G7 government bonds,IGLO.L
+ETF12,own_life,all,EARLY_RECESSION,0.4999680114530846,-0.4898257952665906,1.6772213576255584,20,Equity styles,Global momentum,Developed-market momentum equities,IWMO.L
+ETF19,own_life,all,EARLY_RECESSION,0.4830027135652209,-0.7586609789856172,1.8466183526865896,21,Sectors / industries,US energy,US energy equities,SXLE.L
+ETF17,own_life,all,EARLY_RECESSION,0.4441417261563273,-0.6975857792208868,1.5759709449233552,22,Sectors / industries,US healthcare,US health-care equities,SXLV.L
+ETF29,own_life,all,EARLY_RECESSION,0.4413717927421023,-0.3588966789396379,1.0371985986383083,23,Government bonds,Euro government 1–3 years,"Euro government bonds, 1–3yr",IBGS.L
+ETF27,own_life,all,EARLY_RECESSION,0.4151005075508108,-0.422687120212446,1.3051160910528308,24,Government bonds,US Treasury 20+ years,US long-term Treasuries,IDTL.L
+ETF35,own_life,all,EARLY_RECESSION,0.3635878078031007,-0.4979606553678061,1.8226767104282688,25,Corporate bonds,EUR investment grade,Euro investment-grade corporate bonds,IEAC.L
+ETF03,own_life,all,EARLY_RECESSION,0.29278425763427,-0.5442314976435332,1.4977788508440917,26,Regional equity,Europe,European equities,IMEU.L
+ETF38,own_life,all,EARLY_RECESSION,0.2840231927245109,-0.5909209845498087,1.792395745853302,27,Corporate bonds,EUR financial-sector debt,Euro financial corporate bonds,IS3B.DE
+ETF30,own_life,all,EARLY_RECESSION,0.201618567337301,-0.7853625007358258,1.2302157246210703,28,Government bonds,Euro government 15–30 years,"Euro government bonds, 15–30yr",IBGL.L
+ETF24,own_life,all,EARLY_RECESSION,0.173014011683961,-0.851910809265586,1.3160354841085866,29,Sectors / industries,US real estate equity / REITs,US property equities,IUSP.L
+ETF37,own_life,all,EARLY_RECESSION,0.156846904964667,-0.5381886748138444,1.4259670593363445,30,Corporate bonds,Short-duration USD investment grade,USD short-duration corporate bonds,SDIG.L
+ETF16,own_life,all,EARLY_RECESSION,0.137014174485869,-0.9287839213011596,1.377459874951345,31,Sectors / industries,US financials,US financial equities,SXLF.L
+ETF26,own_life,all,EARLY_RECESSION,0.1117352758029455,-0.7286036691435557,0.9702689586243504,32,Government bonds,US Treasury 7–10 years,US 7–10yr Treasuries,IBTM.L
+ETF28,own_life,all,EARLY_RECESSION,-0.0489602291009158,-0.8324721068782488,0.6686734230234034,33,Government bonds,US inflation-linked Treasuries,US inflation-linked Treasuries,ITPS.L
+ETF25,own_life,all,EARLY_RECESSION,-0.2720534277099665,-1.1328201761434713,0.5899736528178084,34,Government bonds,US Treasury 1–3 years,US 1–3yr Treasuries,IBTS.L

@@ -1,0 +1,5 @@
+order_ref,asset_id,requested_size,stage_target_units,desired_units,submitted_ts,reference_price,equity_at_submission,reduction,status,filled_size,filled_notional,commission,cancel_requested,notification_ts,event
+1,ETF01,691.0,691,691,2016-06-15 15:30:00+00:00,137.416312185476,100000.0,False,Created,0.0,0.0,0.0,False,2016-06-15 15:30:00+00:00,Created
+1,ETF01,691.0,691,691,2016-06-15 15:30:00+00:00,137.416312185476,100000.0,False,Submitted,0.0,0.0,0.0,False,2016-06-16 15:30:00+00:00,Submitted
+1,ETF01,691.0,691,691,2016-06-15 15:30:00+00:00,137.416312185476,100000.0,False,Accepted,0.0,0.0,0.0,False,2016-06-16 15:30:00+00:00,Accepted
+1,ETF01,691.0,691,691,2016-06-15 15:30:00+00:00,137.416312185476,100000.0,False,Completed,691.0,94655.96655203433,94.65596655203433,False,2016-06-16 15:30:00+00:00,Completed

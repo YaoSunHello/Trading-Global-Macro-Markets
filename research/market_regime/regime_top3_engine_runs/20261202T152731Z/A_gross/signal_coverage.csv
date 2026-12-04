@@ -1,0 +1,3 @@
+asset_id,horizon_sessions,sample,decisions,valid_signals,invalid_signals,censored_labels,usable_labels,missing_benchmark_labels
+ETF01,63,all,1,1,0,0,1,0
+ETF01,63,design,1,1,0,0,1,0

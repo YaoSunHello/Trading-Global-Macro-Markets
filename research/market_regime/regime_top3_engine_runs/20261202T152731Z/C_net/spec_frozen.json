@@ -1,0 +1,454 @@
+{
+  "sha256": "a3702ef55810c9c1831e156db5ea4e12ff202ba3299d5318287614a29c5564e1",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "1.9.78.123",
+        "duckdb": "1.5.4",
+        "macrodb": "0.1.0",
+        "numpy": "2.2.4",
+        "pandas": "2.2.3",
+        "pyarrow": "25.0.0"
+      },
+      "dirty": true,
+      "git_head": "ebceaea48d2a4899d328e6abfa86e58bd6efb28f",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "479236c3719c50f06b91c8129c9657aafe9d734e7a9ddb79f8b778c9283d9b5f"
+    },
+    "configuration": {
+      "evaluation": {
+        "benchmark": null,
+        "bootstrap_reps": 500,
+        "conditions": [],
+        "continuous": true,
+        "cycles": [],
+        "decision_frequency": "session_close",
+        "dependence": "descriptive_only",
+        "horizons_sessions": [
+          63
+        ],
+        "label_end": "session_close",
+        "label_start": "next_open",
+        "min_independent_cycles": 6,
+        "min_observations": 36,
+        "reserved_from": null,
+        "reserved_note": "Reserved is not automatically a blind out-of-sample test",
+        "seed": 17,
+        "targets": [
+          "ETF01"
+        ]
+      },
+      "execution": {
+        "capital_plan": "reductions_first_then_additions",
+        "cheat_on_close": false,
+        "cheat_on_open": false,
+        "commission_fraction": 0.001,
+        "execution": "market_next_open",
+        "failure_retry": "until_target_changes",
+        "initial_cash": 100000.0,
+        "replacement": "cancel_then_replan",
+        "runonce": false,
+        "signal_mode": "precomputed",
+        "slippage_cap_within_bar": true,
+        "slippage_fraction": 0.001,
+        "volume_participation": null
+      },
+      "mode": "both",
+      "point_in_time": {
+        "policy": {
+          "allow_estimates": false,
+          "allow_ingestion_only": false,
+          "allow_reconstructed": true,
+          "vintage_timezone": "America/New_York"
+        },
+        "requirements": [
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF01.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF02.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF03.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF05.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF06.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF09.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF10.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF11.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF12.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF13.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF14.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF16.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF17.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF18.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF19.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF20.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF22.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF23.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF24.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF26.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF28.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF30.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF32.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF34.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF36.adj_close"
+          },
+          {
+            "freshness_basis": "observation",
+            "max_age": "7d",
+            "provider": "yahoo",
+            "series_id": "UCITS_ETF37.adj_close"
+          }
+        ],
+        "universe": {
+          "assets": [
+            "ETF01",
+            "ETF02",
+            "ETF03",
+            "ETF05",
+            "ETF06",
+            "ETF09",
+            "ETF10",
+            "ETF11",
+            "ETF12",
+            "ETF13",
+            "ETF14",
+            "ETF16",
+            "ETF17",
+            "ETF18",
+            "ETF19",
+            "ETF20",
+            "ETF22",
+            "ETF23",
+            "ETF24",
+            "ETF26",
+            "ETF28",
+            "ETF30",
+            "ETF32",
+            "ETF34",
+            "ETF36",
+            "ETF37"
+          ],
+          "kind": "fixed",
+          "membership_sha256": "fe41e80557b01ef4b4d1bb162dee291ba250e76feb4e75aa9e41b3c1891dce28",
+          "note": "Fixed set of 33 verified London-listed ETFs with complete common-calendar bars"
+        }
+      },
+      "position_sizer": {
+        "invest_fraction": 0.95,
+        "rounding": "floor to whole adjusted units",
+        "type": "score_is_target_weight"
+      },
+      "price_convention": {
+        "availability_note": "Yahoo restated history, GBP-converted at ECB daily reference rates; all OHLC scaled by adj_close/close; high/low widened to the open/close envelope; bad zero-volume bars and sessions missing for any ETF removed",
+        "basis": "uniformly_adjusted_ohlc",
+        "corporate_actions": "uniform_back_adjustment",
+        "dividends": "embedded_in_all_adjusted_prices",
+        "instrument_kind": "observed_tradable",
+        "reconstructed": true
+      },
+      "reporting": {
+        "annual_risk_free": 0.0,
+        "benchmark": "ETF01",
+        "min_cagr_days": 365,
+        "min_risk_periods": 20,
+        "reserved_from": null,
+        "sessions_per_year": 252
+      },
+      "rule": {
+        "definition": {
+          "asset_series": {
+            "ETF01": "UCITS_ETF01.adj_close",
+            "ETF02": "UCITS_ETF02.adj_close",
+            "ETF03": "UCITS_ETF03.adj_close",
+            "ETF05": "UCITS_ETF05.adj_close",
+            "ETF06": "UCITS_ETF06.adj_close",
+            "ETF09": "UCITS_ETF09.adj_close",
+            "ETF10": "UCITS_ETF10.adj_close",
+            "ETF11": "UCITS_ETF11.adj_close",
+            "ETF12": "UCITS_ETF12.adj_close",
+            "ETF13": "UCITS_ETF13.adj_close",
+            "ETF14": "UCITS_ETF14.adj_close",
+            "ETF16": "UCITS_ETF16.adj_close",
+            "ETF17": "UCITS_ETF17.adj_close",
+            "ETF18": "UCITS_ETF18.adj_close",
+            "ETF19": "UCITS_ETF19.adj_close",
+            "ETF20": "UCITS_ETF20.adj_close",
+            "ETF22": "UCITS_ETF22.adj_close",
+            "ETF23": "UCITS_ETF23.adj_close",
+            "ETF24": "UCITS_ETF24.adj_close",
+            "ETF26": "UCITS_ETF26.adj_close",
+            "ETF28": "UCITS_ETF28.adj_close",
+            "ETF30": "UCITS_ETF30.adj_close",
+            "ETF32": "UCITS_ETF32.adj_close",
+            "ETF34": "UCITS_ETF34.adj_close",
+            "ETF36": "UCITS_ETF36.adj_close",
+            "ETF37": "UCITS_ETF37.adj_close"
+          },
+          "decision_frequency": "session_close",
+          "outputs": [
+            "score"
+          ],
+          "rule_id": "regime_top3_quarterly_C",
+          "score_direction": "higher means a larger target allocation",
+          "score_units": "target_weight_fraction",
+          "version": "1"
+        },
+        "label": "Regime Top 3 (Sharpe)",
+        "schedule_sha256": "2ca45da238c246298275cf1413bfdeb44893215210a1be08c24e34de0501980a",
+        "type": "scheduled_weight"
+      },
+      "signal_definition": {
+        "asset_series": {
+          "ETF01": "UCITS_ETF01.adj_close",
+          "ETF02": "UCITS_ETF02.adj_close",
+          "ETF03": "UCITS_ETF03.adj_close",
+          "ETF05": "UCITS_ETF05.adj_close",
+          "ETF06": "UCITS_ETF06.adj_close",
+          "ETF09": "UCITS_ETF09.adj_close",
+          "ETF10": "UCITS_ETF10.adj_close",
+          "ETF11": "UCITS_ETF11.adj_close",
+          "ETF12": "UCITS_ETF12.adj_close",
+          "ETF13": "UCITS_ETF13.adj_close",
+          "ETF14": "UCITS_ETF14.adj_close",
+          "ETF16": "UCITS_ETF16.adj_close",
+          "ETF17": "UCITS_ETF17.adj_close",
+          "ETF18": "UCITS_ETF18.adj_close",
+          "ETF19": "UCITS_ETF19.adj_close",
+          "ETF20": "UCITS_ETF20.adj_close",
+          "ETF22": "UCITS_ETF22.adj_close",
+          "ETF23": "UCITS_ETF23.adj_close",
+          "ETF24": "UCITS_ETF24.adj_close",
+          "ETF26": "UCITS_ETF26.adj_close",
+          "ETF28": "UCITS_ETF28.adj_close",
+          "ETF30": "UCITS_ETF30.adj_close",
+          "ETF32": "UCITS_ETF32.adj_close",
+          "ETF34": "UCITS_ETF34.adj_close",
+          "ETF36": "UCITS_ETF36.adj_close",
+          "ETF37": "UCITS_ETF37.adj_close"
+        },
+        "decision_frequency": "session_close",
+        "outputs": [
+          "score"
+        ],
+        "rule_id": "regime_top3_quarterly_C",
+        "score_direction": "higher means a larger target allocation",
+        "score_units": "target_weight_fraction",
+        "version": "1"
+      },
+      "sizing": {
+        "allocation": 1.0,
+        "allocation_by_asset": {},
+        "allow_leverage": false,
+        "allow_short": false,
+        "cash_reserve": 0.0,
+        "conflict": "exit",
+        "cost_buffer": 0.0,
+        "gross_limit": 1.0,
+        "invalid_reduce_fraction": 0.5,
+        "invalid_response": "retain",
+        "lot_sizes": {},
+        "max_leverage": 1.0,
+        "net_max": 1.0,
+        "net_min": 0.0,
+        "per_asset_limit": 1.0,
+        "rebalance": "on_change",
+        "rebalance_every": 1,
+        "repeated_entry": "ignore",
+        "reversal": "close_then_reverse",
+        "shared_capital": "pro_rata",
+        "tolerance_weight": 0.0,
+        "weight_interpretation": "fraction_of_current_equity"
+      }
+    },
+    "frozen_at": "2026-12-02T15:28:08.209274+00:00",
+    "inputs": {
+      "decision_inputs": "03ae06dddb0424e7754f164197ee3ce80be317852ece4ffe4476d3d2aa9b00dd",
+      "market:ETF01": "8ed5daac3a9578244c7e972b76a867b808068ec69fc0b70b780925b37594d118",
+      "market:ETF02": "70a9e0716af304e6067423fb28c9cc889a98b0e10c51871ef9c3adb7f05fa088",
+      "market:ETF03": "d6046f654c27f539bbb41ff07c597deb7dabe91facf697ea5b1fa9630a4eedb2",
+      "market:ETF05": "bf77f5b03781e5d23261c28bf7590241f3f776f2e56a891373264fb3395a1329",
+      "market:ETF06": "8155d3952e27c6ab921ff532a6735bb96d8040458a90caa71102ca742256a1a4",
+      "market:ETF09": "724d676f1aed0d14ea8feec20e6fbeb94fe7b027be4a897a63ad88b6ff720def",
+      "market:ETF10": "62ad03e894f9ecdc2b0ab94b28002de79d329cf4b1ee79c37d3c9a85c2a201f1",
+      "market:ETF11": "45bf1f7b80564a4249fcb54786a3e97704311097b52e3613d2a1a788ac7a9e07",
+      "market:ETF12": "76253daab7c463530d00a40dae942065bcb565ea55bffbe7f158cdf08333cadd",
+      "market:ETF13": "9a81ab8ef4c34d43819b54cb5075a7c349a9f57710e0f0b337ba7982789bd5c3",
+      "market:ETF14": "16d44507591791e04f4cbf4799804dd7116420786d9f3d98964e4bff832062fb",
+      "market:ETF16": "c19e2664327a7ed07dbb91a201299f727aa27c4263556ef4ac081936369f6b93",
+      "market:ETF17": "139719cc23ca60aa88f0fbeaa65495557df15c1d1242ec66f7392a26d6043da4",
+      "market:ETF18": "f2f5c2a7000f308f620e1705417ff137aa401607b672d0c0b29d21a4d54af22b",
+      "market:ETF19": "9f3a1b31a6804111f18f0a53639c683e21bd0da1e36db914c98c8ab53ecdd843",
+      "market:ETF20": "a9c7c2f25f3bf11b1b13bf07903bc640edc88dc43859065fd586e5521c404290",
+      "market:ETF22": "4fd19bd63ca3fb62af44d55417d47480200c2f3d87f68dd8a8cbf0a0af313d53",
+      "market:ETF23": "5e0a90c8fa5fe69c38f9a468ce2e574c7a6347944728c5225218dabe4d226e92",
+      "market:ETF24": "3a27f3be5875ebcc944c61b85e9a5e1fc42fbfc25247a1f438fb6d27fb15cdec",
+      "market:ETF26": "8a770e4131e16432857caa0c0ab72a02fda53073d1e6973bd305545b89027a0f",
+      "market:ETF28": "f454a368a6de1e82c11281d8873c2f87a4276cfc3732a50ab16ea72318755bd1",
+      "market:ETF30": "5fbe078c2b00e606437801f5147d17a78b6a9f3b879dc882b45274c51b70cf5b",
+      "market:ETF32": "0a85c5c97802ddebe1d76ff8055750e3a92819f9c63ac4666c4287202e5b9104",
+      "market:ETF34": "3d8de0c578b139913981c693cf0a4e7b3a3bb4c22e7508a861b80e0291132b1c",
+      "market:ETF36": "ced4af9c8689825e8a577ad83ddb72d83bf27c20b42f479cd5782b6b9db87477",
+      "market:ETF37": "c9f955918c24a99a1250c600b2d841ac7e262fa6810f477daf671f7683fd9fc9",
+      "market_source:adj_close_versions:ETF01": "53c98c58b396f1e7e07b3e81982b9d2801ba51066dc2faaecf75dcd140d13434",
+      "market_source:adj_close_versions:ETF02": "84ba53d7e807934ec9ae2570a57f157537448ee260de8c19e5503e5d66e24440",
+      "market_source:adj_close_versions:ETF03": "99b80f68b823bb8d2818f2b2c3abf5b01a8d0967fca7a0b7a64332c15d8a672b",
+      "market_source:adj_close_versions:ETF05": "e11c1e4ee99a2c06bf8d45857db23acd2f22f8c5598d9c63fb7e2b3483ced4b2",
+      "market_source:adj_close_versions:ETF06": "226ebf4ae4fd86d4712f513e28caa4efa3361f72a91712c31a995f01f673ff14",
+      "market_source:adj_close_versions:ETF09": "4ec70ee6ccdc92ed2432b3dea5c79292859b8bc41cb300ab6ea5d0cfd5b42af0",
+      "market_source:adj_close_versions:ETF10": "7338414aa20cc5b3ce302f45763f2831279429258736826f6fbf53651859928c",
+      "market_source:adj_close_versions:ETF11": "7ac646134033ccdc88c231f2c2162ad1591e737c464e521df779d3ce68a28931",
+      "market_source:adj_close_versions:ETF12": "6fcdbc3f4af91326331b92c34b469089239e4739b0a4a566fa3d5cd893cb6eb6",
+      "market_source:adj_close_versions:ETF13": "15decf2c4955c156af17e300295929bbf87ac5e25d1d5e757fba5d4676454a12",
+      "market_source:adj_close_versions:ETF14": "058a7d0b98619591e2a305a1fe0f95267f366729bf75f78d3c10c70e40e7d3e4",
+      "market_source:adj_close_versions:ETF16": "57ea6d4a40b3ba8665303375754f67d25828d26cf2980a851ce5086fe81149fe",
+      "market_source:adj_close_versions:ETF17": "d3b1b281ef0084c48093414282020d510cfff32b5dd1b97aa715243543141d57",
+      "market_source:adj_close_versions:ETF18": "bc43a450d321aa1861f19c9749168ff88120213b22df8d02769ec6e53b028ffc",
+      "market_source:adj_close_versions:ETF19": "c923349a644f59ec95e0f050ca282958ac0900e732aeff86bd0d65c3e18801d2",
+      "market_source:adj_close_versions:ETF20": "60be3b8cc1cb3f52b0847b73fd00c3bcd79297c171a623174ec7ff584a36083f",
+      "market_source:adj_close_versions:ETF22": "943d37c726b142878b111210d516d4a2c9efddd88b6db9e6c9708f38b302d416",
+      "market_source:adj_close_versions:ETF23": "6e2a0f14855695d780b97420b5aa3a3898d316e5ac12562bfb427a5a25ec6cbb",
+      "market_source:adj_close_versions:ETF24": "d966e3b55898ab6a085aae371ee80472b5036d8e9b32b3b14f478ec38568d540",
+      "market_source:adj_close_versions:ETF26": "7d1d64c66758634cd34825016b7f7dc3ed59806e8c72d8576a00d08fab22f78f",
+      "market_source:adj_close_versions:ETF28": "584391886c927ab0098b68961fbfc2cbd9891d445cb3e8289d3b0ebc5aef4c31",
+      "market_source:adj_close_versions:ETF30": "45e5b44d0d9019778cedf3b666ce34c4ad0678aefc66d58a9b4ed5fa05344200",
+      "market_source:adj_close_versions:ETF32": "972f6ad78dc92ba94902b7ef215842b819957945ab1ad065d35ee34939832016",
+      "market_source:adj_close_versions:ETF34": "d09e4e7701f18e1259a24f1e9070629c9bbe6d8c350f6c9dfda88c3b111658f2",
+      "market_source:adj_close_versions:ETF36": "ebccdfe0f74326cd562243257f15987ddbab449b0db8b0d706946f608943ad18",
+      "market_source:adj_close_versions:ETF37": "ae874b79cdf8e32697db3585d386e0d2b8cc906cbdda1cd3c84e4345e9207c6b",
+      "signals": "16dcc84f34415ba3ed0eb05078095657255067fefa0fad0942ce1fe685e07061"
+    }
+  }
+}

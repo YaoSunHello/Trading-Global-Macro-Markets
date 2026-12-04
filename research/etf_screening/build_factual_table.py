@@ -14,6 +14,7 @@ import pandas as pd
 import yaml
 
 from research.etf_screening.common import sha256
+from research.etf_screening.universe import load_universe
 
 ROOT = Path(__file__).resolve().parents[2]
 PROCESSED = ROOT / "data/etf_screening/processed"
@@ -160,7 +161,9 @@ def data_gaps(row):
 
 
 def build(processed=PROCESSED):
-    checklist = read_checklist()
+    universe = load_universe()
+    universe = universe[universe["status"] == "collected"]      # candidates have no files yet
+    checklist = universe.rename(columns={"segment_id": "segment"})[["ticker", "isin", "name", "segment", "role"]]
     parts, tracking, inputs = [], [], {}
     for issuer in ISSUERS:
         run = latest_run(issuer)
@@ -173,7 +176,8 @@ def build(processed=PROCESSED):
     table = pd.concat(parts, ignore_index=True)
     if table["isin"].duplicated().any() or set(table["isin"]) != set(checklist["isin"]):
         raise ValueError(f"readers cover {len(set(table['isin']))} ISINs; checklist has {len(checklist)}. "
-                         f"Missing {sorted(set(checklist['isin']) - set(table['isin']))}")
+                         f"In etfs.yaml but not read (wrong or missing files in the inbox folder): {sorted(set(checklist['isin']) - set(table['isin']))}. "
+                         f"Read but not in etfs.yaml: {sorted(set(table['isin']) - set(checklist['isin']))}")
     table = checklist.merge(table, on="isin", how="left")
     table = table.merge(tracking_columns(pd.concat(tracking, ignore_index=True)), on="isin", how="left")
     table["age_years"] = ((AS_OF - table["launch_date"]).dt.days / 365.25).round(1)
@@ -190,7 +194,7 @@ def build(processed=PROCESSED):
     table["peers_in_group"] = table.groupby("peer_group")["isin"].transform("count")
     table["group_meets_minimum"] = table["peers_in_group"] >= minimum
     table["data_gaps"] = table.apply(data_gaps, axis=1)
-    order = ["ticker", "isin", "name", "segment", "asset_class", "peers_in_segment", "peer_group", "peers_in_group", "group_meets_minimum", "issuer", "issuing_company", "income", "structure",
+    order = ["ticker", "isin", "name", "segment", "role", "asset_class", "peers_in_segment", "peer_group", "peers_in_group", "group_meets_minimum", "issuer", "issuing_company", "income", "structure",
              "replication_reported", "fee_pct", "fee_type", "swap_fee_pct", "fund_assets_m", "assets_currency", "launch_date",
              "age_years", "benchmark", "benchmark_ticker", "td_basis", "td_window_end", "td_1y_bp", "td_3y_bp", "td_5y_bp",
              "te_3y_monthly_bp", "te_3y_weekly_bp", "te_3y_daily_bp", "te_5y_monthly_bp", "nav_start", "holdings_as_of",
@@ -209,6 +213,7 @@ NOTES = [
     ("Fee", "fee_type differs by issuer (TER, OCF, all-in fee, ongoing charge); synthetic funds also carry a swap fee. Not like-for-like."),
     ("Fund size", "fund_assets_m is in millions of assets_currency, not converted. Dates differ; Xtrackers pages show GBP."),
     ("asset_class", "From the draft segments. Each asset class has its own evaluation profile in config/etf_screening/research_universe_v1.yaml (evaluation_standards); thresholds are blank until calibrated."),
+    ("role", "primary or comparison, from config/etf_screening/etfs.yaml."),
     ("peers_in_segment", "Funds in this download within the same draft segment."),
     ("peer_group", "Proposed coarser peer group (config/etf_screening/segments.yaml). Merges never mix hedging, factor methodology, duration or credit. Unapproved."),
     ("peers_in_group", "Funds in this download within the same peer group. group_meets_minimum is true at or above the draft percentile minimum of 10; below it the methodology uses absolute anchors, which are not yet defined."),
@@ -232,7 +237,7 @@ def write(table, inputs, output):
         notes = book.sheets["notes"]
         notes.column_dimensions["A"].width, notes.column_dimensions["B"].width = 22, 120
     manifest = {"built_at": datetime.now(timezone.utc).isoformat(), "status": "exploratory_not_validated",
-                "funds": len(table), "input_runs": inputs, "checklist_sha256": sha256(CHECKLIST), "segments_sha256": sha256(SEGMENTS), "profile_sha256": sha256(PROFILE),
+                "funds": len(table), "input_runs": inputs, "etfs_yaml_sha256": sha256(ROOT / "config/etf_screening/etfs.yaml"), "segments_sha256": sha256(SEGMENTS), "profile_sha256": sha256(PROFILE),
                 "code_sha256": sha256(Path(__file__))}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
 

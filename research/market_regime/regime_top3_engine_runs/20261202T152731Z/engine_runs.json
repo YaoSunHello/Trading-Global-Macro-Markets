@@ -1,0 +1,42 @@
+{
+  "A_net": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/A_net",
+    "final_equity": 424935.7434500859
+  },
+  "A_gross": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/A_gross",
+    "final_equity": 425124.9608217848
+  },
+  "B_net": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/B_net",
+    "final_equity": 198497.94320630797
+  },
+  "B_gross": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/B_gross",
+    "final_equity": 216507.91691664953
+  },
+  "C_net": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/C_net",
+    "final_equity": 168481.56751691928
+  },
+  "C_gross": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/C_gross",
+    "final_equity": 186481.01512274882
+  },
+  "D_net": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/D_net",
+    "final_equity": 294013.5418517945
+  },
+  "D_gross": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/D_gross",
+    "final_equity": 294990.6990415472
+  },
+  "D2_net": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/D2_net",
+    "final_equity": 294013.5418517945
+  },
+  "D2_gross": {
+    "run": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/research/market_regime/regime_top3_engine_runs/20261202T152731Z/D2_gross",
+    "final_equity": 294990.6990415472
+  }
+}
