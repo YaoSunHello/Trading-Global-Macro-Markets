@@ -1,0 +1,33 @@
+{
+  "fits": 42,
+  "failed_fits": [],
+  "eligible": 2544,
+  "calendar_rows": 2632,
+  "inputs": 11,
+  "states": 3,
+  "target_horizon": 21,
+  "benchmark": "current_variance_persistence_only",
+  "carried_input_cells": 0,
+  "source_hashes_verified": true,
+  "target_and_benchmark_match_retained_values": true,
+  "strict_availability": true,
+  "strict_target_maturity": true,
+  "state_permutation_checked": true,
+  "first_forecast": "2016-06-16 00:00:00",
+  "last_forecast": "2026-10-30 00:00:00",
+  "last_target_end": "2026-12-01 00:00:00",
+  "numerical_floors": {
+    "actual_variance": 0,
+    "hmm_variance": 0,
+    "current_variance": 0
+  },
+  "primary_reject_h0": false,
+  "exploratory": true,
+  "limitations": [
+    "Original conservative release floors",
+    "Retained suspect observations, restated history and reconstructed availability",
+    "Missing raw archive evidence",
+    "Conservative XNYS gap approximation can exclude valid source-holiday changes",
+    "No imputation of missing returns/changes; conclusions apply to common valid forecast rows"
+  ]
+}

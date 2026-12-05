@@ -1,0 +1,165 @@
+schema_version: 1
+study_id: hmm_3state_volatility_direction_v1
+stage: exploratory_before_classification_outcomes
+research_question: Do probabilities from the existing three-state HMM of smoothed features classify next-month SPX
+  risk direction more accurately than always predicting stable?
+hypothesis: The HMM class forecast has lower out-of-sample zero-one classification loss than always-stable persistence.
+falsification_criteria: One-sided 95 percent upper bound of mean HMM-minus-stable classification loss is not strictly
+  negative; few minority-class successes or class-frequency concentration constrain interpretation.
+time_horizon: Only 21 XNYS trading sessions ahead.
+asset_search:
+  studies_checked:
+  - research/studies.yaml
+  - research/hmm_market_timing/risk_filter_validation/README.md
+  - research/hmm_market_timing/risk_filter_validation/experiments/20261204T160310832313Z/RESULTS.md
+  - research/hmm_market_timing/DIAGNOSTIC_RESULTS.md
+  - research/releases/market_regime
+  - research/hmm_market_timing/three_state_volatility/experiments/20261204T234239795464Z/RESULTS.md
+  paths_checked:
+  - research/components.yaml
+  - src/research_library/hmm.py
+  - src/research_library/risk_validation.py
+  - src/research_library/validation.py
+  - research/hmm_market_timing/run.py
+  - config/catalog.yaml
+  - config/providers.yaml
+  data_catalog_snapshot: data_catalog.csv
+  finding: Reuse all 43 saved smoothed-feature three-state fits, filtered posteriors, original training hashes and
+    targets. Existing direction tables thresholded the point forecast; this study directly forecasts direction probabilities
+    from training-only state-conditional future-variance distributions.
+data_requirements: data_requirements.yaml
+gap_assessment: gap_assessment.json
+gap_decisions:
+- No new collection. Reuse exact original retained source versions after hash verification, preserving warm-up,
+  finality, exclusions, reconstructed-availability and missing-archive limitations.
+- Local catalog and gap screens do not establish calendar completeness or PIT validity. Resolve study-window acceptance
+  in an execution addendum before outcomes.
+- After-close alignment is an explicit change from the completed before-open study; reuse shared feature events
+  but re-align to the declared decision clock, not silently relabel old forecast timestamps.
+reuse:
+  reused:
+  - causal_hmm_filter@1.0.0
+  - bounded_feature_carry@1.0.0
+  - canonical_risk_states@1.0.0
+  - forward_risk_targets@1.0.0
+  - forecast_losses@1.0.0
+  - paired_block_mean@1.0.0
+  - research.hmm_market_timing.run._fit
+  - signal_backtest.provenance.FrozenRun
+  - paired_forecast_loss_test@1.0.0
+  extended: []
+  added:
+  - state_direction_probabilities@1.0.0
+  new_implementation_rationale: Existing state-risk mean mapping does not provide three direction probabilities.
+    Add a shared weighted empirical conditional-distribution query; no new HMM fitting or data collection.
+model:
+  latent_states: 3
+  state_meaning: Unsupervised feature-pattern states. They are NOT the increase/stable/decrease outcome labels.
+  covariance_type: diag
+  features:
+  - g_spx
+  - g_ixic
+  - g_cycdef
+  - g_cugold
+  - i_breakeven
+  - i_oil
+  - s_vix
+  - s_rates
+  - s_oil
+  - s_credit
+  seeds:
+  - 7
+  - 19
+  - 43
+  selection: Best actually converged finite training log likelihood, never test loss.
+  fitting:
+    initial_complete_rows: 1260
+    window: expanding
+    refit_sessions: 63
+    max_iterations: 300
+    tolerance: 0.01
+    min_covar: 0.01
+  preprocessing: Training-only scaler, original availability-safe features and bounded one-session eligible carry;
+    contiguous training sequences; no target filling.
+  inference: Causal filtered probabilities only; no full-sample smoothing.
+  forecast: For each state estimate the mature training future-variance distribution weighted by current-fit filtered
+    state probabilities, shrunk toward unconditional training distribution with 21 pseudo-observations. Query at
+    0.64 and 1.44 times today's variance; blend by today's filtered state probabilities.
+  state_risk_estimation: For each state k, estimate (sum_i q_ik*y_i + 21*training_mean_y)/(sum_i q_ik + 21), using
+    only complete mature training targets and current-fit causal posteriors. Forecast variance is sum_k q_today_k*state_risk_k.
+    This is permutation invariant.
+  state_ordering: Optional low/medium/high future-risk interpretation uses training-only risk estimates with deterministic
+    emission ties; numeric IDs have no persistent meaning.
+clock_and_targets:
+  decision: Just after XNYS close t, after the close is observable and its bar finality is accepted. Freeze the
+    exact timestamp/finality convention in the execution addendum before numerical execution.
+  availability: Features must have usable timestamps strictly before the decision; preserve source release floors.
+    After-close does not imply all same-day macro/market feature updates are available.
+  daily_return: r_j = log(close_j / close_(j-1)).
+  current_variance: (252/21)*sum of r_j squared for j=t-20,...,t; requires 22 actual closes, ending at close t.
+  future_variance_label: (252/21)*sum of r_j squared for j=t+1,...,t+21; requires 22 actual closes, starting at
+    close t.
+  displayed_volatility: Square root of the corresponding variance; annualized percent.
+  training_target_maturity: Every target window and its source availability/finality must end before the refit decision;
+    exclude incomplete recent windows.
+  baseline_forecast: Future variance equals current variance. Both forecasts scored on exactly the same valid origins.
+primary_test:
+  loss: 'zero-one classification loss: 0 correct, 1 incorrect'
+  difference: d_t = HMM loss - always-stable loss
+  H0: E[d_t] >= 0
+  H1: E[d_t] < 0
+  method: paired_forecast_loss_test@1.0.0, centered one-sided paired circular block bootstrap
+  draws: 6000
+  random_seed: 20261204
+  primary_block_length: 63
+  block_sensitivities:
+  - 21
+  - 126
+  alpha: 0.05
+  success_rule: Observed mean difference negative and basic one-sided 95 percent upper bound < 0. Report approximate
+    p-value. No threshold or horizon selection after outcomes.
+interpretation_labels:
+  status: Primary categorical outcome
+  decrease: future volatility < 0.8 * current volatility
+  stable: 0.8 * current volatility <= future volatility <= 1.2 * current volatility
+  increase: future volatility > 1.2 * current volatility
+  prediction: Largest predicted probability, deterministic tie preference stable, then decrease, then increase.
+  bands: Fixed before execution; squared variance thresholds are 0.64 and 1.44.
+  benchmark: Always stable; accuracy equals observed stable-class frequency. Report all actual class frequencies
+    and recalls so a class-imbalance gain is visible.
+methodology:
+  universe: SPX risk outcome, original cross-market features only.
+  primary_outcomes:
+  - classification_accuracy_difference_vs_always_stable
+  - one_sided_loss_difference_upper_bound_and_p_value
+  benchmarks:
+  - always_predict_stable_only
+  execution_and_costs: Forecast study only. No trades, options, costs or portfolio claims.
+  availability_and_survivorship: Exact retained historical source versions and their limitations; after-close availability
+    audited explicitly before execution.
+  validation_and_robustness:
+  - Freeze code, exact date ranges, source identities, decision timestamp and dependencies in an execution addendum
+    before outcomes. Refit three states rather than reuse five-state posteriors.
+  - Verify state-permutation invariance, target maturity, forecast-prefix invariance, original feature order, bar
+    finality, missing-window exclusions and matched scoring dates.
+  - Report sample size, year and crisis concentration, convergence and training occupancy; no horizon, seed, loss
+    or threshold selection using outcomes.
+  - Historical data have already been examined in earlier research; this is exploratory walk-forward OOS, not an
+    untouched confirmatory sample.
+  exploratory_vs_confirmatory: Exploratory retrospective extension. Previous numerical forecast outcomes and descriptive
+    label tables have been examined; this is not pristine preregistration or independent confirmation.
+components:
+- name: state_direction_probabilities
+  version: 1.0.0
+  parameters: {}
+- name: paired_forecast_loss_test
+  version: 1.0.0
+  parameters: {}
+- name: causal_hmm_filter
+  version: 1.0.0
+  parameters: {}
+fitted_models: []
+fitted_artifact_policy: Reuse hash-verified source HMM parameters/posteriors. Save separate per-refit training distribution
+  artifacts and mature-label masks, calibration hashes/dates and fixed direction bands.
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.direction_classification.run
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md

@@ -1,0 +1,416 @@
+schema_version: 1
+# Versions below identify the initial registry contracts, not retroactive strategy approval.
+# Add new versions rather than silently changing the meaning of an existing name/version.
+components:
+  - name: yao_a4_report
+    version: "1.0.0"
+    kind: presentation
+    purpose: Shared themed A4 portrait PDF pages, tables, side notes and embedded vector charts.
+    entrypoint: research_reporting.pdf:A4Report
+    inputs: {font_directory: "Licensed local font directory", source: "Actual data sources", as_of: "Actual data cutoff", title: "Report title", footer: "Optional explicit footer sentence (default: source/as-of disclosure, unchanged)"}
+    parameters: {}
+    outputs: A4Report builder; save produces a PDF with embedded fonts.
+    definition_files: [src/research_reporting/__init__.py, yao-secret-theme.md]
+    dependencies: [reportlab, PyMuPDF, matplotlib]
+    validation: {status: rendering_tested_not_research_approval, evidence: [tests/test_themed_reports.py, docs/THEMED_MARKET_REPORTS.md]}
+    assumptions: "English body/figures use licensed Inter, Cormorant Garamond and Antic faces; columns use fixed digit advances."
+    restrictions: "Presentation only; callers supply and freeze actual evidence. Chinese reports need validated Noto fonts. No automatic research approval."
+    example: "resolve_component('yao_a4_report', '1.0.0')(font_directory='assets/fonts', source='Actual sources', as_of='YYYY-MM-DD', title='Report title')"
+
+  - name: observation_momentum
+    version: "1.0.0"
+    kind: signal_rule
+    purpose: Fractional trailing return and fixed long/short threshold conditions.
+    entrypoint: signal_backtest.signals:MomentumRule
+    inputs: {definition: "SignalDefinition with explicit asset/series mappings and output units"}
+    parameters: {lookback: 1, entry_threshold: 0.0, exit_threshold: 0.0}
+    outputs: "Signal rule; evaluate bounded snapshots through the existing pipeline"
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_strategy_validated, evidence: [tests/test_signal_pipeline.py]}
+    assumptions: "Observation lookback, not automatically exchange sessions; positive usable inputs; no forward fill."
+    restrictions: "Record the supplied SignalDefinition/configuration as well as this registry reference."
+    example: "resolve_component('observation_momentum', '1.0.0', {'lookback': 20})(definition=definition)"
+
+  - name: treasury_par_bond_return
+    version: "1.0.0"
+    kind: return_model
+    purpose: Model-estimated holding return of a semiannual par-coupon Treasury proxy.
+    entrypoint: research.targets:par_bond_return
+    inputs: {y0: decimal yield array at entry, y1: decimal yield array at exit, tau: elapsed years array}
+    parameters: {n_years: 8.0}
+    outputs: NumPy array of model-estimated total returns.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_with_model_limitations, evidence: [tests/test_research.py]}
+    assumptions: "Coupon accrual plus clean-price change; constant-maturity approximation."
+    restrictions: "Not observed investable bond returns; ignores curve roll-down differences, accrued-interest conventions and financing."
+    example: "resolve_component('treasury_par_bond_return', '1.0.0', {'n_years': 8.0})(y0=y0, y1=y1, tau=tau)"
+
+  - name: treasury_bill_investment_yield
+    version: "1.0.0"
+    kind: transformation
+    purpose: Convert a 91-day bill bank-discount percentage quote to investment yield.
+    entrypoint: research.targets:tbill_investment_yield
+    inputs: {d_pct: discount quote in percent}
+    parameters: {}
+    outputs: Annualized decimal investment yield.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested, evidence: [tests/test_research.py]}
+    assumptions: "91-day bill; 365*d/(360-91*d), where d is the decimal discount quote."
+    restrictions: "Not an overnight cash model or a generic day-count/currency conversion."
+    example: "resolve_component('treasury_bill_investment_yield', '1.0.0')(d_pct=5.0)"
+
+  - name: monthly_formation_calendar
+    version: "1.0.0"
+    kind: calendar
+    purpose: Monthly formation, reconstructed H.15 availability and lagged execution calendar.
+    entrypoint: research.calendar_pit:Calendar
+    inputs: {sessions: sorted historical session dates}
+    parameters: {lag: 2}
+    outputs: Calendar exposing formation dates, execution dates and availability timestamps.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_with_clock_assumptions, evidence: [tests/test_research.py]}
+    assumptions: "Monthly decision grid; H.15 next-session 16:30 ET publication convention."
+    restrictions: "Caller must enforce suitable lag (normally >=2); the class accepts other lags. Not a universal exchange/publication calendar."
+    example: "resolve_component('monthly_formation_calendar', '1.0.0', {'lag': 2})(sessions=sessions)"
+
+  - name: etf_tracking_statistics
+    version: "1.0.0"
+    kind: transformation
+    purpose: Tracking difference and daily/weekly/monthly tracking error from matched fund and benchmark total-return levels.
+    entrypoint: research_library.etf.tracking:tracking_statistics
+    inputs: {frame: "Date-indexed positive levels with columns fund and benchmark, genuine NAV dates only (see align)"}
+    parameters: {windows: [1, 3, 5], spike_threshold: 0.05, review_threshold: 0.01}
+    outputs: Per-window statistics plus excluded and review-day gaps; inputs are not altered.
+    definition_files: [src/research_library/etf/tracking.py]
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_research_approval, evidence: [tests/test_etf_ishares.py]}
+    assumptions: "TD annualised on 365.25 days; weekly/monthly use complete periods; a daily gap above spike_threshold drops that day's return from both series."
+    restrictions: "The threshold is an uncalibrated convention and can remove a genuine move. Benchmark changes below the threshold are not detected."
+    example: "resolve_component('etf_tracking_statistics', '1.0.0')(frame=frame)"
+
+  - name: etf_total_return
+    version: "1.0.0"
+    kind: transformation
+    purpose: Split-adjusted NAV and total-return index with reinvested per-share distributions.
+    entrypoint: research_library.etf.returns:total_return
+    inputs: {nav: "Date-indexed unadjusted NAV", splits: "Optional {date: new shares per old}", distributions: "Optional per-share amounts by ex-date, in NAV currency"}
+    parameters: {}
+    outputs: Tuple of split-adjusted NAV and total-return index starting at 1.0.
+    definition_files: [src/research_library/etf/returns.py]
+    dependencies: [pandas]
+    validation: {status: engineering_tested_not_research_approval, evidence: [tests/test_etf_ssga.py]}
+    assumptions: "Distributions are as paid per share and reinvested at ex-date NAV; detect_splits requires share-count confirmation."
+    restrictions: "No currency conversion or tax. Splits without share-count data are not detected."
+    example: "resolve_component('etf_total_return', '1.0.0')(nav=nav)"
+
+  - name: bounded_feature_carry
+    version: "1.0.0"
+    kind: preprocessing
+    purpose: Causal bounded feature carry on an explicit session grid with eligibility masks.
+    entrypoint: research_library.hmm:bounded_feature_carry
+    inputs: {frame: "Availability-safe features; missing values retained", eligible: "Boolean cell mask; false for stale/warm-up/pre-inception"}
+    parameters: {limit: 1}
+    outputs: Tuple of feature frame and boolean imputation flags.
+    dependencies: [numpy, pandas, scipy]
+    validation: {status: engineering_tests_not_statistical_validation, evidence: [tests/test_hmm_research.py]}
+    assumptions: Noneligible missing cells break chains; no backward fill or long-gap completion.
+    restrictions: Not a raw-price adjustment or corporate-action repair. Caller owns eligibility and session calendar.
+    example: "resolve_component('bounded_feature_carry', '1.0.0')(frame=features, eligible=eligible)"
+
+  - name: causal_hmm_filter
+    version: "1.0.0"
+    kind: fitted_model_inference
+    purpose: Gaussian diagonal HMM forward filtering without future observations.
+    entrypoint: research_library.hmm:causal_hmm_filter
+    inputs: {values: "Ordered standardized daily feature matrix", startprob: "Fitted starting probabilities", transmat: "Fitted transition matrix", means: "Fitted state means", variances: "Fitted diagonal variances", prior: "Optional posterior at preceding session"}
+    parameters: {}
+    outputs: Filtered state probabilities and predictive log densities; incomplete rows propagate chain only.
+    dependencies: [numpy, pandas, scipy]
+    validation: {status: engineering_tests_not_statistical_validation, evidence: [tests/test_hmm_research.py]}
+    assumptions: Parameters and preprocessing fit on training only; missing sessions remain in the grid.
+    restrictions: Latent states have no automatic economic labels. Training and state interpretation are study responsibilities.
+    example: "resolve_component('causal_hmm_filter', '1.0.0')(values=x, startprob=p, transmat=a, means=mu, variances=var)"
+
+  - name: paired_block_mean
+    version: "1.0.0"
+    kind: validation
+    purpose: Paired circular moving-block bootstrap for daily mean statistics with calendar gaps retained.
+    entrypoint: research_library.validation:paired_block_mean
+    inputs: {values: "2D aligned full-calendar statistic matrix, NaN for unavailable rows; do not compress gaps"}
+    parameters: {block_length: 126, draws: 6000, seed: 20261204, confidence: 0.95}
+    outputs: Observed means, percentile intervals and bootstrap mean draws; columns share sampled blocks.
+    dependencies: [numpy]
+    validation: {status: engineering_tested_not_statistical_approval, evidence: [tests/test_hmm_horizons.py]}
+    assumptions: Approximate stationarity; caller chooses adequate block length and multiple-comparison correction.
+    restrictions: Circular boundary joins and limited independent episodes can weaken coverage; no parameter-estimation or model-selection uncertainty is included.
+    example: "resolve_component('paired_block_mean', '1.0.0')(values=calendar_loss_differences)"
+
+  - name: training_regime_sleeves
+    version: "1.0.0"
+    kind: portfolio_construction
+    purpose: Training-only regime-conditioned excess-Sharpe top-k equal-weight sleeves.
+    entrypoint: research_library.portfolio:training_regime_sleeves
+    inputs: {returns: "Observed endpoint asset return matrix", labels: "Rule labels at valuation dates", cash: "Aligned interval cash proxy", cutoff: "Latest completed training-return date", regimes: "Fixed economic label order"}
+    parameters: {minimum_observations: 250, minimum_episodes: 3, top_k: 3}
+    outputs: Regime-by-asset/CASH weights and eligibility/ranking evidence.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_strategy_approval, evidence: [tests/test_hmm_portfolio_v2.py]}
+    assumptions: Return ending at t belongs to the label at the prior valuation date; no return after cutoff enters ranking.
+    restrictions: Candidate universe is supplied; selection/survivorship and currency conventions remain caller responsibilities. Insufficient eligible assets yield a cash sleeve.
+    example: "resolve_component('training_regime_sleeves', '1.0.0')(returns=r, labels=l, cash=c, cutoff=end, regimes=names)"
+
+  - name: native_index_portfolio
+    version: "1.0.0"
+    kind: exploratory_index_simulation
+    purpose: Drifted fractional return-index holdings with lagged target fills, proportional costs and a reduction-only between-formation volatility guardrail.
+    entrypoint: research_library.portfolio:native_index_portfolio
+    inputs: {returns: "Shared observed-mark return matrix", cash: "Aligned common cash proxy", targets: "Decision-date long-only asset/CASH weights", start: "First decision date", end: "Last valuation date", overlay: "Enable volatility scaling", buy_hold: "Only initial formation"}
+    parameters: {cost_fraction: 0.001, trade_band: 0.04, volatility_lookback: 21, volatility_ceiling: 0.10, rebalance_every: 21}
+    outputs: Equity/return curve, trades, positions and decisions; costs paid on buys plus sells.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_strategy_approval, evidence: [tests/test_hmm_portfolio_v2.py]}
+    assumptions: Next-valuation-close index execution; cash earns supplied returns; covariance is past-only; risk reductions bypass band and re-risk occurs only at formation.
+    restrictions: Native-currency normalized return approximation, NOT an FX-valued unhedged portfolio or asynchronous native-exchange broker simulation. No leverage, shorts, integer lots, taxes or market impact model.
+    example: "resolve_component('native_index_portfolio', '1.0.0')(returns=r, cash=c, targets=w, start=start, end=end)"
+
+  - name: paired_ratio_bootstrap
+    version: "1.0.0"
+    kind: validation
+    purpose: Paired circular block bootstrap of cash-excess Sharpe and Sortino differences.
+    entrypoint: research_library.validation:paired_ratio_bootstrap
+    inputs: {values: "Full-calendar two-column excess returns: candidate and comparator, identical NaN masks"}
+    parameters: {block_length: 63, draws: 6000, seed: 20261204, confidence: 0.95}
+    outputs: Observed ratios, differences, percentile intervals, bootstrap difference draws, approximate centered tail measures and finite-draw counts.
+    dependencies: [numpy]
+    validation: {status: engineering_tested_not_statistical_approval, evidence: [tests/test_hmm_diagnostics.py]}
+    assumptions: Paired dependent series; approximate stationarity; Sortino downside uses every valid observation and zero minimum cash-excess return.
+    restrictions: Not the studentized Ledoit-Wolf procedure or alpha test. No model-refitting uncertainty; zero-risk ratios undefined; caller handles multiplicity.
+    example: "resolve_component('paired_ratio_bootstrap', '1.0.0')(values=paired_excess_returns)"
+
+  - name: retrospective_turning_points
+    version: "1.0.0"
+    kind: retrospective_diagnostic
+    purpose: Alternating observed price peaks/troughs confirmed by opposite percentage reversals.
+    entrypoint: research_library.turning_points:retrospective_turning_points
+    inputs: {levels: "Ordered positive observed price Series"}
+    parameters: {reversal: 0.10}
+    outputs: Pivot type/date/level and later confirmation date; no final unconfirmed pivot.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tested_not_predictive_validation, evidence: [tests/test_hmm_diagnostics.py]}
+    assumptions: Peaks and troughs are defined retrospectively with asymmetric percentage bases.
+    restrictions: Never feed pivot dates into a historical live signal; pivots are known only on their confirmation dates.
+    example: "resolve_component('retrospective_turning_points', '1.0.0')(levels=prices)"
+
+  - name: cici_a4_report
+    version: "1.0.0"
+    kind: presentation
+    purpose: CiCi's Secret branding wrapper around the existing yao_a4_report@1.0.0 A4 layout; preferred for new English PDFs.
+    entrypoint: research_reporting.pdf:CiCiA4Report
+    inputs: {font_directory: "Licensed local font directory", source: "Actual data sources", as_of: "Actual data cutoff", title: "Report title", footer: "Optional footer; original source/as-of footer remains default"}
+    parameters: {}
+    outputs: Shared A4 builder with CiCi's Secret author metadata; identical layout/font mechanics to the legacy class.
+    definition_files: [src/research_reporting/__init__.py, yao-secret-theme.md]
+    dependencies: [reportlab, PyMuPDF, matplotlib]
+    validation: {status: presentation_only_not_research_approval, evidence: [tests/test_themed_reports.py, docs/THEMED_MARKET_REPORTS.md]}
+    assumptions: English Inter/Cormorant/Antic licensed assets; English brand is CiCi's Secret and Chinese brand is 七七的秘密.
+    restrictions: Preserve legacy outputs; Chinese body text needs validated Chinese fonts. No data or research approval is implied.
+    example: "resolve_component('cici_a4_report', '1.0.0')(font_directory='assets/fonts', source='Actual sources', as_of='YYYY-MM-DD', title='Report title')"
+
+  - name: forward_risk_targets
+    version: 1.0.0
+    kind: target_construction
+    purpose: Complete-calendar future variance, downside and drawdown without filling
+      outcomes.
+    entrypoint: research_library.risk_validation:forward_risk_targets
+    inputs:
+      levels: Positive native-close Series on complete expected calendar
+    parameters:
+      horizon: 21
+    outputs: Future targets with end dates and completeness; NEVER live signal data.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('forward_risk_targets','1.0.0')(levels=prices)
+
+  - name: canonical_risk_states
+    version: 1.0.0
+    kind: state_interpretation
+    purpose: Permutation-invariant state risk mapping using mature training outcomes.
+    entrypoint: research_library.risk_validation:canonical_risk_states
+    inputs:
+      posterior: Current-fit causal training probabilities
+      targets: Mature training forward variances
+      means: Unscaled emission means
+      variances: Unscaled diagonal variances
+    parameters:
+      shrinkage: 21
+    outputs: Risk, effective weights and canonical state groups; caller owns maturity
+      and fit scope.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('canonical_risk_states','1.0.0')(posterior=q, targets=y,
+      means=mu, variances=var)
+
+  - name: FixedRiskModel
+    version: 1.0.0
+    kind: risk_calibration
+    purpose: Fixed ridge log-variance or L2 logistic event calibration.
+    entrypoint: research_library.risk_validation:FixedRiskModel
+    inputs: {}
+    parameters:
+      kind: variance
+    outputs: Unfitted estimator with fit/predict/artifact; caller supplies matched complete
+      training covariates.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('FixedRiskModel','1.0.0')().fit(x_train,y_train)
+
+  - name: forecast_losses
+    version: 1.0.0
+    kind: scoring
+    purpose: Predeclared QLIKE, Brier and supporting log scores.
+    entrypoint: research_library.risk_validation:forecast_losses
+    inputs:
+      y: Forward variance
+      variance: Predicted variance
+      event: Binary observed event
+      probability: Forecast probability
+    parameters: {}
+    outputs: Per-observation loss arrays.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('forecast_losses','1.0.0')(y=y, variance=v, event=e,
+      probability=p)
+
+  - name: confirmed_warnings
+    version: 1.0.0
+    kind: signal_confirmation
+    purpose: Causal warning confirmation with missing-data disclosure.
+    entrypoint: research_library.risk_validation:confirmed_warnings
+    inputs:
+      condition: Boolean threshold exceedance
+      available: Optional known-score mask
+    parameters:
+      confirmations: 3
+    outputs: Active/entry/exit ledger without backdating.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('confirmed_warnings','1.0.0')(condition=flags, available=known)
+
+  - name: sustained_risk_events
+    version: 1.0.0
+    kind: retrospective_events
+    purpose: Sustained-volatility episode ledger; thresholds frozen from first crossing.
+    entrypoint: research_library.risk_validation:sustained_risk_events
+    inputs:
+      variance: Observed trailing variance
+      high: Training-only entry thresholds
+      low: Training-only exit thresholds
+    parameters:
+      confirmations: 5
+    outputs: Retrospective onset/confirmation/end; never historical live labels.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('sustained_risk_events','1.0.0')(variance=v, high=hi,
+      low=lo)
+
+  - name: match_risk_events
+    version: 1.0.0
+    kind: event_validation
+    purpose: One-to-one chronological matching, misses and boundary censoring.
+    entrypoint: research_library.risk_validation:match_risk_events
+    inputs:
+      events: Retrospective event ledger
+      warnings: Causal warning ledger
+      available: Known-warning mask
+    parameters:
+      window: 21
+    outputs: Event matches and eligible unmatched alarms; index units must be original
+      calendar rows.
+    dependencies:
+    - numpy
+    - pandas
+    - scikit-learn
+    validation:
+      status: engineering_tests_not_statistical_approval
+      evidence:
+      - tests/test_hmm_risk_validation.py
+    assumptions: Study caller freezes input identities, training/availability scope
+      and complete calendars. Fitted calibrators are separate artifacts.
+    restrictions: Exploratory risk diagnostics only; no alpha or live-trading claim.
+      Retrospective targets/events cannot enter contemporaneous predictors.
+    example: resolve_component('match_risk_events','1.0.0')(events=events, warnings=warnings,
+      available=known)
+
+  - name: paired_forecast_loss_test
+    version: '1.0.0'
+    kind: validation
+    purpose: One-sided centered paired block-bootstrap test that candidate forecast loss is lower than benchmark loss.
+    entrypoint: research_library.validation:paired_forecast_loss_test
+    inputs: {differences: 'Candidate minus benchmark loss on original full calendar; NaN gaps retained'}
+    parameters: {block_length: 63, draws: 6000, seed: 20261204, alpha: 0.05}
+    outputs: Mean difference, basic one-sided upper confidence bound, approximate centered-null p-value and decision.
+    dependencies: [numpy]
+    validation: {status: engineering_tests_not_statistical_approval, evidence: [tests/test_three_state_volatility.py]}
+    assumptions: Reuses paired_block_mean; adequately long calendar blocks approximate dependence in overlapping forecast losses.
+    restrictions: Exploratory inference conditional on fitted forecasts; not an exact test or full re-estimation uncertainty.
+    example: "resolve_component('paired_forecast_loss_test','1.0.0')(differences=loss_hmm-loss_persistence)"

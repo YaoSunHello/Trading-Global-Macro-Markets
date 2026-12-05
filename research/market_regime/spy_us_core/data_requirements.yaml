@@ -1,0 +1,19 @@
+study_id: spy_us_core_regime_description
+availability_policy: Reuse exact saved central-origin benchmark inputs; reconstructed history, no new collection.
+data:
+  - series_id: SPY.adj_close
+    provider: yahoo
+    field: adj_close
+    start: '2000-01-03'
+    end: '2026-11-24'
+    require_pit: false
+    end_tolerance_days: 0
+    purpose: Saved S&P 500 ETF total-return levels; long history includes all labeled intervals.
+  - series_id: US.TBILL.3M.DISCOUNT
+    provider: fred
+    field: value
+    start: '2011-03-01'
+    end: '2026-11-24'
+    require_pit: false
+    end_tolerance_days: 5
+    purpose: Original prior-interval available bill yield for cash-excess statistics.

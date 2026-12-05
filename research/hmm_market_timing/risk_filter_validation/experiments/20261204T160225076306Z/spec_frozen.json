@@ -1,0 +1,460 @@
+{
+  "sha256": "7c3cc80888a8604366f9ed48364b448908b4193a1af397025c96ca7b4e331903",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": true,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "components": [
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scipy": "1.18.1"
+          },
+          "entrypoint": "research_library.hmm:causal_hmm_filter",
+          "implementation_sha256": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+          "name": "causal_hmm_filter",
+          "parameters": {},
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:forward_risk_targets",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "forward_risk_targets",
+          "parameters": {
+            "horizon": 21
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:canonical_risk_states",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "canonical_risk_states",
+          "parameters": {
+            "shrinkage": 21
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:FixedRiskModel",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "FixedRiskModel",
+          "parameters": {
+            "kind": "variance"
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:forecast_losses",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "forecast_losses",
+          "parameters": {},
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:confirmed_warnings",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "confirmed_warnings",
+          "parameters": {
+            "confirmations": 3
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:sustained_risk_events",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "sustained_risk_events",
+          "parameters": {
+            "confirmations": 5
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:match_risk_events",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "match_risk_events",
+          "parameters": {
+            "window": 21
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5"
+          },
+          "entrypoint": "research_library.validation:paired_block_mean",
+          "implementation_sha256": "fabff77f8a89e8b313c8723d9a4133943d54387fffdda343560184fb5201df1c",
+          "name": "paired_block_mean",
+          "parameters": {
+            "block_length": 126,
+            "confidence": 0.95,
+            "draws": 6000,
+            "seed": 20261204
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "dependencies": {
+        "hmmlearn": "0.3.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "execution": {
+        "implementation_decisions": [
+          "Reuse original 43 NPZ fits and verify their saved training hashes and feature order; replay probabilities against original saved forecasts before accepting the study.",
+          "Baseline controls computed from SPX saved source events, with strict usable_ts < before-open decision_ts. No actual future close enters predictors.",
+          "Final outcome availability is the maximum saved source usable_ts across every price in the forward window. Calibration requires this timestamp strictly before each refit.",
+          "For each refit fit one variance model and two event models (high volatility and 10 percent drawdown), using mature complete targets; all methods score the exact same origins.",
+          "Logistic solver lbfgs, max_iter 1000, C 1, no reweighting, seed 7; ridge solver svd, alpha 1. Constant event training targets produce a flagged constant-probability forecast.",
+          "Probability warning thresholds use accumulated genuinely OOS earlier-refit scores with mature outcomes, minimum 126 prior origins. No threshold for first folds if unavailable; warning/event comparisons use common eligible dates and retain censor flags.",
+          "No retrospective inner-fold predictions are manufactured from later fits. Available prior scheduled OOS folds supply chronological threshold calibration; unavailable early warnings remain explicit.",
+          "Alarm-budget curves use fixed training score quantiles [0.5, 0.6, 0.7, 0.8, 0.9] and three-observation confirmation; never select the historically best quantile.",
+          "Event thresholds freeze from first candidate crossing (before fifth-day confirmation) so a quarterly threshold change cannot redefine an in-progress event.",
+          "Raw argmax state duration is reported only inside each fit. Operational warnings use canonical probabilities and score; refit-induced entries flagged.",
+          "Register new numerical contracts in research_library.risk_validation with focused future-perturbation, permutation, missing-window and event-censoring tests.",
+          "Supporting non-equity inputs use actual source update dates and changes, with no synthetic daily innovations; descriptive separation only, not additional primary tests.",
+          "Seed sensitivities refit each of the original three seeds on the identical training samples with original settings. Nonconvergence is reported, never silently replaced; no best-return selection.",
+          "Conditional model-grid expansion deferred unless primary evidence warrants it; prior fixed model-grid findings remain intact.",
+          "No future-data success claim; prospective observation requires a later operational prediction capture process."
+        ],
+        "inputs": {
+          "catalog_snapshot": "execution_data_catalog.csv",
+          "frozen_experiment": "research/hmm_market_timing/experiments/20261204T105839062209Z",
+          "gap_assessment": "execution_gap_assessment.json",
+          "new_collection": false
+        },
+        "outputs": {
+          "notebook": "research/hmm_market_timing/05_hmm_input_risk_validation.ipynb",
+          "report": "versioned RESULTS.md inside each completed experiment, linked from README.md",
+          "results": "unique experiments under research/hmm_market_timing/risk_filter_validation/experiments",
+          "runner": "research/hmm_market_timing/risk_filter_validation/run.py"
+        },
+        "protocol": "study_plan.yaml",
+        "schema_version": 1,
+        "scope": "Implement primary and secondary SPX risk scores, matched baselines, event timing, other-input descriptive risk separation and seed robustness. No portfolio allocation or new data collection.",
+        "stage": "implementation_before_outcomes",
+        "status": "exploratory; engineering verification is not research approval",
+        "study_id": "hmm_input_risk_validation_v1"
+      },
+      "horizons": [
+        21,
+        5
+      ],
+      "protocol": {
+        "asset_search": {
+          "data_catalog_snapshot": "data_catalog.csv",
+          "finding": "Existing saved fits/filter and source versions suffice for a first audit. Previous tests cover economic labels and portfolio diagnostics, not incremental forward input-risk forecasts.",
+          "paths_checked": [
+            "research/components.yaml",
+            "src/research_library/hmm.py",
+            "src/research_library/validation.py",
+            "src/research_library/turning_points.py",
+            "research/hmm_market_timing/run.py",
+            "research/hmm_market_timing/data.py",
+            "config/catalog.yaml",
+            "config/providers.yaml"
+          ],
+          "studies_checked": [
+            "research/studies.yaml",
+            "research/hmm_market_timing/HORIZON_COMPARISON.md",
+            "research/hmm_market_timing/DIAGNOSTIC_RESULTS.md",
+            "research/releases/market_regime"
+          ]
+        },
+        "components": [
+          {
+            "name": "causal_hmm_filter",
+            "parameters": {},
+            "version": "1.0.0"
+          },
+          {
+            "name": "bounded_feature_carry",
+            "parameters": {
+              "limit": 1
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "paired_block_mean",
+            "parameters": {},
+            "version": "1.0.0"
+          }
+        ],
+        "data_requirements": "data_requirements.yaml",
+        "design_amendment": {
+          "date": "2026-12-04",
+          "reason": "User requested deterministic label-switching handling, matched inputs/lookbacks and machine-readable target/loss contracts before execution.",
+          "status": "Design frozen for these mechanical choices; not an executed study or approved release."
+        },
+        "falsification_criteria": "No incremental paired loss improvement, unstable state-to-risk mapping, excessive unmatched alarms, dependence on one episode, or gains disappearing under mature-target training and dependence-aware inference.",
+        "fitted_artifact_policy": "Reuse original separate fit artifacts, hashes/scalers/feature order/training dates. Save separate risk-calibration models and seeds, mature-target cutoff, nested folds, event thresholds and prediction timestamps at execution.",
+        "fitted_models": [],
+        "forecast_targets_and_losses": {
+          "clock": "Origin t is before XNYS open; features restricted to original available information. No close(t) data enters predictors.",
+          "co_primary": [
+            {
+              "comparison": "augmented minus all-input baseline",
+              "horizon": 21,
+              "loss": "QLIKE = y/v - log(y/v) - 1",
+              "target": "annualized forward realized variance"
+            },
+            {
+              "comparison": "augmented minus all-input baseline",
+              "horizon": 21,
+              "loss": "Brier = (p-event)^2",
+              "target": "high-volatility event"
+            }
+          ],
+          "drawdown_definition": "W_0=1; W_j=exp(sum_(l=1..j) r_(t+l)); DD=min_(j=0..h)[W_j/max_(l=0..j)W_l-1].",
+          "high_volatility_event": "I[y_t,h > c_T,h], c_T,h = empirical 80th percentile (linear quantile interpolation) of the same complete mature training forward-variance targets; frozen per refit and horizon.",
+          "horizons": {
+            "excluded": [
+              1,
+              63,
+              126
+            ],
+            "primary": 21,
+            "secondary": [
+              5
+            ]
+          },
+          "multiplicity": "Two co-primary mean-loss differences: marginal 95% and Bonferroni 97.5% intervals; both adjusted upper bounds must be <0 for joint primary success. No horizon/loss substitution.",
+          "numerical_conventions": {
+            "clip_policy": "Only log score uses clipped probabilities; Brier uses original probabilities. Log all applications.",
+            "log_score_probability_clip": [
+              1e-12,
+              0.999999999999
+            ],
+            "variance_floor": 1e-12
+          },
+          "quantile_loss": "No quantile forecast or pinball claim in v1. Requires a separately frozen quantile model and alpha in a later protocol.",
+          "return_index": "r_(t+j)=log(P_close(t+j)/P_close(t+j-1)), j=1,...,h. First interval close(t)->close(t+1), last close(t+h-1)->close(t+h). No open-to-close(t) return included.",
+          "secondary_scores": [
+            {
+              "horizon": 5,
+              "loss": [
+                "QLIKE",
+                "Brier"
+              ],
+              "status": "exploratory; cannot replace failed primary results",
+              "target": "variance and high-volatility event"
+            },
+            {
+              "horizon": [
+                5,
+                21
+              ],
+              "loss": "binary log loss = -event*log(p)-(1-event)*log(1-p)",
+              "status": "supporting only",
+              "target": "high-volatility event"
+            },
+            {
+              "horizon": [
+                5,
+                21
+              ],
+              "loss": "Brier",
+              "status": "secondary event model with same fixed matched covariates; report event counts",
+              "target": "within-window maximum drawdown <= -0.10"
+            }
+          ],
+          "unscored_descriptive_targets": [
+            "downside semivariance: (252/h)*sum min(r,0)^2",
+            "continuous maximum drawdown",
+            "negative window return",
+            "other input-series risk measures and feature changes"
+          ],
+          "variance_target": "y_t,h = (252/h)*sum_(j=1..h) r_(t+j)^2; require every expected native close, no filled outcome returns."
+        },
+        "gap_assessment": "gap_assessment.json",
+        "gap_decisions": [
+          "Read-only central inventory only; no collection authorized or needed for the design.",
+          "Reuse exact original frozen experiment 20261204T105839062209Z after verifying hashes; saved finality, missing archives and reconstructed availability limitations persist.",
+          "Assess each future target on its native calendar and unit; no forward fill of outcome returns or release innovations.",
+          "Coverage flags are unresolved pending interval-level execution audit, not cleared by this plan."
+        ],
+        "hypothesis": "At the 21-session horizon, adding canonicalized HMM probabilities lowers SPX forward-variance QLIKE and high-volatility-event Brier loss versus the same model with all ten original HMM features and fixed volatility/trend controls, without HMM probabilities.",
+        "matched_information_set": {
+          "availability": "Identical before-open cutoff, source versions, release lags, feature carry, scaler training dates, calibration training window, target maturity and common eligible scoring rows.",
+          "common_controls": [
+            "SPX realized variance over 1, 5 and 21 completed daily returns",
+            "SPX trailing 21-day log return",
+            "log(SPX MA50 / SPX MA200)"
+          ],
+          "feature_contract": "Exact original emitted feature values and versions, not independently reconstructed alternatives. Same 200/55-observation trend windows, 21-observation volatility windows, 1260/min504 growth-inflation standardization and 252-observation stress standardization.",
+          "fixed_feature_order": [
+            "g_spx",
+            "g_ixic",
+            "g_cycdef",
+            "g_cugold",
+            "i_breakeven",
+            "i_oil",
+            "s_vix",
+            "s_rates",
+            "s_oil",
+            "s_credit"
+          ],
+          "history_access": "Both may use the full same expanding training history and feature construction warm-up. HMM encodes sequential history; the baseline has current feature snapshots and explicit lags. Improvement is incremental value of this HMM representation over these specified models, not proof of superiority over every non-HMM sequence model.",
+          "primary_augmented": "Identical model, training dates, preprocessing and controls, plus five canonical HMM probability columns.",
+          "primary_baseline": "Fixed ridge log-variance / L2 logistic event model on all ten original features plus common controls.",
+          "simple_baselines": "Unconditional, RV persistence, HAR and price moving averages remain practical references only; beating a price-only comparator cannot establish HMM model advantage."
+        },
+        "methodology": {
+          "availability_and_survivorship": "Before-open decision clock inherited from original study; strict filtered probabilities. Source historical revisions, futures rolls and reconstructed releases disclosed.",
+          "benchmarks": [
+            "PRIMARY: all ten exact HMM features plus fixed volatility/trend controls, without HMM probabilities",
+            "training-only unconditional risk",
+            "21-day realized variance persistence",
+            "HAR-style daily/weekly/monthly variance model",
+            "same risk models with trailing return and 50/200-day trend",
+            "existing rule detector (secondary label benchmark)"
+          ],
+          "execution_and_costs": "No portfolio run in this phase. Conditional future risk is not a return or alpha claim; later position-sizing tests require executable total-return vehicles and identical risk budgets/costs.",
+          "exploratory_vs_confirmatory": "Design only; no measured capability or approval implied.",
+          "primary_outcomes": [
+            "SPX 21-session forward variance QLIKE: HMM-augmented minus all-input baseline",
+            "SPX 21-session high-volatility event Brier: HMM-augmented minus all-input baseline"
+          ],
+          "universe": "Original ten features and eleven underlying source series; no new ETF universe.",
+          "validation_and_robustness": [
+            "See FRAMEWORK.md for exact targets, mature-label fitting, event matching, inference and capability gates.",
+            "No untouched historical holdout remains: prior study outcomes have been seen. This is exploratory historical OOS; prospectively frozen future data needed for confirmation.",
+            "Mechanical contracts in state_identity_policy, matched_information_set and forecast_targets_and_losses are authoritative; no post-outcome horizon/loss/baseline substitution."
+          ]
+        },
+        "promotion_criteria": "docs/REUSE_FIRST_RESEARCH.md",
+        "protocol_revision": "v1-design-r2",
+        "reproduction_command": "No numerical runner yet; design and read-only inventory only.",
+        "research_question": "Do causal HMM probabilities add information about subsequent risk in the original input markets beyond volatility and trend, and recognize sustained risk changes with a better delay/false-alarm trade-off?",
+        "reuse": {
+          "added": [],
+          "extended": [],
+          "new_implementation_rationale": "Design only. Reuse existing implementations; any new reusable target/event/scoring implementation must be registered and tested before execution.",
+          "reused": [
+            "causal_hmm_filter@1.0.0",
+            "bounded_feature_carry@1.0.0",
+            "paired_block_mean@1.0.0",
+            "retrospective_turning_points@1.0.0 (optional descriptive only)",
+            "research.hmm_market_timing.run._fit",
+            "signal_backtest.provenance.FrozenRun"
+          ]
+        },
+        "schema_version": 1,
+        "stage": "design_only_exploratory_not_executed",
+        "state_identity_policy": {
+          "calibration_rows": "Contiguous original training calendar, original current-fit causal filtered posteriors, complete mature 21-session SPX targets ending strictly before the refit information cutoff.",
+          "canonical_order": "Sort ascending by tuple (v_k, unscaled emission means in fixed feature order, unscaled diagonal variances in fixed feature order). Exact identical tuple ties are pooled by summing probabilities, padding unused canonical slots with zeros.",
+          "continuous_score": "s_t = sum_k q_tk*v_k; invariant under simultaneous state permutation. Use for risk interpretation, not raw argmax IDs.",
+          "forecast_covariates": "All five canonical risk-ranked probabilities with ridge/L2 regularization; no arbitrarily omitted reference state. Exact-tie pooled slots retain fixed five-column shape.",
+          "invariance_check": "Permute fitted state parameters, posterior columns and transition rows/columns jointly; canonical forecasts and continuous scores must agree to numerical tolerance.",
+          "low_occupancy_policy": "Keep state; shrink using formula. Mark sum_i q_ik < 21 as low occupancy. If no mature rows or nonfinite estimates exist, entire refit is unavailable; no test-informed fallback.",
+          "minimum_effective_weight": 21,
+          "primary_horizon_for_ranking": 21,
+          "refit_boundary_policy": "Save old/new mapping and scores on the boundary; tag warning entries caused by a refit separately. No numeric-state ID spell across refits is a market event.",
+          "scope": "Per outer refit and independently inside every inner fold; never compare raw state numbers.",
+          "secondary_horizon_policy": "Reuse 21-session risk ordering for 5-session comparisons; horizon-specific risk-score coefficients use only mature targets for that horizon.",
+          "state_risk_formula": "v_k = (sum_i q_ik*y_i + 21*v_pool)/(sum_i q_ik + 21); v_pool is the mean of the same mature training targets. Units: annualized variance."
+        },
+        "study_id": "hmm_input_risk_validation_v1",
+        "time_horizon": "One month primary (21 XNYS sessions); one week (5) secondary. Longer horizons remain outside this study."
+      },
+      "seed_robustness": true,
+      "source": "research/hmm_market_timing/experiments/20261204T105839062209Z",
+      "source_sha256": {
+        "research/components.yaml": "09614f92713e113cffb5ca1cfaae17c9fbc9214ddee4289b44a025f81e7da7ec",
+        "research/hmm_market_timing/risk_filter_validation/FRAMEWORK.md": "013b434b13f06ac2d2468e5ade3f7215f5a17501adae8d1f36be4e1889bd0288",
+        "research/hmm_market_timing/risk_filter_validation/data_requirements.yaml": "2929fbe775a263b724bdf30bc8b9c8193d5971b0ad89127185313c401a3382e9",
+        "research/hmm_market_timing/risk_filter_validation/execution_data_catalog.csv": "ee681bfcbd3ecad60ae3a4c64c4beacc12ed921e83cd468cb957bfd309f07b70",
+        "research/hmm_market_timing/risk_filter_validation/execution_gap_assessment.json": "812ac56fc7883ff50305f87aab920fff6d7b0b2ac1a03d8623828c1475fac094",
+        "research/hmm_market_timing/risk_filter_validation/execution_plan.yaml": "9f989ac9eb65a91809b26d9319a8d08ceb7ee18e5ac3a8be3f9ad4d63246961c",
+        "research/hmm_market_timing/risk_filter_validation/run.py": "7fefeb1b4238aefb330be35f77169a12ffc56d520cceb3a3c38c1cda7e39cab0",
+        "research/hmm_market_timing/risk_filter_validation/study_plan.yaml": "5a45cea8e683492ad96d78b418bd9ccb06d0a35e7229f74c43978e81c4753d07",
+        "research/hmm_market_timing/run.py": "967bc6e5d3e511df44b718d27d950d0fad8a93ea01a104e4888c5c0d62348a67",
+        "src/research_library/hmm.py": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+        "src/research_library/risk_validation.py": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+        "src/research_library/validation.py": "fabff77f8a89e8b313c8723d9a4133943d54387fffdda343560184fb5201df1c",
+        "tests/test_hmm_risk_validation.py": "172e355c0f0812bc32ac3e8cb69cb970dd7b562293bd1962a870f25e2992b9aa"
+      },
+      "study_id": "hmm_input_risk_validation_v1"
+    },
+    "frozen_at": "2026-12-04T16:02:25.350707+00:00",
+    "inputs": {
+      "calendar": "dcfa71fc687ed413339c32e5d78129c4ab03750379a697a6c60f7e73fa65a1ca",
+      "features": "977bc48b8e7efc7536ff8cd65ed0db759498844ab5f54cebdca26d92f4301543",
+      "original_artifact_manifest": "4f94551c7898cf5f2a198597a17474611c33829523fdd14d629939c06293cc2b",
+      "versions": "11fa5fb5c485dd0457dda014aa666847a3ef940b777844bd97571bb98389f847"
+    }
+  }
+}

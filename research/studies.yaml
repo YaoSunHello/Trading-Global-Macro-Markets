@@ -45,3 +45,94 @@ studies:
     status: consolidated_presentation_not_approved_research
     note: Re-uses saved results only; no detector, universe or strategy change. regime_research_report.py gained optional hooks (default behaviour unchanged).
     approved_releases: []
+
+  - study_id: hmm_market_timing_v1
+    question: Can causal five-state HMM forecasts beat regime-label persistence at 1 and 21 XNYS sessions?
+    code: research/hmm_market_timing
+    notebook: research/hmm_market_timing/01_hmm_regime_forecast_v1.ipynb
+    study_plan: research/hmm_market_timing/study_plan.yaml
+    findings: null
+    reusable_assets: [src/research_library/hmm.py, research/market_regime/spec.py, research/market_regime/marketregime.py, src/signal_backtest/provenance.py]
+    status: exploratory_v1_not_approved
+    approved_releases: []
+
+  - study_id: hmm_market_timing_horizons_v1
+    question: Which of tomorrow, one week, one month, three months and six months offers the most reliable forecast of future rule-based categories?
+    code: research/hmm_market_timing/horizon_comparison.py
+    notebook: research/hmm_market_timing/02_hmm_forecast_horizons_v1.ipynb
+    study_plan: research/hmm_market_timing/horizon_study_plan.yaml
+    findings: research/hmm_market_timing/HORIZON_COMPARISON.md
+    reusable_assets: [src/research_library/hmm.py, src/research_library/validation.py, research/hmm_market_timing/experiments/20261204T105839062209Z]
+    status: exploratory_horizon_selection_not_approved
+    approved_releases: []
+
+  - study_id: hmm_probability_portfolio_v2_native
+    question: Does a probability-weighted training-only top-three sleeve plus fixed core and guardrails improve drawdowns in a simplified native-currency return check?
+    code: research/hmm_market_timing/portfolio_v2.py
+    notebook: research/hmm_market_timing/03_hmm_portfolio_v2_native.ipynb
+    study_plan: research/hmm_market_timing/v2_study_plan.yaml
+    findings: research/hmm_market_timing/V2_NATIVE_RESULTS.md
+    reusable_assets: [src/research_library/portfolio.py, research/market_regime/actual_runs/20261125T231059Z-6fbd7372, research/hmm_market_timing/experiments/20261204T105839062209Z]
+    status: exploratory_native_currency_approximation_not_approved
+    approved_releases: []
+
+  - study_id: hmm_portfolio_diagnostics_v1
+    question: Do paired risk-adjusted comparisons, turning-point timing and fixed window/state sensitivities support added HMM value?
+    code: research/hmm_market_timing/diagnostics.py
+    notebook: research/hmm_market_timing/04_hmm_paired_timing_sensitivity.ipynb
+    study_plan: research/hmm_market_timing/diagnostic_study_plan.yaml
+    findings: research/hmm_market_timing/DIAGNOSTIC_RESULTS.md
+    reusable_assets: [src/research_library/validation.py, src/research_library/turning_points.py, src/research_library/portfolio.py, research/hmm_market_timing/v2_experiments/20261204T120144593139Z]
+    status: exploratory_diagnostics_not_approved
+    approved_releases: []
+
+  - study_id: spy_us_core_regime_description
+    question: How did SPY perform under the five existing rule-based regimes?
+    code: research/market_regime/spy_us_core
+    study_plan: research/market_regime/spy_us_core/study_plan.yaml
+    findings: research/market_regime/SPY_REGIME_PERFORMANCE.md
+    reusable_assets: [research/market_regime/analysis.py, research/market_regime/performance_data.py]
+    status: exploratory_descriptive_addendum_not_approved_research
+    reuse_record: research/market_regime/spy_us_core/study_plan.yaml
+    approved_releases: []
+
+  - study_id: hmm_input_risk_validation_v1
+    question: Do causal HMM probabilities improve forward risk forecasts and sustained-shift recognition on original input markets beyond volatility and trend?
+    code: research/hmm_market_timing/risk_filter_validation
+    study_plan: research/hmm_market_timing/risk_filter_validation/study_plan.yaml
+    methodology: research/hmm_market_timing/risk_filter_validation/FRAMEWORK.md
+    findings: research/hmm_market_timing/risk_filter_validation/experiments/20261204T160310832313Z/RESULTS.md
+    status: implemented_exploratory_joint_primary_criterion_not_met
+    reuse_record: research/hmm_market_timing/risk_filter_validation/study_plan.yaml
+    reusable_assets: [src/research_library/hmm.py, src/research_library/validation.py, research/hmm_market_timing/run.py]
+    approved_releases: []
+
+  - study_id: hmm_3state_volatility_persistence_v1
+    question: Does a three-state HMM forecast next-month SPX risk better than current-volatility persistence?
+    code: research/hmm_market_timing/three_state_volatility
+    study_plan: research/hmm_market_timing/three_state_volatility/study_plan.yaml
+    findings: research/hmm_market_timing/three_state_volatility/experiments/20261204T234239795464Z/RESULTS.md
+    status: exploratory_H0_not_rejected
+    reuse_record: research/hmm_market_timing/three_state_volatility/study_plan.yaml
+    reusable_assets: [src/research_library/hmm.py, src/research_library/risk_validation.py, src/research_library/validation.py]
+    approved_releases: []
+
+  - study_id: hmm_3state_minimal_inputs_vs_persistence_v1
+    question: Does a three-state HMM of daily market returns and rate/spread changes beat current-volatility persistence?
+    code: research/hmm_market_timing/minimal_input_volatility
+    study_plan: research/hmm_market_timing/minimal_input_volatility/study_plan.yaml
+    findings: research/hmm_market_timing/minimal_input_volatility/experiments/20261204T235532890716Z/RESULTS.md
+    status: exploratory_H0_not_rejected
+    reuse_record: research/hmm_market_timing/minimal_input_volatility/study_plan.yaml
+    reusable_assets: [src/research_library/market_inputs.py, research/hmm_market_timing/three_state_volatility/run.py]
+    approved_releases: []
+
+  - study_id: hmm_3state_volatility_direction_v1
+    question: Does a three-state HMM classify next-month SPX risk direction more accurately than always-stable persistence?
+    code: research/hmm_market_timing/direction_classification
+    study_plan: research/hmm_market_timing/direction_classification/study_plan.yaml
+    findings: research/hmm_market_timing/direction_classification/README.md
+    status: exploratory_primary_pass_borderline_block_sensitivity
+    reuse_record: research/hmm_market_timing/direction_classification/study_plan.yaml
+    reusable_assets: [src/research_library/risk_direction.py, src/research_library/validation.py]
+    approved_releases: []

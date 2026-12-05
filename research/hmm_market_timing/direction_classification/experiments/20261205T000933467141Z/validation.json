@@ -1,0 +1,22 @@
+{
+  "n": 2653,
+  "calendar_rows": 2677,
+  "fits": 43,
+  "source_verified": true,
+  "permutation_checked": true,
+  "training_maturity_checked": true,
+  "actual_label_matches_existing": true,
+  "accuracy_hmm": 0.478326422917452,
+  "accuracy_always_stable": 0.3893705239351677,
+  "correct_change_calls": 1076,
+  "false_change_calls": 840,
+  "primary_reject_h0": true,
+  "first_forecast": "2016-04-13 00:00:00",
+  "last_forecast": "2026-10-30 00:00:00",
+  "limitations": [
+    "Historically examined data; exploratory",
+    "Overlapping monthly outcomes and limited independent periods",
+    "Always-stable is a narrow benchmark, not a test against all simple classifiers",
+    "Original source revisions and reconstructed availability remain"
+  ]
+}

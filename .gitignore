@@ -27,3 +27,14 @@ htmlcov/
 /research/market_regime/actual_acquisition/
 /research/market_regime/live_snapshots/
 /results/vix_regime/runs/
+
+# Isolated HMM study environments and regenerable experiments
+.venv-hmm/
+.venv-hmm312/
+/research/hmm_market_timing/experiments/
+
+/research/hmm_market_timing/horizon_experiments/
+
+/research/hmm_market_timing/v2_experiments/
+
+/research/hmm_market_timing/diagnostic_experiments/

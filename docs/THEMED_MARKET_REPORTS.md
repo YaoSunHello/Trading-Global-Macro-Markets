@@ -115,3 +115,16 @@ PYTHONPATH=src:. python -m research.market_regime.regime_brief \
 
 Candidate output: `research/market_regime/regime_briefs/2026-11-28-v2/` (v1 was the earlier 7-page draft)
 (not a release; research review pending; no new data collected).
+
+## Future brand name · 4 December 2026
+
+The owner renamed the theme **CiCi's Secret / 七七的秘密**. Palette, typography
+and layout are unchanged. `yao-secret-theme.md` remains the canonical path for
+compatibility, now with the updated title and naming policy. Use the registered
+`cici_a4_report@1.0.0` / `research_reporting.pdf.CiCiA4Report` for new English
+PDFs. It reuses the existing A4 layout and fonts and changes author metadata.
+The legacy `yao_a4_report@1.0.0` class retains its historical author metadata;
+sealed outputs and the pinned monthly publication are not rewritten. The active
+`style_identity` reports the new English/Chinese names. Chinese page text still
+requires validated Chinese font assets; an English report can use the English
+brand without substituting missing CJK glyphs.

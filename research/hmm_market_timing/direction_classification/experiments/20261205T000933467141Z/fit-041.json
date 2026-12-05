@@ -1,0 +1,10 @@
+{
+  "fit_id": "fit-041",
+  "training_end": "2026-07-22 00:00:00",
+  "cutoff": "2026-07-23 20:01:00+00:00",
+  "latest_target_maturity": "2026-07-23 04:00:00+00:00",
+  "training_rows": 3821,
+  "seed": 19,
+  "original_fit_npz_sha256": "01de85cc23aaa34325121d006cecb1363cd0032fde686d3ed78a115ac123fb7e",
+  "training_hash": "cea068ee0d8704dbbf33d853d71418196866f120604519f3d9a1ba17e6b1ab39"
+}

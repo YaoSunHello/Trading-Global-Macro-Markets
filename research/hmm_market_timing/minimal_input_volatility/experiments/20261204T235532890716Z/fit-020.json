@@ -1,0 +1,130 @@
+{
+  "fit_id": "fit-020",
+  "seed": 19,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -32958.300540360346,
+      "iterations": 18,
+      "last_gain": 0.006975379241339397,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -32209.971048085936,
+      "iterations": 38,
+      "last_gain": 0.00857627948425943,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -32209.971507466555,
+      "iterations": 22,
+      "last_gain": 0.00943929782079067,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2021-06-17 00:00:00",
+  "training_hash": "2cbb6a1e92ec0db816ff194cdcbc5dba3840d191d0bafd4ac95ccf69134cfad5",
+  "feature_order": [
+    "spx_return",
+    "nasdaq_return",
+    "xly_return",
+    "xlp_return",
+    "copper_return",
+    "gold_return",
+    "brent_return",
+    "vix_level",
+    "yield10_change_bp",
+    "breakeven5_change_bp",
+    "credit_change_bp"
+  ],
+  "cutoff": "2021-06-18 20:01:00+00:00",
+  "mature_training_rows": 2467,
+  "latest_target_maturity": "2021-06-18 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.021838916159185495,
+      0.07120126084405892,
+      0.020478472351892048
+    ],
+    "weight": [
+      716.6212335332433,
+      477.5689861628698,
+      1272.809780303885
+    ],
+    "groups": [
+      [
+        2
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.030870686372912504
+  },
+  "sequence_lengths": [
+    12,
+    3,
+    2,
+    82,
+    24,
+    23,
+    31,
+    69,
+    18,
+    102,
+    2,
+    9,
+    8,
+    23,
+    1,
+    60,
+    1,
+    137,
+    19,
+    20,
+    83,
+    122,
+    20,
+    229,
+    21,
+    41,
+    17,
+    27,
+    136,
+    22,
+    102,
+    122,
+    23,
+    49,
+    41,
+    132,
+    24,
+    13,
+    17,
+    70,
+    122,
+    19,
+    101,
+    22,
+    102,
+    21,
+    94,
+    50
+  ],
+  "evaluation_start": "2021-06-18 00:00:00",
+  "evaluation_end": "2021-09-16 00:00:00"
+}

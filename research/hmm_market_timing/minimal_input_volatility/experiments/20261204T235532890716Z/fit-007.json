@@ -1,0 +1,117 @@
+{
+  "fit_id": "fit-007",
+  "seed": 7,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -22964.715866888844,
+      "iterations": 21,
+      "last_gain": 0.005851799473020947,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -22964.71595550878,
+      "iterations": 16,
+      "last_gain": 0.007683132302190643,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -22964.716880656706,
+      "iterations": 25,
+      "last_gain": 0.006983195675275056,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2018-03-16 00:00:00",
+  "training_hash": "0ee97f2de9a091149a060f776756c96ba33caf828f9aeb1500d616506d4756b5",
+  "feature_order": [
+    "spx_return",
+    "nasdaq_return",
+    "xly_return",
+    "xlp_return",
+    "copper_return",
+    "gold_return",
+    "brent_return",
+    "vix_level",
+    "yield10_change_bp",
+    "breakeven5_change_bp",
+    "credit_change_bp"
+  ],
+  "cutoff": "2018-03-19 20:01:00+00:00",
+  "mature_training_rows": 1670,
+  "latest_target_maturity": "2018-03-17 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.014470596434928361,
+      0.02630236077465623,
+      0.03402017691796301
+    ],
+    "weight": [
+      1005.4526616739535,
+      341.64397302517074,
+      322.90336530087643
+    ],
+    "groups": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.020825982785991508
+  },
+  "sequence_lengths": [
+    12,
+    3,
+    2,
+    82,
+    24,
+    23,
+    31,
+    69,
+    18,
+    102,
+    2,
+    9,
+    8,
+    23,
+    1,
+    60,
+    1,
+    137,
+    19,
+    20,
+    83,
+    122,
+    20,
+    229,
+    21,
+    41,
+    17,
+    27,
+    136,
+    22,
+    102,
+    122,
+    23,
+    49,
+    31
+  ],
+  "evaluation_start": "2018-03-19 00:00:00",
+  "evaluation_end": "2018-06-15 00:00:00"
+}

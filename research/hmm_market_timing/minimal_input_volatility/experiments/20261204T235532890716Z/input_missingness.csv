@@ -1,0 +1,4 @@
+,spx_return,nasdaq_return,xly_return,xlp_return,copper_return,gold_return,brent_return,vix_level,yield10_change_bp,breakeven5_change_bp,credit_change_bp
+explicit_missing,0.0,0.0,0.0,0.0,145,150,35,0.0,96.0,86,106.0
+live,6771.0,6771.0,6771.0,6771.0,6458,6453,3903,6771.0,6675.0,5931,6665.0
+pre_inception,0.0,0.0,0.0,0.0,168,168,2833,0.0,0.0,754,0.0

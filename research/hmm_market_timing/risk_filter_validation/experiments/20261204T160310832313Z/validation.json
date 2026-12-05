@@ -1,0 +1,23 @@
+{
+  "source_hashes_verified": true,
+  "saved_filter_max_absolute_error": 0.0,
+  "primary_co_losses_passed": false,
+  "causal_controls_verified": true,
+  "target_maturity_strict": true,
+  "seed_failed_refits": 0,
+  "forecast_rows": 21416,
+  "primary_eligible": 2653,
+  "risk_events": 9,
+  "status": "exploratory_not_approved",
+  "portfolio_tested": false,
+  "prospective_tested": false,
+  "remaining_limitations": [
+    "Restated source prices and reconstructed availability",
+    "Original missing raw archives",
+    "Suspect source observations retained",
+    "Event proxy uses rolling volatility",
+    "Warning early sample unavailable",
+    "Other-input separation descriptive; no bond-return inference",
+    "Bootstrap conditions on fitted predictions"
+  ]
+}

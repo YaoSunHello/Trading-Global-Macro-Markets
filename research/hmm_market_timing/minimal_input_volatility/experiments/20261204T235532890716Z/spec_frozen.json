@@ -1,0 +1,513 @@
+{
+  "sha256": "f7fe8942d9f813cce901605c2f32dee6a79e0e84ae05ccef33c6b0549df18407",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": true,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "benchmark": "current_variance_persistence_only",
+      "components": [
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2"
+          },
+          "entrypoint": "research_library.market_inputs:minimal_market_events",
+          "implementation_sha256": "871c1a2381d134d35adc62b1b37d05e08b61d19ff3129cab09d0671f8f277acb",
+          "name": "minimal_market_events",
+          "parameters": {},
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scipy": "1.18.1"
+          },
+          "entrypoint": "research_library.hmm:causal_hmm_filter",
+          "implementation_sha256": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+          "name": "causal_hmm_filter",
+          "parameters": {},
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:canonical_risk_states",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "canonical_risk_states",
+          "parameters": {
+            "shrinkage": 21
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:forward_risk_targets",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "forward_risk_targets",
+          "parameters": {
+            "horizon": 21
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scikit-learn": "1.9.1"
+          },
+          "entrypoint": "research_library.risk_validation:forecast_losses",
+          "implementation_sha256": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+          "name": "forecast_losses",
+          "parameters": {},
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5"
+          },
+          "entrypoint": "research_library.validation:paired_forecast_loss_test",
+          "implementation_sha256": "d1716ba859bad95618b4b493df0efb3c4d146fe2673a6613963dffd947afe5e3",
+          "name": "paired_forecast_loss_test",
+          "parameters": {
+            "alpha": 0.05,
+            "block_length": 63,
+            "draws": 6000,
+            "seed": 20261204
+          },
+          "version": "1.0.0"
+        }
+      ],
+      "dependencies": {
+        "hmmlearn": "0.3.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "execution": {
+        "clock": "XNYS close plus one minute, original usable_ts release floors, strict past-only as-of alignment.",
+        "fit": "Three-state diagonal Gaussian, seeds [7,19,43], 300 iterations, tolerance 0.01, min_covar 0.01, best actually converged training likelihood; expanding history, refit every 63 sessions.",
+        "inference": "Original one-sided mean QLIKE loss-difference test against persistence, 6000 paired block draws, primary 63 sessions, sensitivities 21 and 126, alpha 0.05.",
+        "inputs": {
+          "difference_bp": [
+            "US.TREASURY.CMT.10Y",
+            "US.BREAKEVEN.5Y",
+            "US.CREDIT.BAA10Y.SPREAD"
+          ],
+          "level": [
+            "VIX.close"
+          ],
+          "log_return": [
+            "SPX.close",
+            "IXIC.close",
+            "XLY.close",
+            "XLP.close",
+            "HG.close",
+            "GC.close",
+            "OIL.BRENT.SPOT"
+          ]
+        },
+        "interpretation": "Fixed volatility ratio bands below 0.8, between 0.8 and 1.2, above 1.2; descriptive only.",
+        "missingness": "No interpolation or carry into explicitly missing transformed observations. Normal source-calendar as-of alignment retains the last known observation with original max-stale policy; this is not a new daily zero return. If an expected XNYS date lies strictly between the native pair, mark the change missing and save the reason. Actual non-XNYS source observations are permitted when available. This is a conservative calendar approximation, not proof of each source's full native calendar.",
+        "outputs": "Separate simple notebook 07_hmm_minimal_inputs_volatility.ipynb; unique frozen experiment directory with artifacts and source identities. Earlier notebooks and results retained.",
+        "quality_decisions": "Reuse original accepted source/finality versions; missing and invalid values stay missing, suspect observations retained and counted. Revised history, reconstructed availability, missing raw archives and conservative holiday gaps remain disclosed. No gap-screen approval claim.",
+        "schema_version": 1,
+        "source_experiment": "research/hmm_market_timing/experiments/20261204T105839062209Z",
+        "source_refresh": "none",
+        "state_risk": "Original training-only mature-future-variance mapping, fixed shrinkage 21, forecast posterior dot state-risk values. No supervised regression.",
+        "status": "frozen_before_outcomes",
+        "study_id": "hmm_3state_minimal_inputs_vs_persistence_v1",
+        "target_and_baseline": "Exact shared prepare_risk_inputs from the preceding three-state study; target is next 21 SPX returns, baseline is last 21 returns' variance. No other model comparator.",
+        "training": "At least 1260 complete input rows; do not score before 2016-04-13. Scale only complete training rows. Fit gaps as separate sequences and filter incomplete rows without emissions. Failed refit blocks remain unavailable.",
+        "transformation": "Reconstruct source history at each usable timestamp. Changes use the two latest native observation dates known then; use log(current/previous) or 100*(current-previous). VIX stays in index points. No ratios, rolling means, rolling z-scores or volatility features."
+      },
+      "first_evaluation": "2016-04-13",
+      "inputs": [
+        [
+          "spx_return",
+          "SPX.close",
+          "log_return"
+        ],
+        [
+          "nasdaq_return",
+          "IXIC.close",
+          "log_return"
+        ],
+        [
+          "xly_return",
+          "XLY.close",
+          "log_return"
+        ],
+        [
+          "xlp_return",
+          "XLP.close",
+          "log_return"
+        ],
+        [
+          "copper_return",
+          "HG.close",
+          "log_return"
+        ],
+        [
+          "gold_return",
+          "GC.close",
+          "log_return"
+        ],
+        [
+          "brent_return",
+          "OIL.BRENT.SPOT",
+          "log_return"
+        ],
+        [
+          "vix_level",
+          "VIX.close",
+          "level"
+        ],
+        [
+          "yield10_change_bp",
+          "US.TREASURY.CMT.10Y",
+          "difference_bp"
+        ],
+        [
+          "breakeven5_change_bp",
+          "US.BREAKEVEN.5Y",
+          "difference_bp"
+        ],
+        [
+          "credit_change_bp",
+          "US.CREDIT.BAA10Y.SPREAD",
+          "difference_bp"
+        ]
+      ],
+      "model": {
+        "allocation": "not_tested",
+        "availability": "original_release_floors_after_close",
+        "carry_limit": 1,
+        "covariance_type": "diag",
+        "end": "2026-12-03",
+        "feature_order": [
+          "spx_return",
+          "nasdaq_return",
+          "xly_return",
+          "xlp_return",
+          "copper_return",
+          "gold_return",
+          "brent_return",
+          "vix_level",
+          "yield10_change_bp",
+          "breakeven5_change_bp",
+          "credit_change_bp"
+        ],
+        "horizons": [
+          21
+        ],
+        "input_variant": "minimal_native_movements",
+        "labels": [
+          "GOLDILOCKS",
+          "OVERHEATING",
+          "STAGFLATION",
+          "EARLY_RECESSION",
+          "LATE_RECESSION"
+        ],
+        "min_covar": 0.01,
+        "min_train": 1260,
+        "n_iter": 300,
+        "refit_sessions": 63,
+        "seeds": [
+          7,
+          19,
+          43
+        ],
+        "start": "2000-01-01",
+        "states": 3,
+        "tol": 0.01
+      },
+      "protocol": {
+        "asset_search": {
+          "data_catalog_snapshot": "data_catalog.csv",
+          "finding": "Reuse target, forecast/calibration loop and bootstrap from the three-state study. No existing causal minimal-return event transformation found; add one shared input component. No comparison with the previous feature-based HMM.",
+          "paths_checked": [
+            "research/components.yaml",
+            "src/research_library/hmm.py",
+            "src/research_library/risk_validation.py",
+            "src/research_library/validation.py",
+            "research/hmm_market_timing/run.py",
+            "config/catalog.yaml",
+            "config/providers.yaml"
+          ],
+          "studies_checked": [
+            "research/studies.yaml",
+            "research/hmm_market_timing/risk_filter_validation/README.md",
+            "research/hmm_market_timing/risk_filter_validation/experiments/20261204T160310832313Z/RESULTS.md",
+            "research/hmm_market_timing/DIAGNOSTIC_RESULTS.md",
+            "research/releases/market_regime",
+            "research/hmm_market_timing/three_state_volatility/experiments/20261204T234239795464Z/RESULTS.md"
+          ]
+        },
+        "clock_and_targets": {
+          "availability": "Features must have usable timestamps strictly before the decision; preserve source release floors. After-close does not imply all same-day macro/market feature updates are available.",
+          "baseline_forecast": "Future variance equals current variance. Both forecasts scored on exactly the same valid origins.",
+          "current_variance": "(252/21)*sum of r_j squared for j=t-20,...,t; requires 22 actual closes, ending at close t.",
+          "daily_return": "r_j = log(close_j / close_(j-1)).",
+          "decision": "Just after XNYS close t, after the close is observable and its bar finality is accepted. Freeze the exact timestamp/finality convention in the execution addendum before numerical execution.",
+          "displayed_volatility": "Square root of the corresponding variance; annualized percent.",
+          "future_variance_label": "(252/21)*sum of r_j squared for j=t+1,...,t+21; requires 22 actual closes, starting at close t.",
+          "training_target_maturity": "Every target window and its source availability/finality must end before the refit decision; exclude incomplete recent windows."
+        },
+        "components": [
+          {
+            "name": "causal_hmm_filter",
+            "parameters": {},
+            "version": "1.0.0"
+          },
+          {
+            "name": "canonical_risk_states",
+            "parameters": {
+              "shrinkage": 21
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "forward_risk_targets",
+            "parameters": {
+              "horizon": 21
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "paired_block_mean",
+            "parameters": {
+              "block_length": 63,
+              "draws": 6000,
+              "seed": 20261204
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "minimal_market_events",
+            "parameters": {},
+            "version": "1.0.0"
+          }
+        ],
+        "data_requirements": "data_requirements.yaml",
+        "evaluation_start": "2016-04-13, after at least 1260 complete training rows; refit every 63 XNYS rows. Same retained forecast calendar, not an earlier start selected using results.",
+        "falsification_criteria": "The primary one-sided 95 percent upper confidence bound on mean HMM-minus-persistence QLIKE is not below zero; unavailable or unstable fits restrict interpretation. Failure to reject does not establish equality.",
+        "fitted_artifact_policy": "Separate refit NPZ/JSON: three-state parameters, scaler, eleven-column order, original likelihood seed diagnostics, training hash, mature calibration windows and state-risk estimates.",
+        "fitted_models": [],
+        "gap_assessment": "gap_assessment.json",
+        "gap_decisions": [
+          "No new collection. Reuse exact original retained source versions after hash verification, preserving warm-up, finality, exclusions, reconstructed-availability and missing-archive limitations.",
+          "Local catalog and gap screens do not establish calendar completeness or PIT validity. Resolve study-window acceptance in an execution addendum before outcomes.",
+          "After-close alignment is an explicit change from the completed before-open study; reuse shared feature events but re-align to the declared decision clock, not silently relabel old forecast timestamps.",
+          "Read-only catalog and gap assessment before running; no new collection.",
+          "Keep source release floors and age policies. Conservative expected-date gap screening uses XNYS union actual source dates; intervals spanning an unobserved expected date produce NaN rather than multi-day movements mislabeled daily.",
+          "Source holiday gaps may exclude otherwise valid changes; retain these exclusions and dates. No source-calendar completion claim."
+        ],
+        "hypothesis": "The HMM-based forecast has lower expected out-of-sample QLIKE than volatility persistence.",
+        "input_transformations": {
+          "difference_bp": [
+            "US.TREASURY.CMT.10Y",
+            "US.BREAKEVEN.5Y",
+            "US.CREDIT.BAA10Y.SPREAD"
+          ],
+          "level": [
+            "VIX.close"
+          ],
+          "log_return": [
+            "SPX.close",
+            "IXIC.close",
+            "XLY.close",
+            "XLP.close",
+            "HG.close",
+            "GC.close",
+            "OIL.BRENT.SPOT"
+          ]
+        },
+        "interpretation_labels": {
+          "broadly_stable": "0.80 <= ratio <= 1.20",
+          "change_ratio": "Future realized volatility divided by current realized volatility; predicted ratio uses forecast volatility.",
+          "decrease": "ratio < 0.80",
+          "increase": "ratio > 1.20",
+          "rationale": "Fixed +/-20 percent relative-volatility band is an interpretable exploratory convention, not an optimized or economically validated trading threshold.",
+          "status": "Secondary descriptive only, not an additional primary significance test."
+        },
+        "methodology": {
+          "availability_and_survivorship": "Exact retained historical source versions and their limitations; after-close availability audited explicitly before execution.",
+          "benchmarks": [
+            "current_21_day_variance_persistence"
+          ],
+          "execution_and_costs": "Forecast study only. No trades, options, costs or portfolio claims.",
+          "exploratory_vs_confirmatory": "Separate design-only study. Earlier five-state findings remain unchanged; no three-state results or significance claims yet.",
+          "primary_outcomes": [
+            "mean_QLIKE_difference_vs_persistence",
+            "one_sided_95_percent_upper_bound"
+          ],
+          "universe": "SPX outcome; existing eleven source series, minimally transformed.",
+          "validation_and_robustness": [
+            "Freeze code, exact date ranges, source identities, decision timestamp and dependencies in an execution addendum before outcomes. Refit three states rather than reuse five-state posteriors.",
+            "Verify state-permutation invariance, target maturity, forecast-prefix invariance, original feature order, bar finality, missing-window exclusions and matched scoring dates.",
+            "Report sample size, year and crisis concentration, convergence and training occupancy; no horizon, seed, loss or threshold selection using outcomes.",
+            "Historical data have already been examined in earlier research; this is exploratory walk-forward OOS, not an untouched confirmatory sample."
+          ]
+        },
+        "model": {
+          "covariance_type": "diag",
+          "features": [
+            "spx_return",
+            "nasdaq_return",
+            "xly_return",
+            "xlp_return",
+            "copper_return",
+            "gold_return",
+            "brent_return",
+            "vix_level",
+            "yield10_change_bp",
+            "breakeven5_change_bp",
+            "credit_change_bp"
+          ],
+          "fitting": {
+            "initial_complete_rows": 1260,
+            "max_iterations": 300,
+            "min_covar": 0.01,
+            "refit_sessions": 63,
+            "tolerance": 0.01,
+            "window": "expanding"
+          },
+          "forecast": "Probability-weighted state-specific subsequent variance; no additional supervised regression.",
+          "inference": "Causal filtered probabilities only; no full-sample smoothing.",
+          "latent_states": 3,
+          "preprocessing": "Native adjacent-observation log returns for seven positive price series; VIX level; 100 times changes in three percent-valued yield/spread series. Training-only scaler. No rolling smoothing, ratios, rolling z-scores, interpolation or filling of missing return/change events.",
+          "seeds": [
+            7,
+            19,
+            43
+          ],
+          "selection": "Best actually converged finite training log likelihood, never test loss.",
+          "state_meaning": "Unsupervised feature-pattern states. They are NOT the increase/stable/decrease outcome labels.",
+          "state_ordering": "Optional low/medium/high future-risk interpretation uses training-only risk estimates with deterministic emission ties; numeric IDs have no persistent meaning.",
+          "state_risk_estimation": "For each state k, estimate (sum_i q_ik*y_i + 21*training_mean_y)/(sum_i q_ik + 21), using only complete mature training targets and current-fit causal posteriors. Forecast variance is sum_k q_today_k*state_risk_k. This is permutation invariant."
+        },
+        "primary_test": {
+          "H0": "Expected d_t >= 0; HMM does not improve average forecasting loss.",
+          "H1": "Expected d_t < 0; HMM improves average forecasting loss.",
+          "block_sensitivities": [
+            21,
+            126
+          ],
+          "centered_null_bootstrap": "Center each resampled mean by subtracting the observed sample mean. Approximate p = (1 + count(centered_bootstrap_mean <= observed_mean))/(6001).",
+          "difference": "d_t = QLIKE_HMM_t - QLIKE_persistence_t.",
+          "draws": 6000,
+          "inference_limits": "Overlapping targets and few crises reduce effective information; bootstrap conditions on fitted forecasts and assumes adequate block dependence approximation, not full refitting/model-selection uncertainty.",
+          "loss": "QLIKE(y,v) = y/v - log(y/v) - 1; y is actual future variance, v is forecast variance.",
+          "method": "Paired circular moving-block bootstrap of the full-calendar daily loss-difference series, retaining unavailable rows as NaN.",
+          "numerical_floor": "1.0e-12 annualized variance; log every application.",
+          "primary_block_length": 63,
+          "primary_upper_bound": "Basic one-sided 95 percent upper bound = observed_mean - percentile_5(centered_bootstrap_means).",
+          "random_seed": 20261204,
+          "robustness_rule": "Report both block sensitivities without choosing the most favorable p-value; materially conflicting inference weakens the claim.",
+          "sidedness": "one_sided_lower_tail",
+          "significance_level": 0.05,
+          "success_rule": "Observed mean difference is negative and the one-sided upper bound is strictly below zero. Report approximate centered-bootstrap p-value alongside; no exact finite-sample test claim."
+        },
+        "promotion_criteria": "docs/REUSE_FIRST_RESEARCH.md",
+        "reproduction_command": "PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.minimal_input_volatility.run",
+        "research_question": "Does a three-state HMM of minimally transformed market observations forecast next-month SPX variance better than current-variance persistence?",
+        "reuse": {
+          "added": [
+            "minimal_market_events@1.0.0"
+          ],
+          "extended": [
+            "Backward-compatible optional fit_config and first_evaluation arguments in the existing forecast loop; defaults retain original behavior.",
+            "Extract original price/target preparation into reusable prepare_risk_inputs without numerical changes."
+          ],
+          "new_implementation_rationale": "Missing shared transformation of original released observations into causal native daily returns/basis-point changes with gap evidence and revision handling.",
+          "reused": [
+            "causal_hmm_filter@1.0.0",
+            "bounded_feature_carry@1.0.0",
+            "canonical_risk_states@1.0.0",
+            "forward_risk_targets@1.0.0",
+            "forecast_losses@1.0.0",
+            "paired_block_mean@1.0.0",
+            "research.hmm_market_timing.run._fit",
+            "signal_backtest.provenance.FrozenRun",
+            "research.hmm_market_timing.three_state_volatility.run.forecast",
+            "research.hmm_market_timing.three_state_volatility.run.significance"
+          ]
+        },
+        "schema_version": 1,
+        "stage": "exploratory_plan_before_execution",
+        "study_id": "hmm_3state_minimal_inputs_vs_persistence_v1",
+        "time_horizon": "Only 21 XNYS trading sessions ahead."
+      },
+      "source_sha256": {
+        "research/components.yaml": "5863229f0474cf5a182fea7c6cbc87da7de858a8a3c13d1b534ca620b582d70d",
+        "research/hmm_market_timing/diagnostics.py": "d3b83dc97664a52ef6c46c0257aba797957cb5c27bf9d9de9b94d8a7baf3a231",
+        "research/hmm_market_timing/minimal_input_volatility/data_catalog.csv": "7c0fe4b2ddc8d356407ac333f06c8e5b3ea778196b376a984ff2719e078a494c",
+        "research/hmm_market_timing/minimal_input_volatility/data_requirements.yaml": "7183939b4eef14b400bf27853e7676deeee6625a12d958dd095d992fc340d86d",
+        "research/hmm_market_timing/minimal_input_volatility/execution_plan.yaml": "6c3252ad6f9aa4e699e287c607707c7fbddba1e96e736066170a3f89c6cd8ddb",
+        "research/hmm_market_timing/minimal_input_volatility/gap_assessment.json": "40e6b851532f42068aee04f9a23fd3ae91aa31cc89aa9f7c6aadc9319277f4b2",
+        "research/hmm_market_timing/minimal_input_volatility/run.py": "9187281222f9971e38f0225df8d158dd2888314e95e45ba860bf77d5ea64316c",
+        "research/hmm_market_timing/minimal_input_volatility/study_plan.yaml": "94f20857f0e2ff4d5ab8b49976a21c7fa30c36999f6a5fefdddea443fc3c45b7",
+        "research/hmm_market_timing/risk_filter_validation/run.py": "9c1824173fd97a5f814cceb5676cab7b8c9251d58a3d8f7e6c6077aba81168c1",
+        "research/hmm_market_timing/run.py": "967bc6e5d3e511df44b718d27d950d0fad8a93ea01a104e4888c5c0d62348a67",
+        "research/hmm_market_timing/three_state_volatility/run.py": "8b117d5d89fdac2200359779d6903c99b34fad6f39c18db184d582c857121c12",
+        "research/market_regime/data.py": "6b9239b8f1b44e7222c842164e915222f8312e62db51b32e2c1041a88f78c976",
+        "src/research_library/__init__.py": "2b24c2461949007f1ca7b32d9aa7f3ebd0eac2d9507bc8bdfe161ab501a1164d",
+        "src/research_library/hmm.py": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+        "src/research_library/market_inputs.py": "871c1a2381d134d35adc62b1b37d05e08b61d19ff3129cab09d0671f8f277acb",
+        "src/research_library/risk_validation.py": "01d0dd159c33da9f4fceb07975339b3fe60e92b80e35bc97060df71e99f0de25",
+        "src/research_library/validation.py": "d1716ba859bad95618b4b493df0efb3c4d146fe2673a6613963dffd947afe5e3",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "tests/test_minimal_market_inputs.py": "a2fa0e48e2afbbfaf5cb875193c39fe3cc5a9e92748bf10a82db76c98429612b"
+      },
+      "study_id": "hmm_3state_minimal_inputs_vs_persistence_v1"
+    },
+    "frozen_at": "2026-12-04T23:55:32.961580+00:00",
+    "inputs": {
+      "calendar": "dcfa71fc687ed413339c32e5d78129c4ab03750379a697a6c60f7e73fa65a1ca",
+      "features": "8085ab8805ded16141ef7b669e4bc9e4cd628aabf7631e417bbd2a5a3b638e92",
+      "original_manifest": "4f94551c7898cf5f2a198597a17474611c33829523fdd14d629939c06293cc2b",
+      "versions": "11fa5fb5c485dd0457dda014aa666847a3ef940b777844bd97571bb98389f847"
+    }
+  }
+}

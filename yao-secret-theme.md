@@ -1,7 +1,14 @@
-# Yao's Secret — Theme Note
+# CiCi's Secret / 七七的秘密 — Theme Note
 
 One visual system for reports, the website, Substack and video.
-Version 1.0 · November 2026
+Version 1.1 · December 2026
+
+**Naming update (4 December 2026):** Use **CiCi's Secret** in English and
+**七七的秘密** in Chinese for new work. This supersedes the former Yao's Secret
+name only; palette, typography and layout remain unchanged. The legacy filename
+`yao-secret-theme.md` is retained for compatibility. Never rebrand sealed or
+hash-pinned historical reports. New English PDFs use `cici_a4_report@1.0.0`,
+a branding wrapper around the existing `yao_a4_report@1.0.0` layout.
 
 ---
 
@@ -235,9 +242,9 @@ Substack only allows a preset choice of fonts and one accent colour, so match ra
 
 ```python
 # matplotlib / plotly
-YS_SERIES = ["#2A6FB0", "#D59A3F", "#008672", "#E38DA6", "#6A5BB5", "#5FB6E8"]
-YS_INK, YS_SLATE, YS_PAPER, YS_LINEN = "#14263D", "#5B6B7D", "#FAF8F4", "#E6E2DA"
-YS_GAIN, YS_LOSS = "#008672", "#C4686B"
+CS_SERIES = ["#2A6FB0", "#D59A3F", "#008672", "#E38DA6", "#6A5BB5", "#5FB6E8"]
+CS_INK, CS_SLATE, CS_PAPER, CS_LINEN = "#14263D", "#5B6B7D", "#FAF8F4", "#E6E2DA"
+CS_GAIN, CS_LOSS = "#008672", "#C4686B"
 ```
 
 ---
