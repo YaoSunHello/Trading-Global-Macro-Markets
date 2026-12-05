@@ -1,0 +1,20 @@
+schema_version: 1
+study_id: hmm_3state_minimal_inputs_vs_persistence_v1
+status: frozen_before_outcomes
+source_experiment: research/hmm_market_timing/experiments/20261204T105839062209Z
+source_refresh: none
+inputs:
+  log_return: [SPX.close, IXIC.close, XLY.close, XLP.close, HG.close, GC.close, OIL.BRENT.SPOT]
+  level: [VIX.close]
+  difference_bp: [US.TREASURY.CMT.10Y, US.BREAKEVEN.5Y, US.CREDIT.BAA10Y.SPREAD]
+transformation: Reconstruct source history at each usable timestamp. Changes use the two latest native observation dates known then; use log(current/previous) or 100*(current-previous). VIX stays in index points. No ratios, rolling means, rolling z-scores or volatility features.
+missingness: No interpolation or carry into explicitly missing transformed observations. Normal source-calendar as-of alignment retains the last known observation with original max-stale policy; this is not a new daily zero return. If an expected XNYS date lies strictly between the native pair, mark the change missing and save the reason. Actual non-XNYS source observations are permitted when available. This is a conservative calendar approximation, not proof of each source's full native calendar.
+clock: XNYS close plus one minute, original usable_ts release floors, strict past-only as-of alignment.
+quality_decisions: Reuse original accepted source/finality versions; missing and invalid values stay missing, suspect observations retained and counted. Revised history, reconstructed availability, missing raw archives and conservative holiday gaps remain disclosed. No gap-screen approval claim.
+target_and_baseline: Exact shared prepare_risk_inputs from the preceding three-state study; target is next 21 SPX returns, baseline is last 21 returns' variance. No other model comparator.
+fit: Three-state diagonal Gaussian, seeds [7,19,43], 300 iterations, tolerance 0.01, min_covar 0.01, best actually converged training likelihood; expanding history, refit every 63 sessions.
+training: At least 1260 complete input rows; do not score before 2016-04-13. Scale only complete training rows. Fit gaps as separate sequences and filter incomplete rows without emissions. Failed refit blocks remain unavailable.
+state_risk: Original training-only mature-future-variance mapping, fixed shrinkage 21, forecast posterior dot state-risk values. No supervised regression.
+inference: Original one-sided mean QLIKE loss-difference test against persistence, 6000 paired block draws, primary 63 sessions, sensitivities 21 and 126, alpha 0.05.
+interpretation: Fixed volatility ratio bands below 0.8, between 0.8 and 1.2, above 1.2; descriptive only.
+outputs: Separate simple notebook 07_hmm_minimal_inputs_volatility.ipynb; unique frozen experiment directory with artifacts and source identities. Earlier notebooks and results retained.

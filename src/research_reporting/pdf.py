@@ -148,3 +148,16 @@ class A4Report:
         document.save(str(path), garbage=4, deflate=True)
         document.close()
         return path
+
+
+class CiCiA4Report(A4Report):
+    """Preferred future brand; identical layout/fonts to legacy A4Report.
+
+    The original class retains its historical author metadata for reproducible
+    legacy callers. New reports select this explicit branding contract.
+    """
+
+    def __init__(self, font_directory, *, source, as_of, title, footer=None):
+        from . import BRAND_EN
+        super().__init__(font_directory, source=source, as_of=as_of, title=title, footer=footer)
+        self.canvas.setAuthor(BRAND_EN)

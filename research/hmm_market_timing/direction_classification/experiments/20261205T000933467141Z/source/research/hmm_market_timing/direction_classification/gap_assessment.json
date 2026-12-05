@@ -1,0 +1,266 @@
+{
+  "study_id": "hmm_3state_volatility_direction_v1",
+  "generated_at": "2026-12-05T00:06:58.228696+00:00",
+  "scope": "latest stored coverage screen only; not calendar completeness, PIT replay, or research approval",
+  "quality_scope": "quality/gap flags cover all stored history and require study-window review",
+  "requirements_sha256": "18452f52bd46b86f979ca15d844f8491175ff5d335871f35cf4fb7378718bce7",
+  "items": [
+    {
+      "requirement": {
+        "series_id": "SPX.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1970-01-02",
+        "last_date": "2026-12-01",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series SPX.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "IXIC.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1971-02-05",
+        "last_date": "2026-12-01",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series IXIC.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "XLY.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1998-12-22",
+        "last_date": "2026-12-01",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series XLY.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "XLP.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1998-12-22",
+        "last_date": "2026-12-01",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series XLP.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "HG.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "needs_history",
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "2000-08-30",
+        "last_date": "2026-12-02",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series HG.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "GC.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "needs_history",
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "2000-08-30",
+        "last_date": "2026-12-02",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series GC.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "VIX.close",
+        "provider": "yahoo",
+        "field": "close",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1990-01-02",
+        "last_date": "2026-12-02",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series VIX.close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "US.TREASURY.CMT.10Y",
+        "provider": "fred",
+        "field": "value",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1962-01-02",
+        "last_date": "2026-11-30",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider fred --series US.TREASURY.CMT.10Y"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "US.BREAKEVEN.5Y",
+        "provider": "fred",
+        "field": "value",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "needs_history",
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "2003-01-02",
+        "last_date": "2026-11-30",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider fred --series US.BREAKEVEN.5Y"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "US.CREDIT.BAA10Y.SPREAD",
+        "provider": "fred",
+        "field": "value",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 3,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "needs_update",
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1986-01-02",
+        "last_date": "2026-11-27",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider fred --series US.CREDIT.BAA10Y.SPREAD"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "OIL.BRENT.SPOT",
+        "provider": "fred",
+        "field": "value",
+        "start": "2000-01-01",
+        "end": "2026-12-03",
+        "require_pit": false,
+        "end_tolerance_days": 10,
+        "purpose": "Reuse frozen source history and original feature warm-up (at least 703 native observations); evaluate future risk with actual native observations, never filled target returns."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1987-05-20",
+        "last_date": "2026-11-24",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider fred --series OIL.BRENT.SPOT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+study_id: hmm_market_timing_v1
+availability_policy: Reuse detector v1.2/S1 source clocks; reconstructed Yahoo history
+  is not historical PIT.
+data:
+- series_id: SPX.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: IXIC.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: XLY.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: XLP.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: HG.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: GC.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: VIX.close
+  provider: yahoo
+  field: close
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: US.TREASURY.CMT.10Y
+  provider: fred
+  field: value
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: US.BREAKEVEN.5Y
+  provider: fred
+  field: value
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: US.CREDIT.BAA10Y.SPREAD
+  provider: fred
+  field: value
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 3
+  purpose: Original detector feature; includes >=703 native-observation warm-up.
+- series_id: OIL.BRENT.SPOT
+  provider: fred
+  field: value
+  start: '2000-01-01'
+  end: '2026-12-03'
+  require_pit: false
+  end_tolerance_days: 10
+  purpose: Original detector feature; includes >=703 native-observation warm-up.

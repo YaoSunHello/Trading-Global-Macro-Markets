@@ -1,0 +1,203 @@
+{
+  "sha256": "9f32211fa9fcdbe17e2ddc7d698166a7bf09cd3b7f4e79c3afa2f4ed665dc2d4",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": true,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "dependencies": {
+        "hmmlearn": "0.3.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "plan": {
+        "asset_search": {
+          "component_registry_queries": [
+            "bootstrap",
+            "Sharpe",
+            "Sortino",
+            "turning points",
+            "HMM fitting"
+          ],
+          "data_catalog_snapshot": "diagnostic_data_catalog.csv",
+          "finding": "Reuse saved HMM fits/probabilities, v2 observed returns/cash and frozen regime sleeves; reuse original _fit and shared forward filter for a small fixed model grid. Existing bootstrap supports means/Sharpe-specific cells, not paired Sharpe/Sortino; no reusable retrospective turning-point detector found.",
+          "paths_checked": [
+            "src/research_library/validation.py",
+            "src/research_library/portfolio.py",
+            "research/hmm_market_timing/run.py",
+            "research/hmm_market_timing/portfolio_v2.py",
+            "research/market_regime/analysis.py",
+            "tests"
+          ],
+          "studies_checked": [
+            "research/studies.yaml",
+            "research/hmm_market_timing/V2_NATIVE_RESULTS.md",
+            "research/hmm_market_timing/v2_validation.json",
+            "research/hmm_market_timing/HORIZON_COMPARISON.md",
+            "research/releases/market_regime"
+          ]
+        },
+        "components": [
+          {
+            "name": "paired_ratio_bootstrap",
+            "parameters": {
+              "block_length": 63,
+              "confidence": 0.95,
+              "draws": 6000,
+              "seed": 20261204
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "retrospective_turning_points",
+            "parameters": {
+              "reversal": 0.1
+            },
+            "version": "1.0.0"
+          }
+        ],
+        "data_requirements": "v2_data_requirements.yaml",
+        "falsification_criteria": "Paired intervals include zero or favor frequency baseline; edge reverses across windows/states; unmatched/leading or already-defensive states contradict a simple latency story.",
+        "fitted_artifact_policy": "Separate variant/refit parameters and metadata, with training dates, preprocessing scopes, feature order, seeds and hashes, retained in each new experiment.",
+        "fitted_models": [],
+        "gap_assessment": "diagnostic_gap_assessment.json",
+        "gap_decisions": [
+          "Exact existing frozen features, labels, 35 ETFs, v2 native-currency return approximation and shared dates; no collection, FX conversion or new ETF list.",
+          "Missing original Yahoo archives, observed-price gaps and earlier adjustment concerns persist."
+        ],
+        "hypothesis": "HMM forecasts improve matched Sharpe and Sortino versus historical frequencies, without sign reversals across predeclared model variants. Timing diagnostics may identify delayed reactions but cannot causally explain all foregone CAGR.",
+        "methodology": {
+          "availability_and_survivorship": "All prior caveats; every scaler, model, economic-label map and fitted artifact remains training-only. Retrospective turning points never enter trading inputs.",
+          "benchmarks": [
+            {
+              "static_initial_frequencies": "Freeze five label probabilities from first v1 training window, Laplace smoothing as originally implemented; do not use full-sample frequencies. Reuse identical evolving training-only sleeve weights."
+            },
+            {
+              "expanding_training_frequencies": "Supplementary v1 base probabilities updated each training refit, never future labels."
+            }
+          ],
+          "execution_and_costs": "Exact frozen v2 50/50 core/sleeve, 21-observation formation, 4pp band, next-valuation-close fills and 10bps per traded dollar. Primary volatility cap 10%; no-cap counterpart is diagnostic. Hold all controls fixed when replacing probability vectors.",
+          "exploratory_vs_confirmatory": "Historical results, horizon choice and ETF universe already inspected. Bootstrap conditions on realized strategies and does not include full re-estimation/model-selection uncertainty. Native-currency comparison is not actual base-currency unhedged account performance; risk-adjusted differences are not automatically alpha.",
+          "primary_outcomes": [
+            "paired_Sharpe_difference",
+            "paired_Sortino_difference"
+          ],
+          "transition_timing": {
+            "argmax_matching": "Separate nearest named-category change within +/-63 sessions, one-to-one; descriptive only, as not every category change is directional or defensive.",
+            "defensive_labels": [
+              "STAGFLATION",
+              "EARLY_RECESSION",
+              "LATE_RECESSION"
+            ],
+            "defensive_signal": "Combined probability >=0.5; five-consecutive-XNYS-observation persistence with no backdating. Rule-model defensive categories are a comparator.",
+            "forecast_shifts": "Before-open one-month forecast economic argmax category changes and defensive-probability crossings. Never compare raw numerical state IDs across refits.",
+            "formation_delay": "Report forecast transition to next allowed portfolio formation and actual next-valuation fill; distinguish model lag from monthly trading cadence.",
+            "gap_attribution": "Exact observed uncapped HMM versus SPY CAGR gap; additive log-return differences on SPY up/down days and first 63-session post-trough/post-peak windows. This is retrospective contribution accounting, NOT causal attribution of the CAGR gap to latency.",
+            "matching": "At each peak seek defensive entry, at trough seek risk-on entry. If already in the desired state, use latest entry within preceding 63 sessions; otherwise first subsequent entry within 63 sessions. Match each event once; report unmatched and already-desired counts, signed mean/median lag and range.",
+            "price": "Frozen SPY adjusted level; dates on original XNYS calendar.",
+            "turning_points": "Retrospective alternating 10% reversal pivots; 20% reversal sensitivity. Save pivot date AND later confirmation date; omit unconfirmed last extrema. Not a tradable signal."
+          },
+          "universe": "Original v2 native-currency approximation with all FX omitted, common cash proxy and fixed asynchronous valuation-fill limitations.",
+          "validation_and_robustness": [
+            "Replay original v2 capped and uncapped HMM equity curves to numerical tolerance before accepting comparisons.",
+            "Paired circular moving-block bootstrap of daily cash-excess return series, preserving XNYS calendar gaps and pairing models. Primary block 63 trading rows, 6000 draws, seed 20261204; block sensitivities 21 and 126.",
+            "Sharpe is mean excess return / sample standard deviation * sqrt(252). Sortino uses sqrt(mean(min(excess,0)^2)) over ALL valid observations, minimum acceptable return equals cash.",
+            "Report 95% percentile intervals and 97.5% Bonferroni intervals for the two primary capped HMM-versus-static ratio differences. Supplementary comparisons are exploratory. If p-values are provided they are approximate centered-bootstrap tail measures, not an exact studentized Ledoit-Wolf test.",
+            "Fixed grid of latent states [2,3] crossed with trailing windows [756,2520] XNYS rows; existing five-state expanding fit is the reference, not re-tuned. All forecasts remain one-month ahead. Same original refit dates and portfolio schedule.",
+            "Grid uses seeds [7,19,43], diagonal covariance, tolerance 0.01, min_covar 0.01, max_iterations 1000 fixed before outcomes; choose finite actually converged training likelihood with original _fit. Fail visibly if none converge; no performance-selected fallback.",
+            "Training windows retain missing rows and sequence lengths. Early ten-year windows have fewer than ten usable years because common features begin in 2011. Report full-sample results and a secondary subperiod starting once every ten-year refit has a complete nominal window after feature inception. Do not label early partial history as ten usable years.",
+            "Keep original expanding training-only ETF sleeve ranks unchanged across HMM variants to isolate forecast-parameter sensitivity. Only HMM scaler, emissions, transition matrix and soft economic map use rolling windows.",
+            "Preserve separate fitted NPZ files, training hash/dates/usable rows, scaler, feature order, seeds, diagnostics, forecast intervals and map for every new variant/refit.",
+            "Sensitivity family reports Bonferroni 99.5% intervals for five HMM specifications times two ratio measures versus the same matched static baseline; do not choose a winner for deployment."
+          ]
+        },
+        "paper_references": [
+          {
+            "claim": "Sharpe-difference inference must account for dependent/non-normal returns; the paper's specific method is studentized. This study uses a separately named paired circular block bootstrap, NOT an implementation of the exact Ledoit-Wolf test.",
+            "url": "https://www.ledoit.net/jef2008_abstract.htm"
+          }
+        ],
+        "promotion_criteria": "docs/REUSE_FIRST_RESEARCH.md",
+        "reproduction_command": "PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.diagnostics",
+        "research_question": "Do HMM probabilities improve risk-adjusted portfolio performance over matched historical-frequency probabilities, do economic-state shifts lag market turning points, and is any edge sensitive to model window/state count?",
+        "reuse": {
+          "added": [
+            "paired_ratio_bootstrap@1.0.0",
+            "retrospective_turning_points@1.0.0"
+          ],
+          "extended": [
+            "Internal circular-block index generator factored from paired_block_mean without changing that public numerical contract"
+          ],
+          "new_implementation_rationale": "New statistics/turning-point contracts are not covered by existing registered modules; no duplicate HMM, execution or sleeve-ranking engine.",
+          "reused": [
+            "causal_hmm_filter@1.0.0",
+            "native_index_portfolio@1.0.0",
+            "training_regime_sleeves@1.0.0 through saved v2 weights",
+            "research.hmm_market_timing.run._fit",
+            "research_library.hmm.forecast_probabilities",
+            "signal_backtest.provenance.FrozenRun",
+            "research_reporting"
+          ]
+        },
+        "schema_version": 1,
+        "stage": "exploratory_paired_timing_sensitivity",
+        "study_id": "hmm_portfolio_diagnostics_v1",
+        "time_horizon": "Fixed one-month category forecast, unchanged quarterly refit schedule and monthly portfolio formation.",
+        "timing_boundary_review": {
+          "policy": "Initialize reversal pivots on the full retained pre-2016 SPY history, then restrict pivot dates to the OOS window. Retain explicit right-censor flags and follow-up counts. Retain the earlier run unchanged.",
+          "probability_filter_disclosure": "The five-observation persistence rule is only a timing diagnostic and is absent from the actual probability-blended portfolio. Also report raw 0.5 crossings to separate confirmation delay from forecast response. All price reversal/matching thresholds and all fit/portfolio parameters stay fixed.",
+          "reason": "An initial audit using only the OOS price segment can create a start-boundary pivot; recent events also have fewer than 63 follow-up sessions. These are measurement corrections, not trading/model retuning."
+        }
+      },
+      "source_sha256": {
+        "research/components.yaml": "2a18ef1c4b7ff8600d5fb85332a8db2ac54a95632d9b839f504f5c66a6869a21",
+        "research/hmm_market_timing/diagnostic_data_catalog.csv": "4a7786666c3d9fd676a059bfa6a52df9ad9dfede6a3db40f3111333bb62036df",
+        "research/hmm_market_timing/diagnostic_gap_assessment.json": "6730d207d3929abf701c4314afd5e199fbc742a93109b51804e924b56b9495e9",
+        "research/hmm_market_timing/diagnostic_study_plan.yaml": "5f95cf724acdb7d477937732e043f6aed4fee682137b74e612752c292afdc522",
+        "research/hmm_market_timing/diagnostics.py": "d3b83dc97664a52ef6c46c0257aba797957cb5c27bf9d9de9b94d8a7baf3a231",
+        "research/hmm_market_timing/portfolio_v2.py": "8d8304a85de8720a00c170877965286d03bbb4c148c57c2bce9085d5a7e0e252",
+        "research/hmm_market_timing/run.py": "967bc6e5d3e511df44b718d27d950d0fad8a93ea01a104e4888c5c0d62348a67",
+        "src/research_library/__init__.py": "2b24c2461949007f1ca7b32d9aa7f3ebd0eac2d9507bc8bdfe161ab501a1164d",
+        "src/research_library/hmm.py": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+        "src/research_library/portfolio.py": "f3c7b5ccb17e964896970eee6acc8720615a627dee0b33152b7735dbf32e61b6",
+        "src/research_library/turning_points.py": "5c2021ba9be83907eb619fb23f89a86d8caaae7f52670ec57f369e3ec15f17ae",
+        "src/research_library/validation.py": "fabff77f8a89e8b313c8723d9a4133943d54387fffdda343560184fb5201df1c",
+        "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed"
+      }
+    },
+    "frozen_at": "2026-12-04T12:28:07.276423+00:00",
+    "inputs": {
+      "research/hmm_market_timing/experiments/20261204T105839062209Z": "4f94551c7898cf5f2a198597a17474611c33829523fdd14d629939c06293cc2b",
+      "research/hmm_market_timing/horizon_experiments/20261204T112019769699Z": "c400b0c5125a34deb50e7b1a1051085fdabc52e8f8eb5f131b64c39f5c53a420",
+      "research/hmm_market_timing/v2_experiments/20261204T120144593139Z": "695b3b14096c3ed109d1881a3535153fe7ff0a5dd0b1a7b3f8bebf8c24d2cffc"
+    }
+  }
+}

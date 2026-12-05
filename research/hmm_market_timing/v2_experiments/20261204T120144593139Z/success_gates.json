@@ -1,0 +1,20 @@
+{
+  "gates": {
+    "drawdown_reduction_at_least_20pct": true,
+    "underwater_fraction_reduction_at_least_20pct": false,
+    "cagr_beats_rule": false,
+    "sharpe_beats_rule": true,
+    "calmar_beats_rule": true,
+    "drawdown_lower_than_SPY_2020": true,
+    "return_advantage_vs_rule_excluding_2020": true,
+    "drawdown_lower_than_SPY_2022": true,
+    "return_advantage_vs_rule_excluding_2022": false
+  },
+  "all_passed": false,
+  "actual_unhedged_portfolio": false,
+  "evaluation_start": "2016-04-13",
+  "evaluation_end": "2026-11-24",
+  "evaluation_observations": 2668,
+  "native_currency_approximation": true,
+  "original_prior_top3_backtest_reproduced": false
+}

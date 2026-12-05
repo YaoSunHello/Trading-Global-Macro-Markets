@@ -13,7 +13,7 @@ and engineering work, not a live trading system.
 
 ## Reporting identity
 
-[Yao's Secret theme](yao-secret-theme.md) is the source of truth for the visual
+[CiCi's Secret / 七七的秘密 theme](yao-secret-theme.md) is the source of truth for the visual
 identity of **all new reports and report components**: warm Paper backgrounds,
 Ink text, restrained Sky accents, fixed chart colours, typography, and formats.
 Preserve this file and any supporting fonts, templates, and reusable styling
@@ -41,7 +41,9 @@ with chart_style():  # use require_fonts=True when final typography must be enfo
 analysis now have a separate A4 portrait presentation revision using embedded
 Inter, Cormorant Garamond and Antic, from the unchanged theme specification.
 See [the reports and offline reproduction command](docs/THEMED_MARKET_REPORTS.md).
-The shared PDF template is registered as `yao_a4_report@1.0.0`.
+New PDFs use `cici_a4_report@1.0.0`, the CiCi's Secret branding wrapper around
+the existing `yao_a4_report@1.0.0` layout. The legacy filename and historical
+outputs are preserved.
 
 **Still needed:** supply Noto Chinese fonts when generating Chinese reports,
 migrate other legacy HTML/PDF generators, and review integration

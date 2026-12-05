@@ -1,0 +1,13 @@
+threshold,stream,kind,pivots,matched,unmatched,already_in_desired_state,mean_signed_lag,median_signed_lag,minimum_lag,maximum_lag,late_events,leading_events
+0.1,hmm_defensive_probability,peak,8,5,3,2,14.2,14.0,9.0,19.0,5,0
+0.1,hmm_defensive_probability,trough,8,5,3,1,35.6,33.0,21.0,49.0,5,0
+0.1,hmm_named_category,peak,8,8,0,0,7.125,9.0,-1.0,14.0,7,1
+0.1,hmm_named_category,trough,8,8,0,0,6.75,10.0,-34.0,42.0,5,2
+0.1,rule_defensive_category,peak,8,6,2,3,16.0,13.5,-9.0,44.0,5,1
+0.1,rule_defensive_category,trough,8,5,3,1,16.4,15.0,8.0,29.0,5,0
+0.2,hmm_defensive_probability,peak,2,2,0,0,13.5,13.5,9.0,18.0,2,0
+0.2,hmm_defensive_probability,trough,3,2,1,0,41.0,41.0,33.0,49.0,2,0
+0.2,hmm_named_category,peak,2,2,0,0,8.0,8.0,2.0,14.0,2,0
+0.2,hmm_named_category,trough,3,3,0,0,-17.333333333333332,-18.0,-34.0,0.0,0,2
+0.2,rule_defensive_category,peak,2,2,0,1,-0.5,-0.5,-9.0,8.0,1,1
+0.2,rule_defensive_category,trough,3,2,1,0,18.0,18.0,15.0,21.0,2,0

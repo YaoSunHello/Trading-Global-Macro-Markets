@@ -1,0 +1,32 @@
+schema_version: 1
+study_id: hmm_input_risk_validation_v1
+protocol: study_plan.yaml
+stage: implementation_before_outcomes
+scope: Implement primary and secondary SPX risk scores, matched baselines, event timing, other-input descriptive risk separation and seed robustness. No portfolio allocation or new data collection.
+implementation_decisions:
+  - Reuse original 43 NPZ fits and verify their saved training hashes and feature order; replay probabilities against original saved forecasts before accepting the study.
+  - Baseline controls computed from SPX saved source events, with strict usable_ts < before-open decision_ts. No actual future close enters predictors.
+  - Final outcome availability is the maximum saved source usable_ts across every price in the forward window. Calibration requires this timestamp strictly before each refit.
+  - For each refit fit one variance model and two event models (high volatility and 10 percent drawdown), using mature complete targets; all methods score the exact same origins.
+  - Logistic solver lbfgs, max_iter 1000, C 1, no reweighting, seed 7; ridge solver svd, alpha 1. Constant event training targets produce a flagged constant-probability forecast.
+  - Probability warning thresholds use accumulated genuinely OOS earlier-refit scores with mature outcomes, minimum 126 prior origins. No threshold for first folds if unavailable; warning/event comparisons use common eligible dates and retain censor flags.
+  - No retrospective inner-fold predictions are manufactured from later fits. Available prior scheduled OOS folds supply chronological threshold calibration; unavailable early warnings remain explicit.
+  - Alarm-budget curves use fixed training score quantiles [0.5, 0.6, 0.7, 0.8, 0.9] and three-observation confirmation; never select the historically best quantile.
+  - Event thresholds freeze from first candidate crossing (before fifth-day confirmation) so a quarterly threshold change cannot redefine an in-progress event.
+  - Raw argmax state duration is reported only inside each fit. Operational warnings use canonical probabilities and score; refit-induced entries flagged.
+  - Register new numerical contracts in research_library.risk_validation with focused future-perturbation, permutation, missing-window and event-censoring tests.
+  - Supporting non-equity inputs use actual source update dates and changes, with no synthetic daily innovations; descriptive separation only, not additional primary tests.
+  - Seed sensitivities refit each of the original three seeds on the identical training samples with original settings. Nonconvergence is reported, never silently replaced; no best-return selection.
+  - Conditional model-grid expansion deferred unless primary evidence warrants it; prior fixed model-grid findings remain intact.
+  - No future-data success claim; prospective observation requires a later operational prediction capture process.
+inputs:
+  frozen_experiment: research/hmm_market_timing/experiments/20261204T105839062209Z
+  new_collection: false
+  catalog_snapshot: execution_data_catalog.csv
+  gap_assessment: execution_gap_assessment.json
+outputs:
+  notebook: research/hmm_market_timing/05_hmm_input_risk_validation.ipynb
+  runner: research/hmm_market_timing/risk_filter_validation/run.py
+  results: unique experiments under research/hmm_market_timing/risk_filter_validation/experiments
+  report: versioned RESULTS.md inside each completed experiment, linked from README.md
+status: exploratory; engineering verification is not research approval

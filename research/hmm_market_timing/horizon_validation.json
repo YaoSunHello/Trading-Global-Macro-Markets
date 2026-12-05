@@ -1,0 +1,16 @@
+{
+  "status": "executed_exploratory_not_approved",
+  "run": "horizon_experiments/20261204T112019769699Z",
+  "notebook": "02_hmm_forecast_horizons_v1.ipynb",
+  "notebook_sha256": "0213281c10bb6400f32a8bdb9d3efcc43d82d9e84cc938eef12783786ead5da0",
+  "findings_sha256": "1b8e88aeaebf8913938577670f65feffee63ee3f95fa1164db3aeadddcd5f3f1",
+  "executed_code_cells": 6,
+  "error_outputs": 0,
+  "artifact_hashes_verified": 31,
+  "original_v1_notebook_unchanged": true,
+  "original_one_day_one_month_probabilities_and_losses_replayed": true,
+  "shared_and_hmm_tests_passed": 8,
+  "visual_review": "horizon_comparison.png inspected; fixed palette, local licensed fonts, readable labels/caption; large negative daily skill compresses positive values so numerical tables remain primary",
+  "independent_holdout": false,
+  "allocation_tested": false
+}

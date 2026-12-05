@@ -1,0 +1,10 @@
+{
+  "fit_id": "fit-023",
+  "training_end": "2022-01-11 00:00:00",
+  "cutoff": "2022-01-12 21:01:00+00:00",
+  "latest_target_maturity": "2022-01-12 05:00:00+00:00",
+  "training_rows": 2687,
+  "seed": 43,
+  "original_fit_npz_sha256": "8e04f00175ee2cc00cd916ee3c4d011531aff56c2e37e850ce77e24727dd2cac",
+  "training_hash": "5154672c8ea259b2d171b04126841749cc411e2e26b9b30add17c5d276d9356a"
+}

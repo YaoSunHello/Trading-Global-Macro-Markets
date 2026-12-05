@@ -1,0 +1,8 @@
+{
+  "source_artifact_manifest_sha256": "7dc165dc3414082f04b7311fd245d2d6eaa4bd6e95463d6198564c00f1f2e91a",
+  "renderer_sha256": "3c0577c2f6b02a2311985e5ecfd0e9f130908753a24e9467f5c7e73bbf78116b",
+  "artifacts": {
+    "transition_timing.png": "2ea4dea4fa227db3ddf4590089db92919fb9838c205ee6c5bb8b3ecb3e651619",
+    "paired_ratio_comparison.png": "f34e1242bdb287bb787e5dfa0ba510a5dc9cfa15cf18c723973a293133b46c64"
+  }
+}

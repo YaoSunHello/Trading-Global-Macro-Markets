@@ -1,0 +1,55 @@
+{
+  "study_id": "spy_us_core_regime_description",
+  "generated_at": "2026-12-04T15:13:22.846577+00:00",
+  "scope": "latest stored coverage screen only; not calendar completeness, PIT replay, or research approval",
+  "quality_scope": "quality/gap flags cover all stored history and require study-window review",
+  "requirements_sha256": "bce5ef7453e705a87876ced960c97f0ce7a132dcb82f73c6124a60c2c928cc5f",
+  "items": [
+    {
+      "requirement": {
+        "series_id": "SPY.adj_close",
+        "provider": "yahoo",
+        "field": "adj_close",
+        "start": "2000-01-03",
+        "end": "2026-11-24",
+        "require_pit": false,
+        "end_tolerance_days": 0,
+        "purpose": "Saved S&P 500 ETF total-return levels; long history includes all labeled intervals."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1993-01-29",
+        "last_date": "2026-11-25",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider yahoo --series SPY.adj_close"
+      }
+    },
+    {
+      "requirement": {
+        "series_id": "US.TBILL.3M.DISCOUNT",
+        "provider": "fred",
+        "field": "value",
+        "start": "2011-03-01",
+        "end": "2026-11-24",
+        "require_pit": false,
+        "end_tolerance_days": 5,
+        "purpose": "Original prior-interval available bill yield for cash-excess statistics."
+      },
+      "status": "needs_attention",
+      "issues": [
+        "quality_or_gap_review"
+      ],
+      "existing": {
+        "first_date": "1954-01-04",
+        "last_date": "2026-11-24",
+        "storage_location": "/Users/yaosun/Desktop/Master Folder/Startup Ideas/Trading Macro Market/data/macrodb.duckdb::silver_observation",
+        "update_mode": "overlap",
+        "update_command": "python -m macrodb.cli --home data --config config ingest --provider fred --series US.TBILL.3M.DISCOUNT"
+      }
+    }
+  ]
+}

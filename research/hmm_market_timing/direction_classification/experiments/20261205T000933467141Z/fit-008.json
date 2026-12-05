@@ -1,0 +1,10 @@
+{
+  "fit_id": "fit-008",
+  "training_end": "2018-04-12 00:00:00",
+  "cutoff": "2018-04-13 20:01:00+00:00",
+  "latest_target_maturity": "2018-04-13 04:00:00+00:00",
+  "training_rows": 1743,
+  "seed": 7,
+  "original_fit_npz_sha256": "ea92420206872885b2c0edb1367f17d436e4e7cfacc694b48613242b3c03331b",
+  "training_hash": "6f9e501ea9baa8a7eb9a19cc4742cabd5a51e6b798d50e98ec72b86b4138f194"
+}

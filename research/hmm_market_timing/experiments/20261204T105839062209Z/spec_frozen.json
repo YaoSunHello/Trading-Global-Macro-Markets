@@ -1,0 +1,199 @@
+{
+  "sha256": "9af7fe38ea3661d9e5b6b51b5e711919ceb9579f80ad989d4648f15ee1474750",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": false,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "allocation": "not_tested",
+      "availability": "unchanged_detector_v1.2_S1",
+      "carry_limit": 1,
+      "components": [
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scipy": "1.18.1"
+          },
+          "entrypoint": "research_library.hmm:bounded_feature_carry",
+          "implementation_sha256": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+          "name": "bounded_feature_carry",
+          "parameters": {
+            "limit": 1
+          },
+          "version": "1.0.0"
+        },
+        {
+          "definition_files": {},
+          "dependencies": {
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "scipy": "1.18.1"
+          },
+          "entrypoint": "research_library.hmm:causal_hmm_filter",
+          "implementation_sha256": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+          "name": "causal_hmm_filter",
+          "parameters": {},
+          "version": "1.0.0"
+        }
+      ],
+      "covariance_type": "diag",
+      "dependencies": {
+        "duckdb": "2.0.1",
+        "exchange-calendars": "4.11.3",
+        "hmmlearn": "0.3.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "end": "2026-12-03",
+      "feature_order": [
+        "g_spx",
+        "g_ixic",
+        "g_cycdef",
+        "g_cugold",
+        "i_breakeven",
+        "i_oil",
+        "s_vix",
+        "s_rates",
+        "s_oil",
+        "s_credit"
+      ],
+      "horizons": [
+        1,
+        21
+      ],
+      "labels": [
+        "GOLDILOCKS",
+        "OVERHEATING",
+        "STAGFLATION",
+        "EARLY_RECESSION",
+        "LATE_RECESSION"
+      ],
+      "min_covar": 0.01,
+      "min_train": 1260,
+      "n_iter": 300,
+      "refit_sessions": 63,
+      "seeds": [
+        7,
+        19,
+        43
+      ],
+      "source_sha256": {
+        "config/catalog.yaml": "a40a66e5a6bfed2c1d87ed2a7ad41d6b1f31d8a232cee0da48d30b960be935cd",
+        "config/providers.yaml": "6ad0fe6e77f62fa8fead0fb0dbf6e2a789e2577a38ae3905b92e80a7a596a5f7",
+        "research/components.yaml": "33071b4727c61dc67d065d7e69ae60d8c8192321596b417e28d4656e93eb1afd",
+        "research/hmm_market_timing/data.py": "48fd11506f79330910f934a7c34321d666e46585925ea2314f448e352081e577",
+        "research/hmm_market_timing/data_requirements.yaml": "3ead022b6f296d87a516dc17081231cafcc0283e97d13adf3cb19252a20e6d8f",
+        "research/hmm_market_timing/run.py": "967bc6e5d3e511df44b718d27d950d0fad8a93ea01a104e4888c5c0d62348a67",
+        "research/hmm_market_timing/study_plan.yaml": "7476847ae5a8d9c4da42abc178a595b31ad81afaf4826edcfce87436b604e264",
+        "research/market_regime/data.py": "6b9239b8f1b44e7222c842164e915222f8312e62db51b32e2c1041a88f78c976",
+        "research/market_regime/marketregime.py": "a1f04a29d1aa2c9733b2e1614c892598cf646da0bab4a941e17623ceb822748e",
+        "research/market_regime/spec.py": "87ff9f0abfa369270589e0cbba37058463cbf93d77ef0108dd5f21fe02f9f008",
+        "src/research_library/hmm.py": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9"
+      },
+      "start": "2000-01-01",
+      "states": 5,
+      "tol": 0.01
+    },
+    "frozen_at": "2026-12-04T10:58:39.112020+00:00",
+    "inputs": {
+      "calendar": "dcfa71fc687ed413339c32e5d78129c4ab03750379a697a6c60f7e73fa65a1ca",
+      "clean_features": "977bc48b8e7efc7536ff8cd65ed0db759498844ab5f54cebdca26d92f4301543",
+      "labels": "93674d4f1ca0d0ab618fe7a6059fe67a3c86642baf6bf5863da1fc42d6509e81",
+      "raw_features": "15531b6dcbac6929ea4d8660029ef6a84f59f063acdcba95d556ec2848430aaa",
+      "source_identities": {
+        "GC.close": "86685c3638c4d84b11a68a43402bdc1023f9379217b1b0b95d350c2d99bf3dc0",
+        "HG.close": "03536f7b4d0cd98dca031675698b33220167ceef867d5eb71c6c3095feac2ec5",
+        "IXIC.close": "182d45e61ed93c0d8ece89a1777a19a32fc4d8ee59c7293ed00a254916264214",
+        "OIL.BRENT.SPOT": "ab53d39c321bd9da5b73e4e40c6fa31a4af7a3ee5a2b917602d2be32f01428ba",
+        "SPX.close": "64cc80bbfa8966168fe9f714140dcd4c259ced75e85188acaa7b2c4ea4c96790",
+        "US.BREAKEVEN.5Y": "16c76bd12e2baf73e9ba4b65077b69ae6df5457f62fae00c132eab2917c32b36",
+        "US.CREDIT.BAA10Y.SPREAD": "ab9477a58ab745266152f6b27c95386e1ba4d774d523c77558663165c0e3bcc8",
+        "US.TREASURY.CMT.10Y": "fe65d7149547dca59829fc10d25ff0c6f1925d6aa1767573a2c9c2d5cf487062",
+        "VIX.close": "1e256d3a0c66d32d2e6c477dfadf6fae5be8812b94a359ba9403f75a2e916798",
+        "XLP.close": "a06723289bd1213596c5280efaaafd6fd1b5b667b7ab57ff3d831fc072e520d4",
+        "XLY.close": "81b8ce17073a11fb3dd79b249880fd7ccb755703ab56b83c815689e019d887d1",
+        "raw_evidence": [
+          {
+            "archive_path": "yahoo/2026/12/5c30458ff82b7adbdf2d70ef8ac1669ce56061529723beda274c38356c015d20.json.gz",
+            "archive_present": false,
+            "content_sha256": "5c30458ff82b7adbdf2d70ef8ac1669ce56061529723beda274c38356c015d20",
+            "response_id": 963,
+            "series_id": "SPX.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/f0fc590b0b6321cbf7f08fe7bb0c38c02f72a33e563314c5c869979903d0ee4a.json.gz",
+            "archive_present": false,
+            "content_sha256": "f0fc590b0b6321cbf7f08fe7bb0c38c02f72a33e563314c5c869979903d0ee4a",
+            "response_id": 964,
+            "series_id": "IXIC.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/31589f3db8cf4c07bdef050eed45f276197994509c87c3bdc4981cf1ab11b58e.json.gz",
+            "archive_present": false,
+            "content_sha256": "31589f3db8cf4c07bdef050eed45f276197994509c87c3bdc4981cf1ab11b58e",
+            "response_id": 962,
+            "series_id": "XLY.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/dee32ca04ab2a37e9b958946a5b294844cfbb64fce5b376a9566e27f62ed9968.json.gz",
+            "archive_present": false,
+            "content_sha256": "dee32ca04ab2a37e9b958946a5b294844cfbb64fce5b376a9566e27f62ed9968",
+            "response_id": 961,
+            "series_id": "XLP.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/f573568afdf2b813cf733958318ae947292433a2970c1a2207ff80277e8d6494.json.gz",
+            "archive_present": false,
+            "content_sha256": "f573568afdf2b813cf733958318ae947292433a2970c1a2207ff80277e8d6494",
+            "response_id": 960,
+            "series_id": "HG.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/6c36a9dc36d0f4e9ef32f9dee6f63e0d38579eba0833378332a24dcc1e74cc08.json.gz",
+            "archive_present": false,
+            "content_sha256": "6c36a9dc36d0f4e9ef32f9dee6f63e0d38579eba0833378332a24dcc1e74cc08",
+            "response_id": 959,
+            "series_id": "GC.close"
+          },
+          {
+            "archive_path": "yahoo/2026/12/f7cb6d9bd937aed1b2aef02ff3401373b00b68d000e78bcfc4bbf3278a2f6742.json.gz",
+            "archive_present": false,
+            "content_sha256": "f7cb6d9bd937aed1b2aef02ff3401373b00b68d000e78bcfc4bbf3278a2f6742",
+            "response_id": 965,
+            "series_id": "VIX.close"
+          }
+        ],
+        "source_calendars": "47725f4bfc5d4b7479a105967d1ae8b7e8415871d2102e88d187ed56dad4feba"
+      },
+      "versions": "11fa5fb5c485dd0457dda014aa666847a3ef940b777844bd97571bb98389f847"
+    }
+  }
+}

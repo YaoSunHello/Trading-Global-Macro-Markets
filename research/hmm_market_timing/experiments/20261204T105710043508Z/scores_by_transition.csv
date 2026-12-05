@@ -1,0 +1,7 @@
+,,brier_hmm,brier_hmm,brier_persistence,brier_persistence,brier_frequency,brier_frequency
+,,mean,count,mean,count,mean,count
+horizon,transition_target,,,,,,
+1,False,0.6277897721065783,2588,0.0,2588,0.7769659995420762,2588
+1,True,0.7554365381838339,69,2.0,69,0.8303264825700459,69
+21,False,0.5908369456615263,1450,0.0,1450,0.7549205099689631,1450
+21,True,0.81473101118992,1186,2.0,1186,0.8115835486415723,1186

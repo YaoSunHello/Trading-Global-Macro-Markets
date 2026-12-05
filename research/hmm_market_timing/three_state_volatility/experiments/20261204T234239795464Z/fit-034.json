@@ -1,0 +1,84 @@
+{
+  "fit_id": "fit-034",
+  "seed": 19,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -36654.14547227796,
+      "iterations": 59,
+      "last_gain": 0.007188067007518839,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -36654.144195105706,
+      "iterations": 61,
+      "last_gain": 0.005828554567415267,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -36654.14434180336,
+      "iterations": 60,
+      "last_gain": 0.00596830973518081,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2024-10-15 00:00:00",
+  "training_hash": "2f2c05dce38a6646640f4615d3628ba688e481939d2975415c12163dca84444e",
+  "feature_order": [
+    "g_spx",
+    "g_ixic",
+    "g_cycdef",
+    "g_cugold",
+    "i_breakeven",
+    "i_oil",
+    "s_vix",
+    "s_rates",
+    "s_oil",
+    "s_credit"
+  ],
+  "cutoff": "2024-10-16 20:01:00+00:00",
+  "mature_training_rows": 3380,
+  "latest_target_maturity": "2024-10-16 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.025477521479907516,
+      0.01787875379855111,
+      0.05250782040184281
+    ],
+    "weight": [
+      835.3870759004108,
+      1514.705687702353,
+      1029.9072363972352
+    ],
+    "groups": [
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        2
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.030338650144227663
+  },
+  "sequence_lengths": [
+    494,
+    1455,
+    1452
+  ],
+  "evaluation_start": "2024-10-16 00:00:00",
+  "evaluation_end": "2025-01-16 00:00:00"
+}

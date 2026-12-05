@@ -1,0 +1,51 @@
+schema_version: 1
+study_id: hmm_market_timing_horizons_v1
+stage: exploratory_horizon_selection
+research_question: Which of tomorrow, one week, one month, three months and six months provides the most useful causal HMM forecast of the future rule-based economic category?
+hypothesis: At least one horizon adds probability-forecast information beyond both current-label persistence and training-label frequency, consistently across years.
+falsification_criteria: No horizon has positive common-origin skill against both benchmarks with dependence-aware uncertainty; any descriptive winner is exploratory, not validated.
+time_horizon: {tomorrow: 1, one_week: 5, one_month: 21, three_months: 63, six_months: 126}
+asset_search:
+  studies_checked: [research/studies.yaml, research/hmm_market_timing/study_plan.yaml, research/hmm_market_timing/validation.json, research/hmm_market_timing/01_hmm_regime_forecast_v1.ipynb, research/releases/market_regime]
+  component_registry_queries: [HMM, forward filter, horizon, bootstrap, Brier]
+  paths_checked: [src/research_library, src/research_reporting, research/market_regime/analysis.py, tools, tests/test_hmm_research.py]
+  data_catalog_snapshot: horizon_data_catalog.csv
+  finding: Saved filtered probabilities and all 43 fitted transition matrices permit exact horizon extension with no refitting or new data. Existing stationary_sharpe_interval is Sharpe-specific; do not alter pinned analytics for mean-loss inference.
+data_requirements: data_requirements.yaml
+gap_assessment: horizon_gap_assessment.json
+gap_decisions:
+  - Reuse exact v1 frozen input frame and rule labels through 2026-12-03; verify retained hashes. No provider refresh, substitution or new historical claim.
+  - Current central inventory is advisory; all study scores use the earlier frozen dataset, even if central data have changed.
+  - Original missing archive, reconstructed availability, source gaps, release floors and restatement caveats remain.
+reuse:
+  reused:
+    - Saved v1 fitted artifacts and filtered posteriors from experiments/20261204T105839062209Z.
+    - research_library.hmm.forecast_probabilities (existing A^h implementation).
+    - causal_hmm_filter@1.0.0 and bounded_feature_carry@1.0.0 through the unchanged original fits.
+    - signal_backtest.provenance.FrozenRun and frame_hash; research_reporting chart/font/export helpers.
+  extended: []
+  added: [paired_block_mean@1.0.0]
+  new_implementation_rationale: New shared paired mean-loss bootstrap keeps calendar gaps and dependent forecast rows; existing Sharpe utility has an incompatible statistic and removes missing dates.
+methodology:
+  universe: Same ten features and five-state diagonal Gaussian HMM as v1; no fitting or mapping changes.
+  primary_outcomes: [summed_five_category_Brier, skill_against_each_benchmark, weaker_of_the_two_skills]
+  benchmarks: [current_rule_label_persistence, training_only_label_frequency]
+  execution_and_costs: No trading, weights or return backtest. Horizon is target-date prediction, not time-to-next-transition prediction.
+  availability_and_survivorship: Reuse original training-only scaling/label mapping, three-seed training likelihood selection, 1260 initial complete rows, 63-session refits and existing source timing.
+  validation_and_robustness:
+    - Reconstruct all five horizons from saved origin posteriors and fitted parameters; reproduce original 1/21 probability and loss rows to numerical tolerance before accepting new results.
+    - Primary comparison uses intersection of valid origins across all horizons, with known valid target categories and complete origin observations. Supplement with horizon-specific available samples.
+    - Full-calendar paired circular moving-block bootstrap, length 126, 6000 draws, seed 20261204; missing rows remain on calendar. Sensitivity lengths 63 and 252.
+    - Marginal 95% and Bonferroni-adjusted 99.5% percentile intervals for ten predeclared HMM-minus-benchmark mean loss differences (five horizons times two benchmarks). These are approximate dependence-aware historical intervals, not prospective guarantees.
+    - Report each year, transition-at-target days, changed-origin-to-target windows, economic categories, label hit rate and classwise probability calibration.
+    - Evaluate all h phase offsets of h-spaced forecast origins; avoid choosing a favorable offset. Summarize benchmark skill distributions.
+    - Rank by min(skill_vs_persistence, skill_vs_frequency) on the common sample. A supported candidate requires upper simultaneous loss-difference bounds below zero against both benchmarks and positive skill versus both in at least 60% of calendar-year slices with at least 100 scored origins.
+    - Report pairwise skill ranking uncertainty via bootstrap differences in the minimum skill statistic; no assertion of a unique best horizon when evidence cannot distinguish candidates.
+    - Supplement period split 2016-2021 versus 2022-2026 and leave-one-year-out ranks. These are stability checks, never an untouched holdout because v1 1/21 results were already seen across the full history.
+  exploratory_vs_confirmatory: Horizon selection is exploratory and informed by previously seen daily/monthly results. Reserve genuinely new data for confirmation; no model parameter tuning on these results.
+components:
+  - {name: paired_block_mean, version: '1.0.0', parameters: {block_length: 126, draws: 6000, seed: 20261204, confidence: 0.95}}
+fitted_models: []
+fitted_artifact_policy: Reuse original files read-only; freeze source run hash plus every used fitted artifact and retained input identities. No new fit is advertised.
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.horizon_comparison
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md

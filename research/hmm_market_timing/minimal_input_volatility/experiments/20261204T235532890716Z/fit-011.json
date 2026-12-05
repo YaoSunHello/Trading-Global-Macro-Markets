@@ -1,0 +1,122 @@
+{
+  "fit_id": "fit-011",
+  "seed": 19,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -26355.692166116223,
+      "iterations": 23,
+      "last_gain": 0.007402281269605737,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -26355.68824873909,
+      "iterations": 16,
+      "last_gain": 0.007553677784017054,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -26355.69412428934,
+      "iterations": 24,
+      "last_gain": 0.009048847863596166,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2019-03-19 00:00:00",
+  "training_hash": "dc9d366151bdd3e6474cc0e6f575414775763b730b089cbf15d59084f12e6b42",
+  "feature_order": [
+    "spx_return",
+    "nasdaq_return",
+    "xly_return",
+    "xlp_return",
+    "copper_return",
+    "gold_return",
+    "brent_return",
+    "vix_level",
+    "yield10_change_bp",
+    "breakeven5_change_bp",
+    "credit_change_bp"
+  ],
+  "cutoff": "2019-03-20 20:01:00+00:00",
+  "mature_training_rows": 1913,
+  "latest_target_maturity": "2019-03-20 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.02716255406726367,
+      0.015177222354828686,
+      0.034499457715271874
+    ],
+    "weight": [
+      390.8743865130113,
+      1154.644512501476,
+      367.4811009855104
+    ],
+    "groups": [
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        2
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.021474172968462355
+  },
+  "sequence_lengths": [
+    12,
+    3,
+    2,
+    82,
+    24,
+    23,
+    31,
+    69,
+    18,
+    102,
+    2,
+    9,
+    8,
+    23,
+    1,
+    60,
+    1,
+    137,
+    19,
+    20,
+    83,
+    122,
+    20,
+    229,
+    21,
+    41,
+    17,
+    27,
+    136,
+    22,
+    102,
+    122,
+    23,
+    49,
+    41,
+    132,
+    24,
+    13,
+    17,
+    47
+  ],
+  "evaluation_start": "2019-03-20 00:00:00",
+  "evaluation_end": "2019-06-18 00:00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "executed_exploratory_not_approved",
+  "run": "diagnostic_experiments/20261204T122807124365Z",
+  "notebook": "04_hmm_paired_timing_sensitivity.ipynb",
+  "notebook_sha256": "20a46a2991b7a6ad717a03729c446573a66ba0cd0bb6ce655b58529143d44c11",
+  "findings_sha256": "fbc6b042e343905c69ee1aa032d2cde36d0e4e82ff8ddcc7d296795fc38cedce",
+  "executed_code_cells": 5,
+  "error_outputs": 0,
+  "artifact_hashes_verified": 232,
+  "new_fitted_models_verified": 172,
+  "training_hashes_and_cutoffs_verified": true,
+  "earlier_notebooks_unchanged": true,
+  "original_capped_uncapped_v2_replayed": true,
+  "engineering_tests_passed": 17,
+  "exact_studentized_Ledoit_Wolf_test": false,
+  "alpha_established": false,
+  "independent_holdout": false,
+  "native_currency_approximation": true,
+  "fx_conversion": false,
+  "visual_review": "Both presentation-v2 charts inspected; readable labels, local licensed fonts and existing palette. Earlier presentation retained."
+}

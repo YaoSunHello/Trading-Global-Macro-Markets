@@ -1,0 +1,113 @@
+{
+  "fit_id": "fit-003",
+  "seed": 19,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -19594.342509543134,
+      "iterations": 21,
+      "last_gain": 0.00619767488387879,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -19470.41882600043,
+      "iterations": 78,
+      "last_gain": 0.009790980711841257,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -19594.340986168852,
+      "iterations": 27,
+      "last_gain": 0.007349549061473226,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2017-03-16 00:00:00",
+  "training_hash": "9c7b99caa21b73d378bb3abc1312845a3daa8f730ca21463d8fbd34b1ab17a28",
+  "feature_order": [
+    "spx_return",
+    "nasdaq_return",
+    "xly_return",
+    "xlp_return",
+    "copper_return",
+    "gold_return",
+    "brent_return",
+    "vix_level",
+    "yield10_change_bp",
+    "breakeven5_change_bp",
+    "credit_change_bp"
+  ],
+  "cutoff": "2017-03-17 20:01:00+00:00",
+  "mature_training_rows": 1424,
+  "latest_target_maturity": "2017-03-17 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.04253176201526436,
+      0.017735086488357813,
+      0.01622533761242393
+    ],
+    "weight": [
+      307.43953783792955,
+      664.0225864470804,
+      452.53787571498987
+    ],
+    "groups": [
+      [
+        2
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.022731243431465695
+  },
+  "sequence_lengths": [
+    12,
+    3,
+    2,
+    82,
+    24,
+    23,
+    31,
+    69,
+    18,
+    102,
+    2,
+    9,
+    8,
+    23,
+    1,
+    60,
+    1,
+    137,
+    19,
+    20,
+    83,
+    122,
+    20,
+    229,
+    21,
+    41,
+    17,
+    27,
+    136,
+    22,
+    81
+  ],
+  "evaluation_start": "2017-03-17 00:00:00",
+  "evaluation_end": "2017-06-15 00:00:00"
+}

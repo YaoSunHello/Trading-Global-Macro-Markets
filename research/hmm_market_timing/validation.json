@@ -1,0 +1,20 @@
+{
+  "status": "executed_exploratory_not_approved",
+  "notebook": "01_hmm_regime_forecast_v1.ipynb",
+  "notebook_sha256": "b380af5f974c622e3bf08b0f0542c8d90d28ba281989ac51ed9bc6ba0b4f122a",
+  "run": "experiments/20261204T105839062209Z",
+  "executed_code_cells": 8,
+  "error_outputs": 0,
+  "run_artifact_hashes_verified": 116,
+  "engineering_tests": {
+    "hmm": 4,
+    "existing_detector": 24,
+    "total": 28
+  },
+  "visual_review": "forecast_probabilities.png inspected; local fonts, legible labels and source caption",
+  "source_limitations": [
+    "Latest Yahoo raw archives missing locally; original upstream replay incomplete",
+    "Stored endpoint freshness flagged; this is not a live forecast"
+  ],
+  "allocation_backtest": false
+}

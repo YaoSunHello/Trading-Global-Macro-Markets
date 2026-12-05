@@ -6,6 +6,10 @@ import textwrap
 import warnings
 
 
+BRAND_EN = "CiCi's Secret"
+BRAND_ZH = "七七的秘密"
+
+
 COLORS = {
     "paper": "#FAF8F4", "white": "#FFFFFF", "ink": "#14263D", "slate": "#5B6B7D",
     "linen": "#E6E2DA", "sky": "#40B7FF", "sky-mist": "#90D5FF",
@@ -47,21 +51,34 @@ def register_fonts(directory):
         if path.is_file() and path.suffix.lower() in {".ttf", ".otf"}
     )
     for path in paths:
+        path = path.resolve()
         font_manager.fontManager.addfont(path)
+        # Recent Matplotlib versions may add both preferred-family and legacy
+        # aliases. Rewriting only the final entry can incorrectly register a
+        # Medium/SemiBold alias as regular. Canonicalize all entries for this
+        # file using the font's actual family and OS/2 weight metadata.
+        entries = [entry for entry in font_manager.fontManager.ttflist
+                   if Path(entry.fname).resolve() == path]
+        entry = entries[0]
         with TTFont(path) as font:
-            family = font["name"].getDebugName(16)
-        if family:
-            entry = font_manager.fontManager.ttflist[-1]
-            font_manager.fontManager.ttflist[-1] = font_manager.FontEntry(
-                fname=entry.fname, name=family, style=entry.style, variant=entry.variant,
-                weight=entry.weight, stretch=entry.stretch, size=entry.size,
-            )
+            family = font['name'].getDebugName(16) or font['name'].getDebugName(1)
+            weight = font['OS/2'].usWeightClass if 'OS/2' in font else entry.weight
+        font_manager.fontManager.ttflist[:] = [
+            item for item in font_manager.fontManager.ttflist
+            if Path(item.fname).resolve() != path
+        ]
+        font_manager.fontManager.ttflist.append(font_manager.FontEntry(
+            fname=str(path), name=family or entry.name, style=entry.style,
+            variant=entry.variant, weight=weight, stretch=entry.stretch, size=entry.size,
+        ))
+    font_manager.fontManager._findfont_cached.cache_clear()
     return paths
 
 
 def style_identity(theme_path):
     return {
-        "name": "Yao's Secret",
+        "name": BRAND_EN,
+        "name_zh": BRAND_ZH,
         "spec_sha256": hashlib.sha256(Path(theme_path).read_bytes()).hexdigest(),
         "implementation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "available_fonts": font_status(),

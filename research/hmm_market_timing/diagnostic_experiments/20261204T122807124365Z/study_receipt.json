@@ -1,0 +1,14 @@
+{
+  "original_v2_paths_replayed": true,
+  "evaluation_start": "2016-04-13",
+  "evaluation_end": "2026-11-24",
+  "valuation_observations": 2668,
+  "grid_variants": 4,
+  "new_fits": 172,
+  "full_ten_year_subperiod_start": "2021-04-15",
+  "exact_Ledoit_Wolf_test": false,
+  "independent_holdout": false,
+  "native_currency_approximation": true,
+  "FX_conversion": false,
+  "alpha_established": false
+}

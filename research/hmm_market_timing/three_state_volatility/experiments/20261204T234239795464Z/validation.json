@@ -1,0 +1,26 @@
+{
+  "fits": 43,
+  "failed_fits": [],
+  "eligible": 2653,
+  "calendar_rows": 2677,
+  "filled_feature_cells": 124,
+  "excluded_rows": 24,
+  "numerical_floors": {
+    "actual": 0,
+    "hmm": 0,
+    "persistence": 0
+  },
+  "first_forecast": "2016-04-13 00:00:00",
+  "last_forecast": "2026-10-30 00:00:00",
+  "last_target_end": "2026-12-01 00:00:00",
+  "state_permutation_checks": true,
+  "strict_target_maturity": true,
+  "features_available_before_decision": true,
+  "result": "exploratory",
+  "limitations": [
+    "Reconstructed availability and restated prices",
+    "Suspect source observations retained",
+    "Historical periods previously examined",
+    "Original conservative feature release lags retained"
+  ]
+}
