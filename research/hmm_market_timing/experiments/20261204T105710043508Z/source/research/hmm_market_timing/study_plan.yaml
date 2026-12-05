@@ -1,0 +1,62 @@
+schema_version: 1
+study_id: hmm_market_timing_v1
+stage: exploratory_v1
+research_question: Can past-only HMM state-transition forecasts using the existing detector features anticipate changes better than persistence and eventually improve tactical allocation drawdowns?
+paper_references:
+  - url: https://hmmlearn.readthedocs.io/en/0.3.3/tutorial.html
+    claim: Gaussian HMM estimation; multiple initializations; latent states need interpretation.
+  - url: https://hmmlearn.readthedocs.io/en/0.3.3/api.html
+    claim: Full-sequence posterior decoding must not be used as historical live signals.
+hypothesis: A five-state diagonal Gaussian HMM forecasts the existing economic labels at 1 and 21 sessions with lower multiclass Brier loss than a persistence forecast.
+falsification_criteria: Failure to improve held-out Brier loss versus persistence; unstable occupancy/fit or gains concentrated in a single episode undermine usefulness. Allocation superiority requires a later net-cost matched-universe study.
+time_horizon: Daily inputs; 1 and 21 XNYS-session forecasts.
+asset_search:
+  studies_checked: [research/studies.yaml, docs/MARKET_REGIME.md, docs/LABEL_REVIEW.md, docs/FINAL_REPORT_RESEARCH_REVIEW.md, research/market_regime/final_report/publication.json, research/releases/market_regime]
+  component_registry_queries: [HMM, hidden Markov, regime, momentum, provenance, notebook]
+  paths_checked: [src, tools, research/market_regime, research/components.yaml, research/templates]
+  finding: No HMM code or notebook found. Index references top3/forward files absent in this checkout; retain user-reported negative result without fabricating its metrics.
+  data_catalog_snapshot: data_catalog.csv
+data_requirements: data_requirements.yaml
+gap_assessment: gap_assessment.json
+gap_decisions:
+  - Assess central coverage before collection; use only identified stale/missing Yahoo series in targeted incremental refresh.
+  - Yahoo disabled by default; user explicitly requested Yahoo. Use include-disabled per command without globally changing provider defaults.
+  - Preserve FRED sources because Yahoo instruments are not equivalent to breakevens, BAA spread, Treasury yields or Brent spot.
+  - No historical backfill until justified by assessment. Genuine Brent release floor must not be backdated; no promise to cover 2008.
+reuse:
+  reused: [research.market_regime.spec.DetectorSpec v1.2/S1, research.market_regime.data.load_data, research.market_regime.marketregime.detect, signal_backtest.provenance.FrozenRun, research_reporting]
+  extended: []
+  added: [causal_hmm_filter@1.0.0, bounded_feature_carry@1.0.0]
+  new_implementation_rationale: No registered HMM/filter or suitable bounded feature-gap handler; new numerical implementation belongs in research_library, notebook orchestrates it.
+methodology:
+  universe: Original ten detector features; no substitutes, no full-sample PCA, no changing sealed detector.
+  primary_outcomes: [out_of_sample_multiclass_Brier_at_1_and_21_sessions, persistence_comparison]
+  benchmarks: [current_rule_label_persistence, training_only_label_frequency]
+  execution_and_costs: Forecast study only, no trades. Later allocation must use investable total returns, common currency, lagged execution, drifted weights, cash, turnover and costs; compare SPY buy-and-hold and current-regime top3.
+  availability_and_survivorship: Existing source-calendar and release reconstruction; no future interpolation or pre-inception fill. Yahoo prices are restated, not historical vintages. Frozen current history cannot remove revision bias.
+  validation_and_robustness:
+    - Fixed five states, diagonal covariance, seeds [7, 19, 43], best finite converged training likelihood; no return-based selection.
+    - Initial 1260 complete sessions; expanding training, refit every 63 sessions. Scale training only. Feature order fixed.
+    - Retain missing calendar rows; HMM fitting uses contiguous sequence lengths and filtering propagates probabilities across missing sessions without fabricated emissions.
+    - Bounded causal carry at most one session only for explicit missing updates; warm-up/stale/pre-inception never filled. Record every filled cell.
+    - Training-only soft mapping from filtered HMM states to five economic labels, rebuilt each refit; numeric IDs have no permanent meaning.
+    - Predict via forward filter and A^h; never smooth historical held-out states. Observe labels only at target time. Report transition-only subset and by-year losses.
+    - Predeclared future sensitivity 3/4 states, no extra fill, semiannual refits; these are pending and cannot be claimed validated.
+  exploratory_vs_confirmatory: Exploratory. Historical feature selection and rule-label benchmark are not independent evidence about economic recessions or investable returns.
+components:
+  - {name: bounded_feature_carry, version: '1.0.0', parameters: {limit: 1}}
+  - {name: causal_hmm_filter, version: '1.0.0', parameters: {}}
+fitted_models: []
+fitted_artifact_policy: Each refit saves means, diagonal variances, transition/start probabilities, scaler, feature order, training hash/dates, sequence lengths, seeds, diagnostics, label map, evaluation dates and artifact hash separately; no full-sample fit used for forecasts.
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.run
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md
+user_revision:
+  date: '2026-12-04'
+  latent_states: 5
+  reason: User explicitly resolved the four-versus-five-state conflict in favor of five.
+  deliverable: research/hmm_market_timing/01_hmm_regime_forecast_v1.ipynb
+  scope: Data audit, bounded carry, walk-forward HMM and Brier comparisons only. Allocation deferred to v2.
+local_data_exception:
+  issue: Existing loader requires the latest archived Yahoo response; at least one referenced raw file is absent in this checkout.
+  response: Study adapter reuses prepare_versions/confirm_bars; records missing archives and retains ingestion-clock finality gating. No raw evidence or timestamps are fabricated; original loader unchanged.
+  consequence: Frozen Silver versions remain recoverable inputs but missing original response bodies limit upstream replay. Bar-not-final exclusions remain enforced.

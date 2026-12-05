@@ -1,0 +1,276 @@
+{
+  "sha256": "c73b290df7d379c6dcfb6b5ffa340b9567017de750a6952ba261008b55124374",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": true,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "dependencies": {
+        "duckdb": "2.0.1",
+        "exchange-calendars": "4.11.3",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2"
+      },
+      "plan": {
+        "asset_search": {
+          "data_catalog_snapshot": "v2_data_catalog.csv",
+          "finding": "Reuse original measured ETF identities and frozen native-price inputs; original top-three backtest file is absent. Current-label comparator must be rebuilt transparently; no claim of reproducing the absent GBP strategy.",
+          "paths_checked": [
+            "src/signal_backtest/execution.py",
+            "src/signal_backtest/market.py",
+            "src/signal_backtest/reporting.py",
+            "research/market_regime/performance_data.py",
+            "research/market_regime/performance_spec.py",
+            "research/components.yaml",
+            "research/templates"
+          ],
+          "studies_checked": [
+            "research/studies.yaml",
+            "research/hmm_market_timing/HORIZON_COMPARISON.md",
+            "research/hmm_market_timing/validation.json",
+            "docs/MARKET_REGIME.md",
+            "docs/FINAL_REPORT_RESEARCH_REVIEW.md",
+            "research/releases/market_regime"
+          ]
+        },
+        "components": [
+          {
+            "name": "training_regime_sleeves",
+            "parameters": {
+              "minimum_episodes": 3,
+              "minimum_observations": 250,
+              "top_k": 3
+            },
+            "version": "1.0.0"
+          },
+          {
+            "name": "native_index_portfolio",
+            "parameters": {
+              "cost_fraction": 0.001,
+              "rebalance_every": 21,
+              "trade_band": 0.04,
+              "volatility_ceiling": 0.1,
+              "volatility_lookback": 21
+            },
+            "version": "1.0.0"
+          }
+        ],
+        "data_requirements": "v2_data_requirements.yaml",
+        "falsification_criteria": "Failure of any primary metric gate; dependence on only 2020 or 2022; improvements reproduced by volatility-capped SPY alone weaken attribution to HMM probabilities.",
+        "fitted_artifact_policy": "Reuse 43 original fitted HMM artifacts. Save separate per-refit regime sleeve weights, rank diagnostics, cutoff and training hashes; never overwrite old fitted artifacts.",
+        "fitted_models": [],
+        "gap_assessment": "v2_gap_assessment.json",
+        "gap_decisions": [
+          "User explicitly rejected US ETF replacements and requested original observed native-currency returns with no FX processing for this first check.",
+          "Reuse 35 source-verified funds from the original 38-candidate archive. Exclude ETF08, ETF33, ETF39 as previously identity-unverified; no additional performance-selected universe filtering.",
+          "Old SPY frame has unfinished 2026-11-25 bar. Stop all strategies at the last common final benchmark date, expected 2026-11-24; do not pretend to cover December.",
+          "No source downloads or central data writes; retain old Yahoo adjustment/identity concerns, source inception dates and no pre-inception holdings."
+        ],
+        "hypothesis": "The frozen monthly blend reduces maximum drawdown and time under water versus SPY and improves net CAGR, Sharpe and Calmar versus the matched current-label strategy.",
+        "methodology": {
+          "availability_and_survivorship": "No pre-inception fill or full-sample winners. All held positions require valid marks; input gaps that prevent valuation block execution rather than manufacture returns. Quote-scale constants cancel in percentage returns.",
+          "benchmarks": [
+            "SPY_buy_and_hold",
+            "current_rule_label_top3"
+          ],
+          "constants": {
+            "annualized_volatility_ceiling": 0.1,
+            "combined_cost_primary": 0.001,
+            "combined_cost_sensitivity": [
+              0.0025,
+              0.005
+            ],
+            "commission_per_traded_notional": 0.0005,
+            "formation_anchor": "first_HMM_origin_2016-04-13",
+            "formation_every_xnys_sessions": 21,
+            "fractional_units": true,
+            "initial_index_capital": 1.0,
+            "insufficient_regime_fallback": "100_percent_cash_for_that_regime_sleeve",
+            "leverage_max": 1.0,
+            "minimum_regime_episodes": 3,
+            "minimum_regime_observations": 250,
+            "no_trade_band_max_absolute_weight_drift": 0.04,
+            "ranking_metric": "training_only_daily_excess_Sharpe",
+            "shorting": false,
+            "sleeve_refit": "each_saved_HMM_refit_using_exact_training_end",
+            "sleeve_weights": "equal_weight_selected_three",
+            "slippage_per_traded_notional": 0.0005,
+            "spy_core_fraction": 0.5,
+            "tactical_fraction": 0.5,
+            "tie_break": "instrument_id_ascending",
+            "top_k": 3,
+            "volatility_lookback": 21
+          },
+          "currency_policy": "Native-currency adjusted-return blend; no FX conversion or hedge. This is a synthetic return approximation, NOT the base-currency return of an actual unhedged portfolio.",
+          "diagnostic_controls": [
+            "one_month_blend_without_volatility_cap",
+            "volatility_capped_SPY",
+            "three_month_blend_challenger"
+          ],
+          "execution_and_costs": {
+            "cash": "Reuse original US bill calendar-day accrual as a common cash-yield proxy for all synthetic native sleeves. Not a currency-specific deposit model; this is an explicit first-check simplification.",
+            "comparator": "Same eligible universe, training ranking, 21-session cadence, execution lag, trade band and cost assumptions; current-label top3 has no core or risk overlay. Additional capped-SPY control isolates generic risk reduction.",
+            "cost_sensitivity": "Fixed 25/50bps alternatives, not selected for best results.",
+            "fill_timing": "Frozen target weights execute at next XNYS valuation close. Old weights earn intervening return; new weights earn only subsequent returns. No same-close decision fills.",
+            "risk_overlay": "At monthly formation scale the whole core-plus-sleeve target using its past-21-day covariance. Between formations permit only exposure reductions when current portfolio forecast volatility exceeds 10%; risk reductions bypass the 4pp band. Re-risk only at formation. Recompute known daily risk after any pending fill. Ceiling is an estimate, not a guaranteed realized risk limit.",
+            "signal_timing": "HMM origin probabilities and rule label available before origin XNYS open; portfolio decisions after that date's valuation close use only then-known returns.",
+            "sleeve_timing": "Pair the governing before-open rule label at interval start with return ending on the next valuation date; use only returns with end_date <= saved training_end.",
+            "trade_band": "On formation dates rebalance the full portfolio only if max absolute target-versus-drifted weight difference including cash exceeds 4pp. Costs apply to all buys and sells; do not deduct cost from cash twice.",
+            "venue_simplification": "ETF native closes are marked as-of XNYS close; source holidays carry last final native mark, but absent/invalid expected native marks are not silently filled. Index transactions at these asynchronous marks approximate execution, not native-venue broker fills."
+          },
+          "exploratory_vs_confirmatory": "Historical hypothesis, horizon and original ETF universe already inspected. This is an exploratory construction check with intentionally omitted FX; no validated actual unhedged portfolio claim.",
+          "primary_outcomes": [
+            "maximum_drawdown",
+            "fraction_time_under_water",
+            "longest_underwater_sessions",
+            "cagr",
+            "cash_excess_sharpe",
+            "calmar",
+            "annualized_one_way_turnover"
+          ],
+          "success_gates": {
+            "crash_years": "lower_within_year_drawdown_than_SPY_in_both_2020_and_2022",
+            "max_drawdown_relative_reduction_vs_spy_at_least": 0.2,
+            "net_cagr_sharpe_calmar_vs_rule": "all_strictly_higher",
+            "single_year_dependence": "CAGR_advantage_over_rule_remains_positive_after_excluding_2020_and_after_excluding_2022_separately",
+            "underwater_fraction_relative_reduction_vs_spy_at_least": 0.2
+          },
+          "universe": "Original 35 source-verified ETFs, plus SPY core/benchmark. Universe inherited, retrospective survivor/selection limitations remain.",
+          "validation_and_robustness": [
+            "Freeze plan/code/input identities before equity curves. Preserve v1 and horizon studies unchanged.",
+            "All strategies use exactly the same contiguous evaluation calendar, first origin through final valid shared benchmark date. No convenient start-date selection after results.",
+            "Verify training_cutoff < held-out origin and every ranked return ends within training; preserve every per-regime fit ranking and selection.",
+            "Report annual, persistent-rule-regime episode, 2020 and 2022 calendar-year diagnostics; include entry wealth in drawdowns and unresolved underwater durations.",
+            "Report leave-2020-out and leave-2022-out diagnostics without re-fitting or claiming independent OOS confirmation.",
+            "Attribution is limited unless the blend improves on capped SPY; no parameter-grid optimization."
+          ]
+        },
+        "pre_outcome_data_audit_decision": {
+          "cadence_precision": "Rebalance every 21 shared valid valuation observations; with three omitted evaluation dates this is an approximate monthly cadence, not exactly 21 XNYS dates. Volatility lookback likewise uses 21 shared valid marks.",
+          "date": "2026-12-04",
+          "missing_evaluation_valuation_dates": [
+            "2025-10-24",
+            "2025-12-22",
+            "2026-03-06"
+          ],
+          "policy": "Remove dates with invalid expected marks in any already-started candidate from EVERY strategy before calculating returns. Use actual endpoint price ratios over the omitted dates and compound cash accrual over the same intervals. Do not interpolate, reset wealth, remove a realized loss or start all funds at the newest inception.",
+          "risk_history_fallback": "If a proposed held-asset covariance lacks all 21 valid returns, use cash until the next formation; record the event. This is a fixed safety convention, not learned imputation.",
+          "training_grid": "Same rule also removes invalid active marks in earlier training history. Pre-inception cells remain unavailable; not a reason to shorten the whole sample."
+        },
+        "promotion_criteria": "docs/REUSE_FIRST_RESEARCH.md",
+        "reproduction_command": "PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.portfolio_v2",
+        "research_question": "Does a training-only probability-blended ETF sleeve with a fixed SPY core and risk/turnover controls reduce drawdown versus SPY and outperform current-label top-three allocation?",
+        "reuse": {
+          "added": [
+            "native_index_portfolio@1.0.0",
+            "training_regime_sleeves@1.0.0"
+          ],
+          "extended": [],
+          "new_implementation_rationale": "Existing Backtrader runner requires synchronized OHLCV and next-open fills. The requested first check uses saved adjusted-close-only multi-venue total-return marks and next-valuation-close index execution; implement a clearly restricted index simulator, not a second general broker.",
+          "reused": [
+            "original performance-0.3 source-verified identities and saved prices",
+            "existing HMM fitted artifacts and one/three-month projections",
+            "research.market_regime.performance_data.bill_returns",
+            "research.market_regime.analysis.sharpe",
+            "research_library",
+            "signal_backtest.provenance.FrozenRun",
+            "research_reporting"
+          ]
+        },
+        "schema_version": 1,
+        "stage": "exploratory_native_currency_approximation",
+        "study_id": "hmm_probability_portfolio_v2_native",
+        "time_horizon": "One-month probabilities primary; three-month probabilities challenger; neither horizon is optimized further."
+      },
+      "source_sha256": {
+        "research/components.yaml": "57803591a624dabc9ef35ddf5666963c0361c2215f40789565fcb27419c5be76",
+        "research/hmm_market_timing/portfolio_v2.py": "8d8304a85de8720a00c170877965286d03bbb4c148c57c2bce9085d5a7e0e252",
+        "research/hmm_market_timing/v2_data_catalog.csv": "52585bcbefa446b0d5b934aa3c060838bdc399089d8bfdc46a8b8d8fa5234eee",
+        "research/hmm_market_timing/v2_data_requirements.yaml": "f3d32b9984915cbad32f8ffdd2a51431692ae5f4d568b36846a5c938b2f8f9b7",
+        "research/hmm_market_timing/v2_gap_assessment.json": "c789334a5bfcf53815275d15dae65262e2e797d47224dc18e8d686a8bd11706b",
+        "research/hmm_market_timing/v2_study_plan.yaml": "0ba069ba3de840c5612161f8f5ddc5bbf6d8338fada0d12c34e3df0ebd4bfcef",
+        "research/market_regime/analysis.py": "d40d3225a0d40ef790e9dfef1cac7de4f165b85aeca2d241f5694135c634f04e",
+        "research/market_regime/performance_data.py": "816db900e5a1e3df15a6d3bb8ea6c5dd08701a01ba3db04da47bee6dfcd9dcd2",
+        "src/research_library/__init__.py": "2b24c2461949007f1ca7b32d9aa7f3ebd0eac2d9507bc8bdfe161ab501a1164d",
+        "src/research_library/portfolio.py": "f3c7b5ccb17e964896970eee6acc8720615a627dee0b33152b7735dbf32e61b6",
+        "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed"
+      }
+    },
+    "frozen_at": "2026-12-04T12:01:44.851629+00:00",
+    "inputs": {
+      "ETF_source_files": {
+        "identities.csv": "ac28cdc6ddedb75f798ef71e44abc0a6a619ce55abd4e9f3c65edeb4bf3bf3e3",
+        "inputs/ETF01_prices.parquet": "e74c78a85f382071e0f9ace8b67cc7a9896d5826caa5824fad60b44c0dfebd66",
+        "inputs/ETF02_prices.parquet": "a20f69f7ac43e9ac1526f0d0614bd90f647a7ba2daa0947e4c9bbcadd8257c44",
+        "inputs/ETF03_prices.parquet": "819ddd3b1c61e0cd27a4a7587ee5f1b359af129bd82d072c5d994c45bbaa0bf0",
+        "inputs/ETF04_prices.parquet": "c8b153497f466309dc128306be5fb48f2fa4ff69da6e638121aca88e7a3c34ee",
+        "inputs/ETF05_prices.parquet": "6965531af23cf1f38ea358ab7c3e174001b7f55cb9248603c308d8d2e386f064",
+        "inputs/ETF06_prices.parquet": "692ed44514ea516606cfe5ec97f8860c4b9012e5d4421e2169daecc0148e482d",
+        "inputs/ETF09_prices.parquet": "a5e5130e0ead556b855dd0da942e84f1f4748efe08618f733f3d3ec58b577076",
+        "inputs/ETF10_prices.parquet": "2478897277d4e62579df6903a24112e4acab0cf11b2af56a3842c679512cc1b1",
+        "inputs/ETF11_prices.parquet": "41052ee56fb7434db1c40533f176461a7a00871b2685a59884f7a6afd6af90e8",
+        "inputs/ETF12_prices.parquet": "f63b3b44d1471b2088d2400e4ee14fccf6c11818ef35becaff1f66468ac18fa7",
+        "inputs/ETF13_prices.parquet": "873a62649a774cb9a06b95dd23a426db5a9c72d6e0abdccfed313f8f59205b68",
+        "inputs/ETF14_prices.parquet": "48f4379d43e9c7785ec53e9cd8f8841674af8c0fb15a28f6b518cdf7a00c74fd",
+        "inputs/ETF15_prices.parquet": "196a36db1b0e33b08ff48753253df389b24a6c851ad1a327b07d0f23d9a9b7b9",
+        "inputs/ETF16_prices.parquet": "48fcba2f98f49221dade915c97a1e442d0042d10a017aaeb53c4e91b48ef151a",
+        "inputs/ETF17_prices.parquet": "e1bb28e5a92c250694ad02a9e3900ffded217cc2d079cb34a6b57f2b8ae31992",
+        "inputs/ETF18_prices.parquet": "7895f87659880a7cbdeed6d2e63b5d2fa59b250deb7e2cef4c583401ac8ad7bb",
+        "inputs/ETF19_prices.parquet": "0d819b54d8442934e0c28a860bbdde0694e862d2286f6ee5af9174be4c3a9a4d",
+        "inputs/ETF20_prices.parquet": "aa3121adfa962473b9ee207715c6c4b62e9375761129360925965f2aab582d30",
+        "inputs/ETF21_prices.parquet": "37f9773cce3386fc356659c02da0059b243c51839f80076c1ecababd6608eb33",
+        "inputs/ETF22_prices.parquet": "71c7b8ca4dba09bcc1bfc8177a0c7e6bfc75a31eeec1096be4df8c140547a5a7",
+        "inputs/ETF23_prices.parquet": "a209bb8a5e4437d3c00fb2d56059169ed6ee50d4777acd261a030608db407695",
+        "inputs/ETF24_prices.parquet": "c19b1e9d1833ef336d38c18b455ea33237ea7047efd0bb34e0ef2abb5ee5a09a",
+        "inputs/ETF25_prices.parquet": "95ec900a0bb92eb1f9428294a110e2b38c48529d05dc5b7ff22071a3d178daeb",
+        "inputs/ETF26_prices.parquet": "8864ff7745f391fd6ec8d885cbc1e0337167c910cf8a1302b757ba8069dea931",
+        "inputs/ETF27_prices.parquet": "016b365de492d0a7aa18cbbb4897a1f26fc67a8436487a3473eda004fb41d030",
+        "inputs/ETF28_prices.parquet": "0c2149d3979338f8cf52b1d64d5f7ab5bd362dd156f96fd79b2fa1e4e9884a62",
+        "inputs/ETF29_prices.parquet": "a35486876d18434f550346fef6ce84635ecf6c041c48e0c86821851ec42277da",
+        "inputs/ETF30_prices.parquet": "a32cd05f52d46acb7fb7d26f2b8712d18ff0e7a93b35443ce4332152af1b26d8",
+        "inputs/ETF31_prices.parquet": "3fbd23aaa32b1d4f0204170e621f8dec82e90c611fe8b2f77292229988ceac89",
+        "inputs/ETF32_prices.parquet": "fdfeef199baca294c40eaa20780563689fee00fdbf2c28bdb9e29b1255d024e5",
+        "inputs/ETF34_prices.parquet": "f145d683a4dad0028f3ee87b870411078b186c56091bb030eeb62558b4be4adb",
+        "inputs/ETF35_prices.parquet": "7139cbfb94685979d321b41f229800bcfabd12204c271c154cc16c6b590904ee",
+        "inputs/ETF36_prices.parquet": "232efeb12dd52813b52c32764939f030267318ed03274aad47490768b17217c3",
+        "inputs/ETF37_prices.parquet": "1a5803217894ca455a5da96dfaa2b84ba4e013680575a7f967c7ec5a78cc5b15",
+        "inputs/ETF38_prices.parquet": "f0d0652a8c176f8c9dd0ffd186871205587ea70d4fad801a1467bde34cc8d2be",
+        "inputs/SPY_BENCHMARK_prices.parquet": "ca8ec101c2767082f9246a8d0f0c6c863ac506e6f2d9387f0a0c5d5cb93709dc",
+        "inputs/risk_free.parquet": "c08dd224202000fab2667cfc72bf5ff9ceb5d73455e501d59ac2fa8cc14e24dc"
+      },
+      "HMM_source_manifest": "4f94551c7898cf5f2a198597a17474611c33829523fdd14d629939c06293cc2b",
+      "cash": "79aa7c19b532cc9a1da2046f5ca30ea30a679fcb5e0915d48a56026348d2d03b",
+      "labels": "0c97222fd830c7c9f34ef37e2d94f8309dc2a3eb8250ccc207f680534c4a7e3d",
+      "prices": "d85a7cd23f230f8e5aa7d76144a2768bc0dcc651da5e9d7c2ee4e9a86e5e3c13",
+      "probability_file": "f8607d73c622c4e1b0d6eccbdfc6a5e1d97acc6c0bca2955198704d1055970be",
+      "returns": "d40a895923e1ebf020407e26ed7bddf320e0765150919be993da8922bf8a1fbb"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "status": "presentation_only_exploratory_not_approved_research",
+  "new_data_collection": false,
+  "methodology_changed": false,
+  "brand": "CiCi's Secret",
+  "brand_zh": "\u4e03\u4e03\u7684\u79d8\u5bc6",
+  "theme_spec": "e46b97fe1470970242c238e50c56e67b43f9e9568dcc7058f71d6bb1fa69f837",
+  "component": {
+    "name": "cici_a4_report",
+    "version": "1.0.0",
+    "parameters": {},
+    "entrypoint": "research_reporting.pdf:CiCiA4Report",
+    "implementation_sha256": "d7bae06dde7dce33f9861b7fca3afa97295e94544fe922434b176f26034fe6f3",
+    "definition_files": {
+      "src/research_reporting/__init__.py": "630a42328a61f9005676ee0343ce624b3c9cac97e81b9c6397d0943091252ef9",
+      "yao-secret-theme.md": "e46b97fe1470970242c238e50c56e67b43f9e9568dcc7058f71d6bb1fa69f837"
+    },
+    "dependencies": {
+      "reportlab": "4.5.1",
+      "PyMuPDF": "1.28.2",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "pages": 1,
+  "inputs": {
+    "research/hmm_market_timing/v2_experiments/20261204T120144593139Z/metrics.csv": "385c729385905364213235d7702dfce2da0c095417991849c5039731fa035149",
+    "research/hmm_market_timing/diagnostic_experiments/20261204T122807124365Z/paired_ratio_tests.csv": "d7b9ebda0f5e56f47e62cfc709cbceb3128a28efcc58e74267b20267c91b2446",
+    "research/hmm_market_timing/diagnostic_experiments/20261204T122807124365Z/study_receipt.json": "942d69db18bd583104df6e035cfe64d70e3c072ae2264d59b3e2c40c7f0e6dac",
+    "research/hmm_market_timing/horizon_experiments/20261204T112019769699Z/summary_common.csv": "543942a9b3058f05bd65659b23a4c0d2206ef55a9b4f264527209debf83a309c"
+  },
+  "displayed_metrics": [
+    {
+      "strategy": "hmm_1m",
+      "cagr": 0.08000729867366241,
+      "maximum_drawdown": -0.13524182103038174,
+      "sharpe": 0.6420959511936705
+    },
+    {
+      "strategy": "rule_top3",
+      "cagr": 0.08880536851828369,
+      "maximum_drawdown": -0.15663150138304172,
+      "sharpe": 0.5488430013665185
+    },
+    {
+      "strategy": "spy_buy_hold",
+      "cagr": 0.1417041799373726,
+      "maximum_drawdown": -0.3371724729089588,
+      "sharpe": 0.6997345661658576
+    },
+    {
+      "strategy": "spy_vol_cap",
+      "cagr": 0.08914102632179244,
+      "maximum_drawdown": -0.12303224827551773,
+      "sharpe": 0.6747421563932546
+    }
+  ],
+  "embedded_fonts": [
+    "AAAAAA+Antic-Regular",
+    "AAAAAA+CormorantGaramond-SemiBold",
+    "AAAAAA+Inter-Regular",
+    "AAAAAA+Inter-Medium",
+    "AAAAAA+Inter-SemiBold",
+    "AAAAAA+CormorantGaramond-Medium"
+  ],
+  "pdf_sha256": "932c25fac54459c8f5795ec31af2a45455786cf664b5ad90db5f5cbbd70068e4",
+  "preview_sha256": "2cfca649b5eb6dbdf8b12915a75c8af079027e387f0c335c740002f1d61a04fd",
+  "body_end_mm": 257.45854166666686,
+  "layout_note": "Compact one-page conclusion; body retains Inter 10.5pt with 1.35 leading and 120mm main column, full-width inference/table.",
+  "chinese_font_exception": "English report uses English brand; Chinese alias is recorded in theme metadata. No CJK page text or substitute glyphs."
+}

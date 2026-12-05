@@ -1,0 +1,21 @@
+schema_version: 1
+study_id: hmm_3state_volatility_persistence_v1
+protocol: study_plan.yaml
+status: frozen_execution_decisions_before_outcomes
+source_experiment: research/hmm_market_timing/experiments/20261204T105839062209Z
+decision_clock: XNYS close plus one minute on each stored session.
+feature_alignment: Reuse native_events and align_events with decision timestamps set to close plus one minute. Keep original source usable_ts floors, max stale limits and all ten feature transformations. Today's SPX bar is allowed in current variance only because it is a final accepted close; original feature release lags remain conservative.
+source_acceptance:
+  - Verify original artifact manifest before loading versions or calendars. Do not download or replace sources.
+  - Reuse accepted original source versions and finality evidence; exclude missing or invalid prices from target windows. Retain and count suspect observations, as in the earlier exploratory study.
+  - Source restatements, reconstructed availability and absent raw archives remain limitations. The inventory flags are not treated as cleared PIT validation.
+  - Future-target maturity is the latest original usable timestamp or native close-plus-one-minute across its entire price window, whichever is later. Require maturity strictly before refit.
+  - Save close-level target gaps, every carried feature cell, source quality counts and per-feature availability evidence.
+evaluation_dates: Derive from original saved 2000-01-03 through 2026-12-03 calendar. Begin forecasts only after 1260 complete feature observations and training ends before the first forecast. Score only complete next-21-session windows; do not extrapolate past final accepted SPX close.
+fit_policy: Three states, diagonal covariance, original seeds [7,19,43], 300 iterations, tolerance 0.01, min_covar 0.01; choose actually converged highest training likelihood. Expanding history, refit every 63 calendar rows. A failed refit remains an explicit unavailable block, without parameter changes.
+state_risk_calibration: Reuse canonical_risk_states with shrinkage 21 on complete training feature rows and mature forward-variance targets. Current-fit forward-filtered probabilities only. Forecast is posterior dot state-risk estimates; no regression or economic category mapping.
+interpretation: Fixed ratio bands below 0.8, between 0.8 and 1.2, above 1.2 mean decrease, stable, increase. Descriptive only.
+primary_inference: QLIKE HMM minus current-variance persistence; paired block draws 6000, primary 63 sessions, one-sided 5 percent centered-null bootstrap and basic upper bound exactly as study_plan.yaml. Sensitivities 21 and 126 reported without winner selection.
+notebook: research/hmm_market_timing/06_hmm_three_state_volatility.ipynb
+notebook_style: Short plain-English cells for question, data, forecast, loss comparison and result. No outside-scope section.
+artifacts: Unique frozen experiment with code/dependencies, source hashes, aligned features, fitted NPZ/JSON per refit, predictions, bootstrap summary and result. No overwriting earlier studies.

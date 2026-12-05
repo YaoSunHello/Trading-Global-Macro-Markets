@@ -1,0 +1,9 @@
+{
+  "source_manifest_sha256": "9cd36c19d0c9287d65420a95f1ace951af7617a4da87ed1b14573cd22ea4bdc1",
+  "renderer_sha256": "e3b8fd5d652be5e123e927c286222e52a4abe3a870cd9e850f07af5520765077",
+  "artifacts": {
+    "calibration_and_warnings.png": "03760d7dc385575b43254fcace0f26cd0ec4d10d2c727b0858d93baff4773ba1",
+    "paired_risk_losses.png": "1e12ac1db724cb08c9a67fe5ede4aaef2dffaa1752de1288da7cea969d83b0c4",
+    "risk_episodes.png": "997ec42c8cc17931235a798b6c0f6c652ebd201313edf05199ef6e73f1b6feb3"
+  }
+}

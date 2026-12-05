@@ -1,0 +1,10 @@
+{
+  "offline_replay_exact": true,
+  "accepted_prefix_preserved": true,
+  "observations_capped_at_target": true,
+  "source_clocks_before_cutoff": true,
+  "report_hashes_verified": true,
+  "regime_tests_passed": 35,
+  "pdf_pages": 3,
+  "human_visual_layout_review": "All three pages inspected by assistant; readable, no overlap or clipping. Human research review remains pending."
+}

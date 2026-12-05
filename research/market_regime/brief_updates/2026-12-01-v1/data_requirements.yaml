@@ -1,0 +1,103 @@
+study_id: market_regime_brief_20261201
+availability_policy: 1 December assessment reconstructed using data retrieved on 2
+  December; retain fixed source lag clocks, not historical live/PIT.
+data:
+- series_id: SPX.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: IXIC.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: XLY.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: XLP.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: HG.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: GC.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: VIX.close
+  provider: yahoo
+  field: close
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: US.TREASURY.CMT.10Y
+  provider: fred
+  field: value
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: US.BREAKEVEN.5Y
+  provider: fred
+  field: value
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: US.CREDIT.BAA10Y.SPREAD
+  provider: fred
+  field: value
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up
+- series_id: OIL.BRENT.SPOT
+  provider: fred
+  field: value
+  start: '2018-01-01'
+  end: '2026-12-01'
+  require_pit: false
+  end_tolerance_days: 12
+  purpose: Fixed detector input, including 200-observation trend plus five-year standardization
+    warm-up

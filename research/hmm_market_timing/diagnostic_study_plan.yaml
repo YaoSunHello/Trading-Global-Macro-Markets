@@ -1,0 +1,67 @@
+schema_version: 1
+study_id: hmm_portfolio_diagnostics_v1
+stage: exploratory_paired_timing_sensitivity
+research_question: Do HMM probabilities improve risk-adjusted portfolio performance over matched historical-frequency probabilities, do economic-state shifts lag market turning points, and is any edge sensitive to model window/state count?
+paper_references:
+  - url: https://www.ledoit.net/jef2008_abstract.htm
+    claim: Sharpe-difference inference must account for dependent/non-normal returns; the paper's specific method is studentized. This study uses a separately named paired circular block bootstrap, NOT an implementation of the exact Ledoit-Wolf test.
+hypothesis: HMM forecasts improve matched Sharpe and Sortino versus historical frequencies, without sign reversals across predeclared model variants. Timing diagnostics may identify delayed reactions but cannot causally explain all foregone CAGR.
+falsification_criteria: Paired intervals include zero or favor frequency baseline; edge reverses across windows/states; unmatched/leading or already-defensive states contradict a simple latency story.
+time_horizon: Fixed one-month category forecast, unchanged quarterly refit schedule and monthly portfolio formation.
+asset_search:
+  studies_checked: [research/studies.yaml, research/hmm_market_timing/V2_NATIVE_RESULTS.md, research/hmm_market_timing/v2_validation.json, research/hmm_market_timing/HORIZON_COMPARISON.md, research/releases/market_regime]
+  paths_checked: [src/research_library/validation.py, src/research_library/portfolio.py, research/hmm_market_timing/run.py, research/hmm_market_timing/portfolio_v2.py, research/market_regime/analysis.py, tests]
+  component_registry_queries: [bootstrap, Sharpe, Sortino, turning points, HMM fitting]
+  data_catalog_snapshot: diagnostic_data_catalog.csv
+  finding: Reuse saved HMM fits/probabilities, v2 observed returns/cash and frozen regime sleeves; reuse original _fit and shared forward filter for a small fixed model grid. Existing bootstrap supports means/Sharpe-specific cells, not paired Sharpe/Sortino; no reusable retrospective turning-point detector found.
+data_requirements: v2_data_requirements.yaml
+gap_assessment: diagnostic_gap_assessment.json
+gap_decisions:
+  - Exact existing frozen features, labels, 35 ETFs, v2 native-currency return approximation and shared dates; no collection, FX conversion or new ETF list.
+  - Missing original Yahoo archives, observed-price gaps and earlier adjustment concerns persist.
+reuse:
+  reused: [causal_hmm_filter@1.0.0, native_index_portfolio@1.0.0, training_regime_sleeves@1.0.0 through saved v2 weights, research.hmm_market_timing.run._fit, research_library.hmm.forecast_probabilities, signal_backtest.provenance.FrozenRun, research_reporting]
+  extended: [Internal circular-block index generator factored from paired_block_mean without changing that public numerical contract]
+  added: [paired_ratio_bootstrap@1.0.0, retrospective_turning_points@1.0.0]
+  new_implementation_rationale: New statistics/turning-point contracts are not covered by existing registered modules; no duplicate HMM, execution or sleeve-ranking engine.
+methodology:
+  universe: Original v2 native-currency approximation with all FX omitted, common cash proxy and fixed asynchronous valuation-fill limitations.
+  primary_outcomes: [paired_Sharpe_difference, paired_Sortino_difference]
+  benchmarks:
+    - static_initial_frequencies: Freeze five label probabilities from first v1 training window, Laplace smoothing as originally implemented; do not use full-sample frequencies. Reuse identical evolving training-only sleeve weights.
+    - expanding_training_frequencies: Supplementary v1 base probabilities updated each training refit, never future labels.
+  execution_and_costs: Exact frozen v2 50/50 core/sleeve, 21-observation formation, 4pp band, next-valuation-close fills and 10bps per traded dollar. Primary volatility cap 10%; no-cap counterpart is diagnostic. Hold all controls fixed when replacing probability vectors.
+  availability_and_survivorship: All prior caveats; every scaler, model, economic-label map and fitted artifact remains training-only. Retrospective turning points never enter trading inputs.
+  validation_and_robustness:
+    - Replay original v2 capped and uncapped HMM equity curves to numerical tolerance before accepting comparisons.
+    - Paired circular moving-block bootstrap of daily cash-excess return series, preserving XNYS calendar gaps and pairing models. Primary block 63 trading rows, 6000 draws, seed 20261204; block sensitivities 21 and 126.
+    - Sharpe is mean excess return / sample standard deviation * sqrt(252). Sortino uses sqrt(mean(min(excess,0)^2)) over ALL valid observations, minimum acceptable return equals cash.
+    - Report 95% percentile intervals and 97.5% Bonferroni intervals for the two primary capped HMM-versus-static ratio differences. Supplementary comparisons are exploratory. If p-values are provided they are approximate centered-bootstrap tail measures, not an exact studentized Ledoit-Wolf test.
+    - Fixed grid of latent states [2,3] crossed with trailing windows [756,2520] XNYS rows; existing five-state expanding fit is the reference, not re-tuned. All forecasts remain one-month ahead. Same original refit dates and portfolio schedule.
+    - Grid uses seeds [7,19,43], diagonal covariance, tolerance 0.01, min_covar 0.01, max_iterations 1000 fixed before outcomes; choose finite actually converged training likelihood with original _fit. Fail visibly if none converge; no performance-selected fallback.
+    - Training windows retain missing rows and sequence lengths. Early ten-year windows have fewer than ten usable years because common features begin in 2011. Report full-sample results and a secondary subperiod starting once every ten-year refit has a complete nominal window after feature inception. Do not label early partial history as ten usable years.
+    - Keep original expanding training-only ETF sleeve ranks unchanged across HMM variants to isolate forecast-parameter sensitivity. Only HMM scaler, emissions, transition matrix and soft economic map use rolling windows.
+    - Preserve separate fitted NPZ files, training hash/dates/usable rows, scaler, feature order, seeds, diagnostics, forecast intervals and map for every new variant/refit.
+    - Sensitivity family reports Bonferroni 99.5% intervals for five HMM specifications times two ratio measures versus the same matched static baseline; do not choose a winner for deployment.
+  transition_timing:
+    price: Frozen SPY adjusted level; dates on original XNYS calendar.
+    turning_points: Retrospective alternating 10% reversal pivots; 20% reversal sensitivity. Save pivot date AND later confirmation date; omit unconfirmed last extrema. Not a tradable signal.
+    forecast_shifts: Before-open one-month forecast economic argmax category changes and defensive-probability crossings. Never compare raw numerical state IDs across refits.
+    defensive_labels: [STAGFLATION, EARLY_RECESSION, LATE_RECESSION]
+    defensive_signal: Combined probability >=0.5; five-consecutive-XNYS-observation persistence with no backdating. Rule-model defensive categories are a comparator.
+    matching: At each peak seek defensive entry, at trough seek risk-on entry. If already in the desired state, use latest entry within preceding 63 sessions; otherwise first subsequent entry within 63 sessions. Match each event once; report unmatched and already-desired counts, signed mean/median lag and range.
+    argmax_matching: Separate nearest named-category change within +/-63 sessions, one-to-one; descriptive only, as not every category change is directional or defensive.
+    formation_delay: Report forecast transition to next allowed portfolio formation and actual next-valuation fill; distinguish model lag from monthly trading cadence.
+    gap_attribution: Exact observed uncapped HMM versus SPY CAGR gap; additive log-return differences on SPY up/down days and first 63-session post-trough/post-peak windows. This is retrospective contribution accounting, NOT causal attribution of the CAGR gap to latency.
+  exploratory_vs_confirmatory: Historical results, horizon choice and ETF universe already inspected. Bootstrap conditions on realized strategies and does not include full re-estimation/model-selection uncertainty. Native-currency comparison is not actual base-currency unhedged account performance; risk-adjusted differences are not automatically alpha.
+components:
+  - {name: paired_ratio_bootstrap, version: '1.0.0', parameters: {block_length: 63, draws: 6000, seed: 20261204, confidence: 0.95}}
+  - {name: retrospective_turning_points, version: '1.0.0', parameters: {reversal: 0.10}}
+fitted_models: []
+fitted_artifact_policy: Separate variant/refit parameters and metadata, with training dates, preprocessing scopes, feature order, seeds and hashes, retained in each new experiment.
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.diagnostics
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md
+timing_boundary_review:
+  reason: An initial audit using only the OOS price segment can create a start-boundary pivot; recent events also have fewer than 63 follow-up sessions. These are measurement corrections, not trading/model retuning.
+  policy: Initialize reversal pivots on the full retained pre-2016 SPY history, then restrict pivot dates to the OOS window. Retain explicit right-censor flags and follow-up counts. Retain the earlier run unchanged.
+  probability_filter_disclosure: The five-observation persistence rule is only a timing diagnostic and is absent from the actual probability-blended portfolio. Also report raw 0.5 crossings to separate confirmation delay from forecast response. All price reversal/matching thresholds and all fit/portfolio parameters stay fixed.

@@ -1,0 +1,10 @@
+{
+  "fit_id": "fit-014",
+  "training_end": "2019-10-11 00:00:00",
+  "cutoff": "2019-10-14 20:01:00+00:00",
+  "latest_target_maturity": "2019-10-12 04:00:00+00:00",
+  "training_rows": 2120,
+  "seed": 43,
+  "original_fit_npz_sha256": "2b9b31194308125699f26c002da7bfe33d8ac9481a707afba1c07768d9bf7b18",
+  "training_hash": "d78e1c8119c4654b1496c46029a818a96ce9a83466f3c0ea81246064ea6b5c52"
+}

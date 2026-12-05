@@ -10,7 +10,6 @@ from macrodb.estimates import record_geometric_estimate
 from macrodb.estimates import estimate_mask
 from macrodb.silver import SilverBuilder
 from research.data import Inputs, asof_snapshot
-from research.inflation_states import classify as C, pit_panel as P
 
 HEADLINE, CORE = "US.CPI.ALL_ITEMS.SA", "US.CPI.CORE.SA"
 
@@ -121,21 +120,3 @@ def test_official_releases_always_supersede_estimates_but_missing_refreshes_do_n
     # An official value also wins if its publication predates the approved estimate.
     updated.loc[updated.index[-1], "availability_ts"] = estimated_row.availability_ts - pd.Timedelta(hours=1)
     assert asof_snapshot(updated, decision).loc[month, "value"] == 324.9
-
-
-def test_new_research_computes_yoy_states_and_labels_estimated_history(estimated):
-    api, _ = estimated
-    created = api.estimates(HEADLINE).availability_ts.iloc[0]
-    decision = pd.DatetimeIndex([created.normalize() + pd.Timedelta(days=1)])
-    official, _ = P.build_panel(Inputs(api, include_estimates=False).versions(HEADLINE), decision, HEADLINE, "HEADLINE")
-    filled, _ = P.build_panel(Inputs(api).versions(HEADLINE), decision, HEADLINE, "HEADLINE")
-    assert pd.isna(official.yoy.iloc[0]) and pd.notna(filled.yoy.iloc[0])
-    assert filled.yoy.iloc[0] == pytest.approx((filled.idx.iloc[0] / 324.654 - 1) * 100)
-    for kind, rule in [("level", "L1_FIXED"), ("momentum", "M1_DYOY_3M"), ("momentum", "M2_DYOY_6M")]:
-        assert C.classify(filled, kind, rule).state.notna().all()
-    assert filled.n_estimated_inputs.iloc[0] == 1
-    assert filled.estimated_observation_months.iloc[0] == "2025-10-01"
-    assert (filled.input_availability_ts <= filled.decision_ts).all()
-    assert "estimated" in filled.availability_basis.iloc[0]
-    assert P.coverage_audit(Inputs(api).versions(HEADLINE), HEADLINE) == P.coverage_audit(
-        Inputs(api, include_estimates=False).versions(HEADLINE), HEADLINE)

@@ -1,0 +1,10 @@
+{
+  "fit_id": "fit-030",
+  "training_end": "2023-10-13 00:00:00",
+  "cutoff": "2023-10-16 20:01:00+00:00",
+  "latest_target_maturity": "2023-10-14 04:00:00+00:00",
+  "training_rows": 3128,
+  "seed": 43,
+  "original_fit_npz_sha256": "024b98917c73ef30631952f3c731d7cce7a5bbf9e25b7979da1baa50ea0c4211",
+  "training_hash": "6c4c9d4e10de6f8e84f9f6827e92eb8c7d65b7c102ced4308f7351741ba8fd2b"
+}

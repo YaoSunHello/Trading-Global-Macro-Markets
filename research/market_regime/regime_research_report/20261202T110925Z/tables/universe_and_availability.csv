@@ -1,0 +1,47 @@
+segment_id,exposure_name,ticker,name,isin,asset_class,class_label,instrument_id,available,reason,currency,display_label
+CR-EUR-FIN,EUR financial-sector investment grade,IS3B,iShares € Corp Bond Financials UCITS ETF EUR (Dist),IE00B87RLX93,corporate_credit,Corporate credit,ETF38,True,,EUR,Euro financial corporate bonds
+CR-EUR-HY,EUR high yield,IHYG,iShares EUR High Yield Corp Bond UCITS ETF,IE00B66F4759,corporate_credit,Corporate credit,,False,No price history in the regime study or MacroDB,,
+CR-EUR-IG,EUR investment grade,IEAC,iShares Core € Corp Bond UCITS ETF EUR (Dist),IE00B3F81R35,corporate_credit,Corporate credit,ETF35,True,,EUR,Euro investment-grade corporate bonds
+CR-EUR-NONFIN,EUR non-financial investment grade,EEXF,iShares € Corp Bond ex-Financials UCITS ETF EUR (Dist),IE00B4L5ZG21,corporate_credit,Corporate credit,ETF39,False,Issuer ISIN/trading-line identity unverified; withheld from empirical comparisons,GBP,Euro non-financial corporate bonds
+CR-USD-HY,USD high yield,IHYU,iShares $ High Yield Corp Bond UCITS ETF USD (Dist),IE00B4PY7Y77,corporate_credit,Corporate credit,ETF36,True,,USD,USD high-yield corporate bonds
+CR-USD-IG,USD investment grade,LQDE,iShares $ Corp Bond UCITS ETF USD (Dist),IE0032895942,corporate_credit,Corporate credit,ETF34,True,,USD,USD investment-grade corporate bonds
+CR-USD-IG-SHORT,Short-duration USD investment grade,SDIG,iShares $ Short Duration Corp Bond UCITS ETF USD (Dist),IE00BCRY5Y77,corporate_credit,Corporate credit,ETF37,True,,USD,USD short-duration corporate bonds
+EQ-DM-LMC,Developed large and mid cap,SWDA,iShares Core MSCI World UCITS ETF USD (Acc),IE00B4L5Y983,equity,Regional and broad equity,ETF06,True,,GBP,Developed-market equities
+EQ-EM-ALLCAP,Emerging all cap,EIMI,iShares Core MSCI EM IMI UCITS ETF USD (Acc),IE00BKM4GZ66,equity,Regional and broad equity,ETF04,True,,USD,Emerging-market equities
+EQ-EUROPE,Developed Europe large and mid cap,IMEU,iShares Core MSCI Europe UCITS ETF EUR (Dist),IE00B1YZSC51,equity,Regional and broad equity,ETF03,True,,GBP,European equities
+EQ-GLOBAL-ALLCAP,Global all cap,SPYI,SPDR MSCI ACWI IMI UCITS ETF (Acc),IE00B3YLTY66,equity,Regional and broad equity,,False,No price history in the regime study or MacroDB,,
+EQ-GLOBAL-LMC,Global (DM+EM) large and mid cap,SSAC,iShares MSCI All Country World UCITS ETF USD (Acc),IE00B6R52259,equity,Regional and broad equity,,False,No price history in the regime study or MacroDB,,
+EQ-JAPAN,Japan,IJPA,iShares Core MSCI Japan IMI UCITS ETF USD (Acc),IE00B4L5YX21,equity,Regional and broad equity,ETF05,True,,USD,Japan equities
+EQ-US-LARGE,US large cap,CSPX,iShares Core S&P 500 UCITS ETF USD (Acc),IE00B5BMR087,equity,Regional and broad equity,ETF01,True,,USD,US large-cap equities
+EQ-US-NASDAQ100,Nasdaq-100,EQQQ,Invesco EQQQ NASDAQ-100 UCITS ETF Dist,IE0032077012,equity,Regional and broad equity,ETF08,False,Issuer ISIN/trading-line identity unverified; withheld from empirical comparisons,GBP,Nasdaq-100 equities
+EQ-US-SMALL,US small cap,R2US,State Street SPDR Russell 2000 U.S. Small Cap UCITS ETF (Acc),IE00BJ38QD84,equity,Regional and broad equity,ETF02,True,,USD,US small-cap equities
+GOV-EM-LOCAL,EM local-currency government,SEML,iShares J.P. Morgan EM Local Govt Bond UCITS ETF USD (Dist),IE00B5M4WH52,government_bond,Government bonds,ETF33,False,Issuer ISIN/trading-line identity unverified; withheld from empirical comparisons,GBP,"EM government bonds, local-currency"
+GOV-EM-USD,EM USD sovereign and quasi-sovereign,IEMB,iShares J.P. Morgan $ EM Bond UCITS ETF USD (Dist),IE00B2NPKV68,government_bond,Government bonds,ETF32,True,,USD,"EM government bonds, USD-denominated"
+GOV-EUR-1-3,Euro government 1-3y,IBGS,iShares € Govt Bond 1-3yr UCITS ETF EUR (Dist),IE00B14X4Q57,government_bond,Government bonds,ETF29,True,,GBP,"Euro government bonds, 1–3yr"
+GOV-EUR-15-30,Euro government 15-30y,IBGL,iShares € Govt Bond 15-30yr UCITS ETF EUR (Dist),IE00B1FZS913,government_bond,Government bonds,ETF30,True,,GBP,"Euro government bonds, 15–30yr"
+GOV-G7-ALL,"G7 government, all maturities",IGLO,iShares Global Govt Bond UCITS ETF USD (Dist),IE00B3F81K65,government_bond,Government bonds,ETF31,True,,USD,G7 government bonds
+GOV-GBP-ALL,"UK gilts, all maturities",IGLT,iShares Core UK Gilts UCITS ETF,IE00B1FZSB30,government_bond,Government bonds,,False,No price history in the regime study or MacroDB,,
+GOV-US-1-3,US Treasury 1-3y,IBTS,iShares $ Treasury Bond 1-3yr UCITS ETF USD (Dist),IE00B14X4S71,government_bond,Government bonds,ETF25,True,,GBP,US 1–3yr Treasuries
+GOV-US-20P,US Treasury 20y+,IDTL,iShares $ Treasury Bond 20+yr UCITS ETF USD (Dist),IE00BSKRJZ44,government_bond,Government bonds,ETF27,True,,USD,US long-term Treasuries
+GOV-US-7-10,US Treasury 7-10y,IBTM,iShares $ Treasury Bond 7-10yr UCITS ETF USD (Dist),IE00B1FZS798,government_bond,Government bonds,ETF26,True,,GBP,US 7–10yr Treasuries
+IL-GBP,UK index-linked gilts,INXG,iShares GBP Index-Linked Gilts UCITS ETF,IE00B1FZSD53,inflation_linked,Inflation-linked bonds,,False,No price history in the regime study or MacroDB,,
+IL-GLOBAL,Global inflation-linked,SGIL,iShares Global Inflation Linked Govt Bond UCITS ETF,IE00B3B8PX14,inflation_linked,Inflation-linked bonds,,False,No price history in the regime study or MacroDB,,
+IL-US,US TIPS,ITPS,iShares $ TIPS UCITS ETF USD (Acc),IE00B1FZSC47,inflation_linked,Inflation-linked bonds,ETF28,True,,GBP,US inflation-linked Treasuries
+MM-EUR,EUR money market / overnight,XEON,Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C,LU0290358497,money_market,Money market,,False,No price history in the regime study or MacroDB,,
+SEC-GL-SEMI,semiconductors (global industry),SEMI,iShares MSCI Global Semiconductors UCITS ETF USD (Acc),IE000I8KRLL9,equity_sector,Equity sectors,ETF15,True,,GBP,Global semiconductor equities
+SEC-US-COMM,US communication services,IUCM,iShares S&P 500 Communication Sector UCITS ETF,IE00BDDRF478,equity_sector,Equity sectors,,False,No price history in the regime study or MacroDB,,
+SEC-US-DISCR,US consumer discretionary,SXLY,State Street SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF (Acc),IE00BWBXM278,equity_sector,Equity sectors,ETF22,True,,USD,US consumer-discretionary equities
+SEC-US-ENERGY,US energy,SXLE,State Street SPDR S&P U.S. Energy Select Sector UCITS ETF (Acc),IE00BWBXM492,equity_sector,Equity sectors,ETF19,True,,USD,US energy equities
+SEC-US-FIN,US financials,SXLF,State Street SPDR S&P U.S. Financials Select Sector UCITS ETF (Acc),IE00BWBXM500,equity_sector,Equity sectors,ETF16,True,,USD,US financial equities
+SEC-US-HEALTH,US health care,SXLV,State Street SPDR S&P U.S. Health Care Select Sector UCITS ETF (Acc),IE00BWBXM617,equity_sector,Equity sectors,ETF17,True,,USD,US health-care equities
+SEC-US-IND,US industrials,SXLI,State Street SPDR S&P U.S. Industrials Select Sector UCITS ETF (Acc),IE00BWBXM724,equity_sector,Equity sectors,ETF18,True,,USD,US industrial equities
+SEC-US-MAT,US materials,SXLB,State Street SPDR S&P U.S. Materials Select Sector UCITS ETF (Acc),IE00BWBXM831,equity_sector,Equity sectors,ETF20,True,,USD,US materials equities
+SEC-US-REIT,US real estate / REITs,IUSP,iShares US Property Yield UCITS ETF USD (Dist),IE00B1FZSF77,equity_sector,Equity sectors,ETF24,True,,GBP,US property equities
+SEC-US-STAPLES,US consumer staples,SXLP,State Street SPDR S&P U.S. Consumer Staples Select Sector UCITS ETF (Acc),IE00BWBXM385,equity_sector,Equity sectors,ETF21,True,,USD,US consumer-staples equities
+SEC-US-TECH,US technology,SXLK,State Street SPDR S&P U.S. Technology Select Sector UCITS ETF (Acc),IE00BWBXM948,equity_sector,Equity sectors,ETF14,True,,USD,US technology equities
+SEC-US-UTIL,US utilities,SXLU,State Street SPDR S&P U.S. Utilities Select Sector UCITS ETF (Acc),IE00BWBXMB69,equity_sector,Equity sectors,ETF23,True,,USD,US utility equities
+STY-GLOBAL-MINVOL,Developed minimum volatility,MVOL,iShares Edge MSCI World Minimum Volatility UCITS ETF USD (Acc),IE00B8FHGS14,equity_factor,Equity factors,ETF13,True,,USD,Developed-market low-volatility equities
+STY-GLOBAL-MOMENTUM,Developed momentum factor,IWMO,iShares Edge MSCI World Momentum Factor UCITS ETF USD (Acc),IE00BP3QZ825,equity_factor,Equity factors,ETF12,True,,USD,Developed-market momentum equities
+STY-GLOBAL-QUALITY,Developed quality factor,IWQU,iShares Edge MSCI World Quality Factor UCITS ETF USD (Acc),IE00BP3QZ601,equity_factor,Equity factors,ETF11,True,,USD,Developed-market quality equities
+STY-GLOBAL-VALUE,Developed value factor,IWVL,iShares Edge MSCI World Value Factor UCITS ETF USD (Acc),IE00BP3QZB59,equity_factor,Equity factors,ETF09,True,,USD,Developed-market value equities
+STY-US-DIVIDEND,US dividend growth,USDV,State Street SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist),IE00B6YX5D40,equity_factor,Equity factors,ETF10,True,,GBP,US dividend-growth equities

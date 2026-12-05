@@ -1,0 +1,717 @@
+# Exposure taxonomy, DRAFT. Written before any quality metric or score was computed.
+# reference_benchmark_proposed is a working proposal from names only: NOT verified against fund documents.
+# seed_candidates are identity leads from docs/ETF_CANDIDATE_INVENTORY.json: not verified, not the population.
+schema_version: 1
+status: draft_pending_owner_review
+peer_rules:
+  partition_by:
+  - peer_group  # coarser than segment_id; segment_id still defines Fit (exposure matching)
+  - hedge_treatment
+  - material_factor_methodology
+  - duration_bucket
+  - credit_bucket
+  descriptive_tags_only:
+  - segment_id
+  - benchmark_family
+  - replication_type
+  - distribution_policy
+  - domicile
+  - ucits
+  - listing_currency
+  normalisation: Different benchmark families/return variants stay peers only after return-basis checks.
+materiality_provisional:
+  broad_market_equity:
+    market_cap_coverage_pp: 5
+    top10_weight_pp: 5
+    country_active_review_pp: 3
+    sector_active_review_pp: 5
+  all_other_segments: null
+segments:
+- segment_id: EQ-GLOBAL-LMC
+  peer_group: PG-EQ-BROAD
+  exposure_name: Global (DM+EM) large and mid cap
+  asset_class: equity
+  required_coverage: Developed and emerging, large and mid cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: MSCI ACWI net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF07
+- segment_id: EQ-GLOBAL-ALLCAP
+  peer_group: PG-EQ-BROAD
+  exposure_name: Global all cap
+  asset_class: equity
+  required_coverage: Developed and emerging including small cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: EQ-DM-LMC
+  peer_group: PG-EQ-BROAD
+  exposure_name: Developed large and mid cap
+  asset_class: equity
+  required_coverage: Developed only, large and mid cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: MSCI World net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF06
+- segment_id: EQ-EM-ALLCAP
+  peer_group: EQ-EM-ALLCAP
+  exposure_name: Emerging all cap
+  asset_class: equity
+  required_coverage: Emerging, including small cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: MSCI EM IMI net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF04
+- segment_id: EQ-EM-LMC
+  peer_group: EQ-EM-LMC
+  exposure_name: Emerging large and mid cap
+  asset_class: equity
+  required_coverage: Emerging, large and mid cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: EQ-US-LARGE
+  peer_group: PG-EQ-BROAD
+  exposure_name: US large cap
+  asset_class: equity
+  required_coverage: US large cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: S&P 500 net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF01
+- segment_id: EQ-US-SMALL
+  peer_group: EQ-US-SMALL
+  exposure_name: US small cap
+  asset_class: equity
+  required_coverage: US small cap
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: Russell 2000 net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF02
+- segment_id: EQ-US-NASDAQ100
+  peer_group: PG-EQ-BROAD
+  exposure_name: Nasdaq-100
+  asset_class: equity
+  required_coverage: Nasdaq-100 methodology
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: Nasdaq-100 net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF08
+- segment_id: EQ-EUROPE
+  peer_group: PG-EQ-BROAD
+  exposure_name: Developed Europe large and mid cap
+  asset_class: equity
+  required_coverage: Developed Europe
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: MSCI Europe net
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF03
+- segment_id: EQ-JAPAN
+  peer_group: PG-EQ-BROAD
+  exposure_name: Japan
+  asset_class: equity
+  required_coverage: Japan
+  excluded_features: Deliberate factor tilts, leverage, ESG screens unless the segment says so
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF05
+- segment_id: STY-GLOBAL-VALUE
+  peer_group: STY-GLOBAL-VALUE
+  exposure_name: Developed value factor
+  asset_class: equity_factor
+  required_coverage: Developed, stated value methodology
+  excluded_features: Other factor objectives
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF09
+- segment_id: STY-GLOBAL-QUALITY
+  peer_group: STY-GLOBAL-QUALITY
+  exposure_name: Developed quality factor
+  asset_class: equity_factor
+  required_coverage: Developed, stated quality methodology
+  excluded_features: Other factor objectives
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF11
+- segment_id: STY-GLOBAL-MOMENTUM
+  peer_group: STY-GLOBAL-MOMENTUM
+  exposure_name: Developed momentum factor
+  asset_class: equity_factor
+  required_coverage: Developed, stated momentum methodology
+  excluded_features: Other factor objectives
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF12
+- segment_id: STY-GLOBAL-MINVOL
+  peer_group: STY-GLOBAL-MINVOL
+  exposure_name: Developed minimum volatility
+  asset_class: equity_factor
+  required_coverage: Developed, stated minimum-volatility methodology
+  excluded_features: Other factor objectives
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF13
+- segment_id: STY-US-DIVIDEND
+  peer_group: STY-US-DIVIDEND
+  exposure_name: US dividend growth
+  asset_class: equity_factor
+  required_coverage: US, stated dividend methodology
+  excluded_features: Other factor objectives
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF10
+- segment_id: SEC-US-TECH
+  peer_group: PG-SEC-US
+  exposure_name: US technology
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF14
+- segment_id: SEC-GL-SEMI
+  peer_group: SEC-GL-SEMI
+  exposure_name: semiconductors (global industry)
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF15
+- segment_id: SEC-US-FIN
+  peer_group: PG-SEC-US
+  exposure_name: US financials
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF16
+- segment_id: SEC-US-HEALTH
+  peer_group: PG-SEC-US
+  exposure_name: US health care
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF17
+- segment_id: SEC-US-IND
+  peer_group: PG-SEC-US
+  exposure_name: US industrials
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF18
+- segment_id: SEC-US-ENERGY
+  peer_group: PG-SEC-US
+  exposure_name: US energy
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF19
+- segment_id: SEC-US-MAT
+  peer_group: PG-SEC-US
+  exposure_name: US materials
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF20
+- segment_id: SEC-US-STAPLES
+  peer_group: PG-SEC-US
+  exposure_name: US consumer staples
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF21
+- segment_id: SEC-US-DISCR
+  peer_group: PG-SEC-US
+  exposure_name: US consumer discretionary
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF22
+- segment_id: SEC-US-UTIL
+  peer_group: PG-SEC-US
+  exposure_name: US utilities
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF23
+- segment_id: SEC-US-REIT
+  peer_group: PG-SEC-US
+  exposure_name: US real estate / REITs
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF24
+- segment_id: SEC-US-COMM
+  peer_group: PG-SEC-US
+  exposure_name: US communication services
+  asset_class: equity_sector
+  required_coverage: Stated industry classification; differing sector standards or caps are recorded differences
+  excluded_features: Other sectors, leverage
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: GOV-US-1-3
+  peer_group: PG-GOV-SHORT
+  exposure_name: US Treasury 1-3y
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF25
+- segment_id: GOV-US-7-10
+  peer_group: GOV-US-7-10
+  exposure_name: US Treasury 7-10y
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF26
+- segment_id: GOV-US-20P
+  peer_group: PG-GOV-LONG
+  exposure_name: US Treasury 20y+
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF27
+- segment_id: GOV-EUR-1-3
+  peer_group: PG-GOV-SHORT
+  exposure_name: Euro government 1-3y
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF29
+- segment_id: GOV-EUR-15-30
+  peer_group: PG-GOV-LONG
+  exposure_name: Euro government 15-30y
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF30
+- segment_id: GOV-G7-ALL
+  peer_group: PG-GOV-ALLMAT
+  exposure_name: G7 government, all maturities
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF31
+- segment_id: GOV-GBP-ALL
+  peer_group: PG-GOV-ALLMAT
+  exposure_name: UK gilts, all maturities
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: GOV-EM-USD
+  peer_group: PG-GOV-EM
+  exposure_name: EM USD sovereign and quasi-sovereign
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF32
+- segment_id: GOV-EM-LOCAL
+  peer_group: PG-GOV-EM
+  exposure_name: EM local-currency government
+  asset_class: government_bond
+  required_coverage: Stated issuer, currency and maturity bucket
+  excluded_features: Other duration or credit buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF33
+- segment_id: IL-US
+  peer_group: PG-IL
+  exposure_name: US TIPS
+  asset_class: inflation_linked
+  required_coverage: Stated inflation reference and market
+  excluded_features: Nominal bonds
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF28
+- segment_id: IL-GBP
+  peer_group: PG-IL
+  exposure_name: UK index-linked gilts
+  asset_class: inflation_linked
+  required_coverage: Stated inflation reference and market
+  excluded_features: Nominal bonds
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: IL-EUR
+  peer_group: PG-IL
+  exposure_name: Euro inflation-linked
+  asset_class: inflation_linked
+  required_coverage: Stated inflation reference and market
+  excluded_features: Nominal bonds
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: IL-GLOBAL
+  peer_group: PG-IL
+  exposure_name: Global inflation-linked
+  asset_class: inflation_linked
+  required_coverage: Stated inflation reference and market
+  excluded_features: Nominal bonds
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: CR-USD-IG
+  peer_group: PG-CR-IG-MID
+  exposure_name: USD investment grade
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF34
+- segment_id: CR-USD-IG-SHORT
+  peer_group: CR-USD-IG-SHORT
+  exposure_name: Short-duration USD investment grade
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF37
+- segment_id: CR-EUR-IG
+  peer_group: PG-CR-IG-MID
+  exposure_name: EUR investment grade
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF35
+- segment_id: CR-EUR-FIN
+  peer_group: PG-CR-IG-MID
+  exposure_name: EUR financial-sector investment grade
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF38
+- segment_id: CR-EUR-NONFIN
+  peer_group: PG-CR-IG-MID
+  exposure_name: EUR non-financial investment grade
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF39
+- segment_id: CR-USD-HY
+  peer_group: PG-CR-HY
+  exposure_name: USD high yield
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates:
+  - ETF36
+- segment_id: CR-EUR-HY
+  peer_group: PG-CR-HY
+  exposure_name: EUR high yield
+  asset_class: corporate_credit
+  required_coverage: Stated currency, quality, sector and duration rules
+  excluded_features: Other quality or duration buckets
+  currency_treatment: unhedged and hedged variants are separate peer groups
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: MM-USD
+  peer_group: PG-MM
+  exposure_name: USD money market / overnight
+  asset_class: money_market
+  required_coverage: USD short-term or overnight rate exposure
+  excluded_features: Duration or credit beyond money-market rules
+  currency_treatment: USD exposure
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: MM-EUR
+  peer_group: PG-MM
+  exposure_name: EUR money market / overnight
+  asset_class: money_market
+  required_coverage: EUR short-term or overnight rate exposure
+  excluded_features: Duration or credit beyond money-market rules
+  currency_treatment: EUR exposure
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+- segment_id: MM-GBP
+  peer_group: PG-MM
+  exposure_name: GBP money market / overnight
+  asset_class: money_market
+  required_coverage: GBP short-term or overnight rate exposure
+  excluded_features: Duration or credit beyond money-market rules
+  currency_treatment: GBP exposure
+  reference_benchmark_proposed: null
+  reference_benchmark_verified: false
+  seed_candidates: []
+
+# Proposed peer groups (1 Dec 2026, pending owner review). Merges obey the partition rules above:
+# hedging, factor methodology, duration and credit are never mixed. Segments not listed in a merged group
+# are their own peer group. Whether a group meets the profile peer minimum is reported by the factual table.
+peer_groups:
+- peer_group: PG-EQ-BROAD
+  label: Broad unhedged equity, global/developed/US/Europe/Japan, market-cap weighted
+  merged: true
+  member_segments:
+  - EQ-GLOBAL-LMC
+  - EQ-GLOBAL-ALLCAP
+  - EQ-DM-LMC
+  - EQ-US-LARGE
+  - EQ-US-NASDAQ100
+  - EQ-EUROPE
+  - EQ-JAPAN
+  rationale: "No factor tilt and no hedge, so the plan's partition attributes do not differ. Regional index and withholding-tax effects differ across members; compare tracking difference only after return-basis checks. Emerging markets and US small cap are kept out because their implementation frictions differ more."
+- peer_group: PG-SEC-US
+  label: US equity sectors and real estate
+  merged: true
+  member_segments:
+  - SEC-US-TECH
+  - SEC-US-FIN
+  - SEC-US-HEALTH
+  - SEC-US-IND
+  - SEC-US-ENERGY
+  - SEC-US-MAT
+  - SEC-US-STAPLES
+  - SEC-US-DISCR
+  - SEC-US-UTIL
+  - SEC-US-REIT
+  - SEC-US-COMM
+  rationale: "Same asset class, region and unhedged currency treatment; index concentration differs by sector (capped indices), which matters for tracking error. Global semiconductors stays out because it carries an ESG screen."
+- peer_group: PG-GOV-SHORT
+  label: Government bonds, 1-3 years
+  merged: true
+  member_segments:
+  - GOV-US-1-3
+  - GOV-EUR-1-3
+  rationale: "Same duration and credit bucket; currency differs."
+- peer_group: PG-GOV-LONG
+  label: Government bonds, 15 years and longer
+  merged: true
+  member_segments:
+  - GOV-US-20P
+  - GOV-EUR-15-30
+  rationale: "Same duration and credit bucket; currency differs."
+- peer_group: PG-GOV-ALLMAT
+  label: Government bonds, all maturities
+  merged: true
+  member_segments:
+  - GOV-G7-ALL
+  - GOV-GBP-ALL
+  rationale: "Same duration and credit bucket; currency and issuer set differ."
+- peer_group: PG-GOV-EM
+  label: Emerging market government bonds
+  merged: true
+  member_segments:
+  - GOV-EM-USD
+  - GOV-EM-LOCAL
+  rationale: "Hard-currency and local-currency exposures carry different currency risk; kept together only as a proposal."
+- peer_group: PG-IL
+  label: Inflation-linked government bonds
+  merged: true
+  member_segments:
+  - IL-US
+  - IL-GBP
+  - IL-EUR
+  - IL-GLOBAL
+  rationale: "Same credit bucket and inflation-linked structure; currency and market differ."
+- peer_group: PG-CR-IG-MID
+  label: Investment-grade corporate credit, intermediate duration
+  merged: true
+  member_segments:
+  - CR-USD-IG
+  - CR-EUR-IG
+  - CR-EUR-FIN
+  - CR-EUR-NONFIN
+  rationale: "Same credit and duration bucket; currency and sector split differ."
+- peer_group: PG-CR-HY
+  label: High-yield corporate credit
+  merged: true
+  member_segments:
+  - CR-USD-HY
+  - CR-EUR-HY
+  rationale: "Same credit bucket; currency differs."
+- peer_group: PG-MM
+  label: Money market and overnight rate
+  merged: true
+  member_segments:
+  - MM-USD
+  - MM-EUR
+  - MM-GBP
+  rationale: "Same duration and credit treatment; reference rate and currency differ."
+- peer_group: EQ-EM-ALLCAP
+  label: EQ-EM-ALLCAP
+  merged: false
+  member_segments: [EQ-EM-ALLCAP]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: EQ-EM-LMC
+  label: EQ-EM-LMC
+  merged: false
+  member_segments: [EQ-EM-LMC]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: EQ-US-SMALL
+  label: EQ-US-SMALL
+  merged: false
+  member_segments: [EQ-US-SMALL]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: STY-GLOBAL-VALUE
+  label: STY-GLOBAL-VALUE
+  merged: false
+  member_segments: [STY-GLOBAL-VALUE]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: STY-GLOBAL-QUALITY
+  label: STY-GLOBAL-QUALITY
+  merged: false
+  member_segments: [STY-GLOBAL-QUALITY]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: STY-GLOBAL-MOMENTUM
+  label: STY-GLOBAL-MOMENTUM
+  merged: false
+  member_segments: [STY-GLOBAL-MOMENTUM]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: STY-GLOBAL-MINVOL
+  label: STY-GLOBAL-MINVOL
+  merged: false
+  member_segments: [STY-GLOBAL-MINVOL]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: STY-US-DIVIDEND
+  label: STY-US-DIVIDEND
+  merged: false
+  member_segments: [STY-US-DIVIDEND]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: SEC-GL-SEMI
+  label: SEC-GL-SEMI
+  merged: false
+  member_segments: [SEC-GL-SEMI]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: GOV-US-7-10
+  label: GOV-US-7-10
+  merged: false
+  member_segments: [GOV-US-7-10]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."
+- peer_group: CR-USD-IG-SHORT
+  label: CR-USD-IG-SHORT
+  merged: false
+  member_segments: [CR-USD-IG-SHORT]
+  rationale: "Kept separate: merging would mix a factor, duration, credit, ESG-screen or size/region difference."

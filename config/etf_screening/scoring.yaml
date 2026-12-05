@@ -1,0 +1,42 @@
+# Efficiency-component scoring, following Part M of research/etf_screening/docs/"ETF screening".
+# STATUS: provisional. Every anchor below is an UNCALIBRATED proposal read from the spread of the first 51 funds
+# (2026-12-02). Replace after owner review; bump schema_version and record the change in study_plan.yaml.
+schema_version: 1
+status: provisional_uncalibrated_anchors
+source_plan: research/etf_screening/docs/ETF screening (M1, M2, M4, M5, M10, M13)
+rating_to_score: "25 * (rating - 1)"          # as research_universe_v1.yaml
+efficiency_weights: {td: 0.5, te: 0.3, ocf: 0.2}   # M2; weights are rescaled over elements that have data (M10)
+td_window_years: {primary: 3, fallback: 1}    # fallback only when the 3-year window is missing; flagged limited_history
+te_column: te_3y_monthly_bp                   # owner decision 2026-12-01: monthly for ranking
+percentile:
+  min_peers: 10                               # M5; peers = funds in the same segment (B5.8)
+  winsor: [5, 95]                             # M13
+  bands: {5: 0.8, 4: 0.6, 3: 0.4, 2: 0.2}     # M5: best 20% = 5 ... worst 20% = 1
+# Anchors are the value at which a fund earns rating 5, 3 and 1 (lower is better); linear between, clipped outside.
+#   td: annual SHORTFALL in bp = max(0, -tracking difference). TD at or above zero earns rating 5.
+#   te: 3-year monthly tracking error, bp a year.   ocf: fee, % a year.
+anchors:
+  equity:           {td: [5, 15, 30], te: [3, 8, 20],  ocf: [0.07, 0.20, 0.40]}
+  equity_sector:    {td: [5, 15, 30], te: [5, 12, 25], ocf: [0.12, 0.20, 0.40]}
+  equity_factor:    {td: [5, 20, 40], te: [5, 15, 30], ocf: [0.15, 0.25, 0.45]}
+  government_bond:  {td: [5, 15, 30], te: [3, 8, 20],  ocf: [0.07, 0.15, 0.40]}
+  corporate_credit: {td: [10, 25, 45], te: [5, 10, 20], ocf: [0.10, 0.20, 0.45]}
+  inflation_linked: {td: [5, 15, 30], te: [2, 4, 10],  ocf: [0.07, 0.15, 0.30]}
+  money_market:     {td: [5, 15, 30], te: [1, 3, 10],  ocf: [0.05, 0.10, 0.20]}
+# Efficiency verdict from the weighted rating (Part D scale: 1 poor, 2 below standard, 3 acceptable, 4 strong, 5 leading).
+# Owner use: acceptable or better = usable; below = look for better ETFs. NOT an approval.
+actions:
+  - {min_rating: 4.0, label: Strong or leading, action: Use}
+  - {min_rating: 3.0, label: Acceptable,        action: Use}
+  - {min_rating: 2.0, label: Below standard,    action: Look for alternatives}
+  - {min_rating: 1.0, label: Poor,              action: Seek better ETFs}
+# A positive TD larger than the fund's fee usually means the index return basis differs from the fund's
+# (net/gross/tax), so it is rated 5 but flagged check_return_basis (plan H5 benchmark controls).
+
+# Sensitivity and alternative specification (owner decisions 2026-12-02).
+sensitivity:
+  anchor_scale: 0.25                 # every anchor x0.75 and x1.25; a verdict change marks the fund borderline
+alternative_specs:
+  no_fee: {td: 0.625, te: 0.375, ocf: 0.0}   # quantifies the fee / tracking-difference double count (M4); not the scored spec
+# Optional per-segment overrides of the asset-class anchors above: anchors_by_segment: {SEGMENT_ID: {td|te|ocf: [r5, r3, r1]}}
+anchors_by_segment: {}

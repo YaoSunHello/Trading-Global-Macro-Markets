@@ -30,7 +30,8 @@ Before building a new component, collecting data, or launching a study:
 7. Validate and report weaknesses, robustness, failure cases and limitations.
    `yao-secret-theme.md` is the visual source of truth; use
    `src/research_reporting/`, register the licensed local `assets/fonts/`
-   before charts, and reuse `yao_a4_report@1.0.0` for English PDF reports.
+   before charts, and reuse `cici_a4_report@1.0.0` for new English PDF reports
+   (the compatible branding wrapper around `yao_a4_report@1.0.0`).
    Read `docs/THEMED_MARKET_REPORTS.md`; disclose remaining legacy/font
    exceptions. The pinned monthly publisher is not automatically restyled.
 8. Publish a new immutable version under `research/releases/<study>/<version>/`
@@ -47,3 +48,11 @@ cleanup. Use shorter review periods for regenerable exploratory outputs.
 Do not move/edit hash-pinned market-regime code, configuration or sealed
 archives as housekeeping. Do not overwrite findings or rewrite Git history.
 Use read-only database connections for inventory, research audits and replay.
+
+## Report branding
+
+For future work the theme is **CiCi's Secret** (English) / **七七的秘密**
+(Chinese), as requested on 4 December 2026. Keep the existing palette, licensed
+fonts and layout. `yao-secret-theme.md` remains the canonical filename for
+compatibility; do not restyle or rename sealed historical outputs or the pinned
+monthly publisher as part of this naming change.

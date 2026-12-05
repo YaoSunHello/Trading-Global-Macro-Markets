@@ -1,0 +1,27 @@
+# Asset-class dictionary: the top level of the taxonomy. Sub-asset classes are the segments in segments.yaml
+# (each segment_id carries one of these asset_class ids); funds are in etfs.yaml.
+# Each asset class has its own evaluation profile in research_universe_v1.yaml (thresholds still uncalibrated).
+schema_version: 1
+status: draft_pending_owner_review
+asset_classes:
+- asset_class: equity
+  label: Equity, broad market
+  family: equity
+- asset_class: equity_sector
+  label: Equity, sector
+  family: equity
+- asset_class: equity_factor
+  label: Equity, style factor
+  family: equity
+- asset_class: government_bond
+  label: Government bonds
+  family: fixed_income
+- asset_class: corporate_credit
+  label: Corporate credit
+  family: fixed_income
+- asset_class: inflation_linked
+  label: Inflation-linked bonds
+  family: fixed_income
+- asset_class: money_market
+  label: Money market
+  family: cash

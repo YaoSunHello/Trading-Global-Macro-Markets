@@ -1,0 +1,16 @@
+{
+  "descriptive_best_horizon": 21,
+  "descriptive_best_name": "One month",
+  "supported_candidates": [],
+  "unique_best_established": false,
+  "common_origin_count": 2493,
+  "first_origin": "2016-04-13",
+  "last_origin": "2026-06-04",
+  "source_label_end": "2026-12-03",
+  "target": "future rule-based category",
+  "prior_results_seen": true,
+  "independent_holdout": false,
+  "allocation_tested": false,
+  "source_hashes_verified": true,
+  "original_horizons_replayed": true
+}

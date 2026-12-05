@@ -224,6 +224,18 @@ series:
          priority: 1, pit_support: ingestion_only,
          notes: "Official ECB fixing. NOT identical to the Fed H.10 noon rate (FRED DEXUSEU); different fixing time."}
 
+  - series_id: FX.EURGBP.ECB_REF
+    name: ECB euro reference rate, GBP per EUR (2.15pm CET fixing)
+    category: fx
+    frequency: D
+    unit: gbp_per_eur
+    outlier_method: logret
+    outlier_threshold: 10
+    sources:
+      - {provider: ecb, source_series_id: "EXR/D.GBP.EUR.SP00.A", dataset: ecb_sdmx, native_unit: gbp_per_eur,
+         priority: 1, pit_support: ingestion_only,
+         notes: "Added 2026-12-02 to close the GBP conversion gap for the regime top-3 vs S&P 500 backtest. GBPUSD = FX.EURUSD.ECB_REF / this series (same ECB fixing). Quote: GBP per 1 EUR."}
+
   - series_id: US.TREASURY.CMT.2Y
     name: 2-Year Treasury Constant Maturity Rate (daily)
     category: rates
@@ -688,7 +700,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -707,7 +723,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -726,7 +746,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp_pence
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -745,7 +769,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -764,7 +792,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -783,7 +815,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp_pence
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -802,7 +838,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp_pence
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -821,7 +861,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -840,7 +884,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -859,7 +907,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -878,7 +930,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -897,7 +953,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -916,7 +976,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -935,7 +999,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -954,7 +1022,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -973,7 +1045,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -992,7 +1068,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1011,7 +1091,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1030,7 +1114,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1049,7 +1137,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1069,7 +1161,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1088,7 +1184,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1107,7 +1207,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp_pence
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1126,7 +1230,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1145,7 +1253,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1164,7 +1276,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1183,7 +1299,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1202,7 +1322,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1221,7 +1345,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1240,7 +1368,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1259,7 +1391,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1278,7 +1414,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1297,7 +1437,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1316,7 +1460,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: eur
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1335,7 +1483,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1354,7 +1506,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: usd
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1373,7 +1529,11 @@ instruments:
     exchange: Xetra
     price_unit: eur
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo
@@ -1392,7 +1552,11 @@ instruments:
     exchange: London Stock Exchange
     price_unit: gbp
     fields:
+    - open
+    - high
+    - low
     - close
+    - volume
     - adj_close
     sources:
     - provider: yahoo

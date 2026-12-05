@@ -1,0 +1,115 @@
+schema_version: 1
+study_id: etf_screening
+stage: frozen_v1_0_2026-12-02
+freeze_record: research/etf_screening/docs/V1_FREEZE.md
+milestone_1_deliverables:
+  - config/etf_screening/research_universe_v1.yaml
+  - config/etf_screening/rule_applicability.yaml
+  - config/etf_screening/segments.yaml
+  - research/etf_screening/docs/SOURCE_REQUIREMENTS.md
+research_question: Which index-tracking ETFs meet a transparent capital-independent vehicle-quality screen within comparable exposure segments?
+paper_references:
+  - source: research/etf_screening/docs/ETF screening
+    scope: Owner-supplied methodology; external links not independently verified for this engineering handoff.
+hypothesis: Evidence-backed gates and implementation-quality scores can define a stable research universe without investor mandates or absolute-return ranking.
+falsification_criteria:
+  - Selected membership depends materially on arbitrary peer, weight or cutoff choices without disclosed justification.
+  - Required evidence cannot support comparable scores or deterministic selection.
+time_horizon: Current evidence screening; no historical selection-performance claim.
+asset_search:
+  studies_checked: [research/studies.yaml, research/releases/README.md, docs/ETF_SHORTLIST.md, docs/ETF_CANDIDATES.md, docs/ETF_CANDIDATE_INVENTORY.json, docs/THEMED_MARKET_REPORTS.md]
+  component_registry_queries: [ETF tracking, identity hierarchy, gates, scoring, provenance, yao_a4_report]
+  data_catalog_snapshot: planning/catalog_snapshot_20261201.csv
+data_requirements: planning/data_requirements.yaml
+gap_assessment: planning/gap_assessment_20261201.json
+gap_decisions:
+  - Existing listing prices are discovery/diagnostic inputs, not NAV tracking inputs.
+  - NAV and matched benchmark requirements include explicit unregistered placeholders; replace after verified discovery.
+  - Structured issuer/holdings/liquidity/evidence inventory is specified in ENGINEERING_PLAN.md and requires implementation.
+  - No ingestion performed; targeted refresh/backfill and licensing decisions remain to be recorded.
+reuse:
+  reused:
+    - MacroDB central ingestion/archive/provenance and read-only inventory APIs
+    - research_library exact component resolution
+    - signal_backtest.provenance freeze/hash primitives with supplemental ETF source manifest
+    - yao_a4_report@1.0.0 with licensed local fonts
+  extended:
+    - Central identity hierarchy, structured evidence, temporal access and inventory coverage
+  added:
+    - Planned shared ETF metrics/gates/scoring components; not implemented or registered yet
+  new_implementation_rationale: Existing scalar prices and trading signal rules do not supply ETF vehicle due diligence or evidence-based scorecards.
+methodology:
+  universe: Broad global index-tracking ETF discovery; economic segments declared before scores; no fixed count or capital constraints.
+  primary_outcomes: [selected_universe, all_candidate_decisions, per_share_class_scorecards, trading_line_panels, explanatory_report]
+  benchmarks: Verified segment and exact fund benchmark definitions pending discovery.
+  execution_and_costs: No execution; evaluate vehicle implementation quality; order-size capacity and investor suitability deferred.
+  availability_and_survivorship: Current evidence plus disclosed restated histories; no retrospective selection claim.
+  validation_and_robustness: [formula_fixtures, temporal_leakage, gates, missing_evidence, identity_units, score_reconciliation, weight_peer_cutoff_sensitivity, report_tieout, offline_reproduction]
+  exploratory_vs_confirmatory: Pilot/calibration exploratory; freeze chosen specification before broad selection.
+components:
+  - name: yao_a4_report
+    version: '1.0.0'
+    parameters: {}
+    status: planned_reuse_capture_runtime_provenance_at_implementation
+file_reader:
+  status: all_five_issuer_readers_implemented_exploratory_not_validated
+  asset_search: Searched src/, tools/, research/ and components.yaml; no existing issuer-file parser or tracking calculation.
+  new_shared_modules: [src/macrodb/etf/ishares.py, src/research_library/etf/tracking.py]
+  runner: research/etf_screening/read_ishares.py
+  component: etf_tracking_statistics@1.0.0
+  tests: tests/test_etf_ishares.py
+  command: PYTHONPATH=src:. python3 -m research.etf_screening.read_ishares
+  inputs: Manually downloaded files in data/etf_screening/inbox (not in Git; hashes in each run manifest).
+  outputs: data/etf_screening/processed/ishares_<utc-stamp>/ (not in Git). MacroDB is not read or written.
+  state_street:
+    new_shared_modules: [src/macrodb/etf/ssga.py, src/research_library/etf/returns.py]
+    runner: research/etf_screening/read_ssga.py
+    component: etf_total_return@1.0.0
+    tests: tests/test_etf_ssga.py
+    dependencies_added: [openpyxl, pypdf]
+    limitation: No daily index history; fund-versus-index is issuer-reported, labelled lower confidence, tracking error blank.
+  dws:
+    new_shared_modules: [src/macrodb/etf/dws.py]
+    runner: research/etf_screening/read_dws.py
+    component: etf_tracking_statistics@1.0.0
+    tests: tests/test_etf_dws.py
+    limitation: Index history ends before NAV; the page's rolling discrete table does not match its labels and is not used.
+  vanguard:
+    new_shared_modules: [src/macrodb/etf/vanguard.py]
+    runner: research/etf_screening/read_vanguard.py
+    tests: tests/test_etf_vanguard_invesco.py
+    limitation: No daily index; fund-versus-benchmark is issuer-reported to the latest month-end, tracking error blank.
+  invesco:
+    new_shared_modules: [src/macrodb/etf/invesco.py]
+    runner: research/etf_screening/read_invesco.py
+    tests: tests/test_etf_vanguard_invesco.py
+    limitation: No NAV or index history at all; cumulative returns from the factsheet are annualised here. SPXS has no holdings or swap basket file (skipped by owner).
+  factual_table:
+    runner: research/etf_screening/build_factual_table.py
+    tests: tests/test_etf_factual_table.py
+    output: 'data/etf_screening/processed/factual_table_<utc-stamp>/ (csv, xlsx, manifest). Descriptive only, no scores, ranks or selections.'
+  foundation_report:
+    runner: research/etf_screening/foundation_report.py
+    tests: tests/test_etf_foundation_report.py
+    output: 'research/etf_screening/reports/foundation-<date>-v1/ (pdf, manifest, displayed evidence). Candidate presentation, not approved research.'
+    reuse: yao_a4_report@1.0.0 with the shared fonts and theme; needs PyMuPDF (.venv-monthly).
+  spike_rule: Owner agreed 2026-12-01 to flag and exclude from tracking, keeping originals; 5% daily threshold is a proposed, uncalibrated value.
+  scorecard:
+    status: efficiency_component_built_provisional_uncalibrated
+    plan_basis: research/etf_screening/docs/ETF screening, Part M (M2 weights TD 50 / TE 30 / OCF 20; M5 percentile with at least 10 peers; M10 missing data; M13 winsor 5/95)
+    asset_search: Searched src/, research/, components.yaml; reused the five issuer readers and build_factual_table; no existing scoring module.
+    new_modules: [research/etf_screening/universe.py, research/etf_screening/scoring.py, research/etf_screening/score.py]
+    config: [config/etf_screening/asset_classes.yaml, config/etf_screening/etfs.yaml, config/etf_screening/scoring.yaml]
+    tests: [tests/test_etf_universe.py, tests/test_etf_scoring.py]
+    command: PYTHONPATH=src:. python3 -m research.etf_screening.score
+    howto: research/etf_screening/docs/ADD_AN_ETF.md
+    owner_decisions_2026-12-02:
+      - Follow Part M; absolute anchored ratings now because each segment holds one to three funds (peer percentile dormant until 10).
+      - Peers are the same segment, not the merged draft peer groups.
+      - Positive tracking difference is not penalised; above the fee it is flagged check_return_basis.
+      - Rating 3 or above = Use; below 3 = look for alternatives.
+      - Missing tracking error: weights rescaled over available elements and flagged efficiency_incomplete.
+    limitations: [Anchors uncalibrated and set from the first 51 funds, Gates and three other components not assessed, Index return basis unverified, Issuer-reported TD for 17 funds is lower confidence with about 1bp resolution, Issuer-quoted State Street tracking error is on an unknown basis and not used]
+fitted_models: []
+reproduction_command: Not runnable yet; proposed CLI in ENGINEERING_PLAN.md.
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md

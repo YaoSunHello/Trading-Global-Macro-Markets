@@ -13,7 +13,7 @@ and engineering work, not a live trading system.
 
 ## Reporting identity
 
-[Yao's Secret theme](yao-secret-theme.md) is the source of truth for the visual
+[CiCi's Secret / 七七的秘密 theme](yao-secret-theme.md) is the source of truth for the visual
 identity of **all new reports and report components**: warm Paper backgrounds,
 Ink text, restrained Sky accents, fixed chart colours, typography, and formats.
 Preserve this file and any supporting fonts, templates, and reusable styling
@@ -37,19 +37,16 @@ with chart_style():  # use require_fonts=True when final typography must be enfo
     plt.close(fig)
 ```
 
-**Applied now:** new VIX runner wealth charts and notebook drawdown charts use
-the same themed renderer, with unchanged numerical series and 1456-pixel-wide
-PNG export. New VIX runs record the theme and implementation hashes and font
-availability. Existing report files and sealed historical runs are unchanged.
-
 **New themed PDFs:** the market-regime snapshot and full ETF/price-series
 analysis now have a separate A4 portrait presentation revision using embedded
 Inter, Cormorant Garamond and Antic, from the unchanged theme specification.
 See [the reports and offline reproduction command](docs/THEMED_MARKET_REPORTS.md).
-The shared PDF template is registered as `yao_a4_report@1.0.0`.
+New PDFs use `cici_a4_report@1.0.0`, the CiCi's Secret branding wrapper around
+the existing `yao_a4_report@1.0.0` layout. The legacy filename and historical
+outputs are preserved.
 
 **Still needed:** supply Noto Chinese fonts when generating Chinese reports,
-migrate other legacy inflation/pairs/HTML/PDF generators, and review integration
+migrate other legacy HTML/PDF generators, and review integration
 into the monthly publisher. The English fonts are bundled locally under
 `assets/fonts/`, not installed system-wide; register them before rendering.
 The hash-pinned monthly publisher remains on its reviewed A2 landscape format;
@@ -127,14 +124,10 @@ contract; individual study documents remain authoritative for their methods.
 |---|---|
 | `src/macrodb/` | DuckDB, raw-response archive, versioned Bronze/Silver observations, reference data, provider adapters, quality reports, and Parquet exports. Signals and portfolio logic stay downstream. |
 | `src/signal_backtest/` | Availability-aware inputs, signal-only forward outcomes, fixed-allocation sizing, optional Backtrader execution, cost/fill ledgers, performance summaries, and frozen run provenance. Includes a hand-calculated offline example. |
-| `src/research_reporting/` | Shared presentation primitives derived from `yao-secret-theme.md`; adopted by VIX chart generation, not yet by every legacy report. |
+| `src/research_reporting/` | Shared presentation primitives derived from `yao-secret-theme.md`; adopted by the market-regime and ETF screening reports. |
 | `src/research_reporting/pdf.py`, `assets/fonts/` | Reusable English A4 PDF layout and licensed embedded fonts; applied to the separate themed market-regime/ETF presentation. |
 | `src/research_library/`, `research/components.yaml` | Searchable versioned references and provenance for selected existing calculations; no duplicate formulas or automatic scientific validation. |
-| `research/inflation_states/` | Inflation-state detection, revision/delay diagnostics, Treasury outcomes, sensitivity tables, figures, and findings. |
-| `research/policy_cycles/`, `hiking_cycles/`, `equity_treasury/` | Database-backed studies of policy states, hiking-cycle completion, and cyclical/defensive equity relative strength versus Treasury outcomes. Each retains its own frozen specification and limitations. |
-| `research/vix_regime/` | Six independent ETF/SPY rotation backtests using the shared simulator, comparison plots, drawdowns, and descriptive signal results. |
 | `research/market_regime/` | Frozen regime diagnostics, conditional ETF comparisons, saved-input replay, and one-page PDF delivery with monthly refresh orchestration. Conditional historical performance is not itself a tradable portfolio backtest. |
-| `research/pairs_regime/` | Exploratory pairs-trading notebook with its own engine and disclosed current-membership bias; not migrated into the shared simulator. |
 
 Statistical outputs do not establish a validated leading signal. Synthetic
 examples demonstrate implementation behavior, not market evidence. No live
@@ -173,14 +166,13 @@ Python 3.10+ is declared in `pyproject.toml`. From the workspace root:
 
 ```bash
 python3 -m venv .venv-monthly
-.venv-monthly/bin/python -m pip install -e '.[dev,backtest,vix-study,monthly-report]'
+.venv-monthly/bin/python -m pip install -e '.[dev,backtest,monthly-report,etf]'
 source .venv-monthly/bin/activate
 ```
 
 An existing working `.venv-monthly` can be reused. Optional extras supply
 Backtrader, exchange calendars, plotting, and PDF validation; core MacroDB does
-not require portfolio-execution or PDF dependencies. The exploratory pairs
-notebook has additional notebook-specific imports; it is not an installed CLI.
+not require portfolio-execution or PDF dependencies.
 
 The local database and credentials are **not included in Git**. Restore them
 from your own protected copy or populate the database using configured
@@ -227,25 +219,6 @@ The first command evaluates signals; the next two also simulate portfolios.
 Each run writes frozen provenance and readable reports.
 See the [signal research user guide](docs/SIGNAL_PROFITABILITY_USER_GUIDE.md)
 and [backtesting API/assumptions](docs/SIGNAL_BACKTESTING.md).
-
-Database-backed study entry points:
-
-```bash
-PYTHONPATH=src:. python -m research.inflation_states
-PYTHONPATH=src:. python -m research.inflation_states.report
-PYTHONPATH=src:. python -m research.policy_cycles
-PYTHONPATH=src:. python -m research.hiking_cycles
-PYTHONPATH=src:. python -m research.equity_treasury
-PYTHONPATH=src:. python -m research.vix_regime --reconstruct-market-availability
-```
-
-The earlier macro studies write into their existing `results/` directories;
-preserve reviewed outputs before deliberately rerunning them. The VIX runner
-creates a new run and explicitly labels reconstructed availability.
-Study methods and interpretation:
-[inflation](docs/INFLATION_STATES.md),
-[policy](docs/POLICY_CYCLES.md), [hiking](docs/HIKING_CYCLES.md),
-[equity/Treasury](docs/EQUITY_TREASURY.md), and [VIX](docs/VIX_REGIME.md).
 
 Monthly market-regime delivery:
 

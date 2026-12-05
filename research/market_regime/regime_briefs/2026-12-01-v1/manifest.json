@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "study_id": "market_regime",
+  "report": "regime_brief",
+  "version": "2026-12-01-v1",
+  "status": "candidate_dated_update_pending_human_research_review",
+  "live_trading_approved": false,
+  "assessment_cutoff": "2026-12-01T23:59:59+00:00",
+  "retrieved_at": "2026-12-02T09:53:43.203432+00:00",
+  "historical_live_or_pit_claim": false,
+  "detector_methodology_changed": false,
+  "source": "research/market_regime/brief_updates/2026-12-01-v1/evidence",
+  "component": {
+    "name": "yao_a4_report",
+    "version": "1.0.0",
+    "parameters": {},
+    "entrypoint": "research_reporting.pdf:A4Report",
+    "implementation_sha256": "cbd8d2946615cdae7487f721cf9bd948db4b8c588ed57cb08e10bdd17b2da675",
+    "definition_files": {
+      "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+      "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed"
+    },
+    "dependencies": {
+      "reportlab": "4.4.2",
+      "PyMuPDF": "1.28.2",
+      "matplotlib": "3.10.1"
+    }
+  },
+  "reporting": {
+    "name": "Yao's Secret",
+    "spec_sha256": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "implementation_sha256": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "available_fonts": {
+      "Cormorant Garamond": true,
+      "Inter": true,
+      "Antic": true,
+      "Noto Serif SC": false,
+      "Noto Sans SC": false
+    },
+    "pages": 3
+  },
+  "dependencies": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.4",
+    "matplotlib": "3.10.1",
+    "reportlab": "4.4.2",
+    "PyMuPDF": "1.28.2",
+    "exchange-calendars": "4.11.3"
+  },
+  "source_artifacts": {
+    "summary.json": "8a920a040c113b2b24f09ae0febcb50d5cb7efa39daf340d4e2518cbf1335911",
+    "input_identities.json": "2b0a6ebbe338e51bcfa4a3bb0c18d002f69c2a92cf685354b51b0f64c757ac7a",
+    "schedule.parquet": "50d0bc99c34cb6b974a1fd2e202d59bb9e829bad1f99d044eaa981b053fc049e",
+    "labels.parquet": "96912e630cf449d3875ab3879f0876f0e024c93be1fb4d10d95ba9359fd30a84",
+    "versions.parquet": "c5367af2aeceacd0d51d8f4db30a5448c281ceea3d2014bd1be5e4e0f6e32a02",
+    "exclusions.parquet": "3c2fc3c0f3aef1d66e5c2b296ddb9fdbfd5f1b66c79c8feb63494a0009152b99",
+    "freshness.csv": "02fe668b01bcd273a6b56985a6dede9225f4370ad534f657527e734a63f6b6df"
+  },
+  "reproduction_command": "PYTHONPATH=src:. .venv-monthly/bin/python tools/render_dated_regime_brief.py --source research/market_regime/brief_updates/2026-12-01-v1/evidence --out <new-output-directory>",
+  "review": {
+    "status": "pending_human_research_review"
+  },
+  "artifacts": {
+    "regime-brief.pdf": "230a6e218529d994d8e4776733be9807aed5bc7f8da8e536a803c267668e269c",
+    "displayed-evidence.json": "1e5c2e12074cf8ca4ece2d81366152922ab5ab042a23750aa3fcdf1f0236fd27",
+    "code_snapshot/yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed",
+    "code_snapshot/tools/render_dated_regime_brief.py": "47bc21fd36eec691c37fabc3c31c40e5c42701de0d7fa1965068d0171f8631f8",
+    "code_snapshot/tools/update_regime_brief_evidence.py": "c9e040e2d610664eb1171594f32c954944376e4f0917c04fddcb96374b560442",
+    "code_snapshot/src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+    "code_snapshot/src/research_reporting/pdf.py": "cbd8d2946615cdae7487f721cf9bd948db4b8c588ed57cb08e10bdd17b2da675",
+    "code_snapshot/research/market_regime/regime_brief.py": "ced9944810d0b9403ffb6647459623cf8c9f3b184b6685cb39457b7c05f13ceb",
+    "code_snapshot/research/market_regime/monthly_delivery.py": "d5d771cb06720f31164182113e5631b147f05861cae4f3a527b3067060fd6e15",
+    "code_snapshot/research/market_regime/spec.py": "87ff9f0abfa369270589e0cbba37058463cbf93d77ef0108dd5f21fe02f9f008",
+    "code_snapshot/research/market_regime/marketregime.py": "a1f04a29d1aa2c9733b2e1614c892598cf646da0bab4a941e17623ceb822748e",
+    "code_snapshot/research/market_regime/data.py": "6b9239b8f1b44e7222c842164e915222f8312e62db51b32e2c1041a88f78c976"
+  }
+}

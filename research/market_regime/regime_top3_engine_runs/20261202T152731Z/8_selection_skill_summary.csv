@@ -1,0 +1,14 @@
+,value
+quarters,41.0
+ic_sharpe_mean,0.0290162844869351
+ic_sharpe_tstat_vs_no_skill,0.5393950248904973
+ic_ann_excess_mean,0.08896403520584795
+ic_ann_excess_tstat_vs_no_skill,1.5836315750560317
+B_selected_mean_pctile_mean,54.52156504492603
+B_selected_mean_pctile_tstat_vs_no_skill,1.4586798726296604
+C_selected_mean_pctile_mean,52.6987495727749
+C_selected_mean_pctile_tstat_vs_no_skill,0.8517090296594786
+B_selected_beats_spx_share,0.2682926829268293
+C_selected_beats_spx_share,0.21951219512195122
+B_selected_beats_median_share,0.5365853658536586
+C_selected_beats_median_share,0.4878048780487805

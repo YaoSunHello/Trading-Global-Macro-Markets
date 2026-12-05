@@ -82,7 +82,7 @@ database identity before and after deletion and does not compact or replace it.
   Its historical review remains valid evidence about that draft, not the
   later accepted delivery.
 - Consolidate repeated VIX runs into the
-  [compact historical-results index](../research/vix_regime/retained_results/INDEX.md).
+  [compact historical-results index](../results/vix_regime/retained_results/INDEX.md).
   Preserve their summaries/configuration/unique evidence; delete only payloads
   matching the retained representative at the same relative path.
 - Remove the old refresh `before.csv` and `changes.csv` for

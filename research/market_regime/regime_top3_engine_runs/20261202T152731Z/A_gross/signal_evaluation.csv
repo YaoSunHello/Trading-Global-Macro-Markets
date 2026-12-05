@@ -1,0 +1,5 @@
+asset_id,horizon_sessions,sample,outcome,analysis,observations,descriptive_estimate,rank_correlation,independent_cycles,uncertainty_observations,uncertainty_estimate,ci_low,ci_high,interval_status,evidence
+ETF01,63,all,forward_return,unconditional,1,0.10194300063515005,,0,0,,,,descriptive_only,descriptive; predictive validation not established
+ETF01,63,all,forward_return,continuous_score,1,,,0,0,,,,descriptive_only,descriptive; predictive validation not established
+ETF01,63,design,forward_return,unconditional,1,0.10194300063515005,,0,0,,,,descriptive_only,descriptive; predictive validation not established
+ETF01,63,design,forward_return,continuous_score,1,,,0,0,,,,descriptive_only,descriptive; predictive validation not established

@@ -1,0 +1,37 @@
+{
+  "rank_stability_vs_own_life_primary": {
+    "own_life_lag1": {
+      "n": 35,
+      "spearman": 0.961,
+      "top5_overlap": 4,
+      "bottom5_overlap": 5
+    },
+    "common_window": {
+      "n": 35,
+      "spearman": 0.713,
+      "top5_overlap": 1,
+      "bottom5_overlap": 3
+    },
+    "stressed_overlay": {
+      "n": 35,
+      "spearman": 0.842,
+      "top5_overlap": 3,
+      "bottom5_overlap": 3
+    },
+    "ex_own_inputs": {
+      "n": 7,
+      "spearman": 0.357,
+      "top5_overlap": 4,
+      "bottom5_overlap": 4
+    }
+  },
+  "latest_assessment": {
+    "assessment_session": "2026-12-01",
+    "regime": "EARLY_RECESSION",
+    "stressed": true,
+    "G": -0.41458661193148677,
+    "I": -0.7978081074798375,
+    "S": 1.7035336468391125,
+    "persisted_state_start": "2026-11-19"
+  }
+}

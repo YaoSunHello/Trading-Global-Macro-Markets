@@ -1,0 +1,40 @@
+schema_version: 1
+study_id: spy_us_core_regime_description
+stage: exploratory_descriptive_addendum
+research_question: How did SPY total returns behave under the five existing rule-based regimes, and how sensitive is this to excluding the SPX detector input?
+hypothesis: Descriptive measurement only; no performance or allocation hypothesis is selected after outcomes.
+falsification_criteria: Missing price/finality evidence, inconsistent timestamps or undefined/insufficient regime cells must remain explicit; no invented or silently filled observations.
+time_horizon: Existing labeled history from April 2011 through the last final saved SPY return ending 2026-11-24.
+asset_search:
+  studies_checked: [research/studies.yaml, research/market_regime/final_report/publication.json, docs/MARKET_REGIME.md, docs/FINAL_REPORT_RESEARCH_REVIEW.md, research/releases/market_regime]
+  paths_checked: [docs/ETF_CANDIDATE_INVENTORY.json, docs/DISPLAY_LABELS.md, research/market_regime/performance_universe.example.json, config/catalog.yaml, config/providers.yaml, research/components.yaml, research/market_regime/analysis.py, research/market_regime/performance_data.py, research/market_regime/replay_v13.py]
+  finding: SPY.adj_close is already centrally registered and saved as SPY_BENCHMARK, but is absent from the 38 holding candidates. CSPX already overlaps the S&P 500. Add ETF40 to the existing inventory and a derived folder list; no parallel data catalog or detector.
+  data_catalog_snapshot: data_catalog.csv
+data_requirements: data_requirements.yaml
+gap_assessment: gap_assessment.json
+gap_decisions:
+  - Reuse exact archived SPY benchmark prices, accepted historical labels, cash events, native calendar and precomputed SPX-excluded labels. No download or new detector calculation.
+  - Stored 2026-11-25 SPY bar is unfinished; exclude it. Current central coverage does not substitute new data into this frozen comparison.
+  - Original labels start in April 2011; no claim of 2008 regime coverage or historical PIT completeness.
+reuse:
+  reused: [research.market_regime.performance_data.prepare_panel, research.market_regime.performance_data.usd_levels, research.market_regime.analysis.cell_metrics, research.market_regime.performance_spec.Instrument, performance-0.3 conventions, signal_backtest.provenance.FrozenRun]
+  extended: [Existing candidate inventory adds ETF40; earlier candidate rows retained and archived research is untouched]
+  added: []
+  new_implementation_rationale: No new numerical implementation; only study orchestration and descriptive arithmetic summaries.
+methodology:
+  universe: SPY as ETF40 / US core equities, analytical benchmark remains a separate identity. Addition authorizes research inclusion only, not live investment or UK account eligibility.
+  primary_outcomes: [conditional_daily_mean_total_return, annualized_conditional_arithmetic_mean, cash_excess_Sharpe, raw_return_volatility, positive_day_fraction, complete_episode_drawdowns, sample_size]
+  benchmarks: [same_S&P500_fund_as_analytical_reference]
+  execution_and_costs: Descriptive close-to-close USD adjusted total-return proxy, dividends embedded. Before-open label at t owns close(t) to close(t+1). No strategy CAGR or trading-cost claim; annualized conditional mean is 252 times the daily mean, not CAGR across disjoint regimes.
+  availability_and_survivorship: Exact saved finality/null policies and source prices; latest source prices are restated, availability reconstructed. Use accepted rule-based labels rather than HMM states.
+  validation_and_robustness:
+    - Five original regime categories and unchanged saved performance convention.
+    - Ex-SPX-input labels are a separately reported sensitivity; IXIC remains a correlated equity input, so this is not full circularity elimination.
+    - Minimum 250 unique governing label sessions and three episodes; original stationary bootstrap Sharpe interval is descriptive, not independent strategy validation.
+    - Maximum drawdown is within complete regime episodes of at least 20 sessions, never across concatenated disjoint regimes.
+    - Retain source hashes, input frames, exclusions, specification, interval pairing and all displayed numerical summaries.
+  exploratory_vs_confirmatory: Descriptive retrospective extension; no new immutable research release, no new portfolio run and no future-performance claim.
+components: []
+fitted_models: []
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.market_regime.spy_us_core.describe
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md

@@ -1,0 +1,14 @@
+schema_version: 1
+study_id: hmm_3state_volatility_direction_v1
+status: fixed_before_direct_classification_results
+hmm_source: research/hmm_market_timing/three_state_volatility/experiments/20261204T234239795464Z
+input_choice: Existing ten smoothed detector features and three-state HMM; no raw-input variant or HMM retuning.
+reuse: Verify source manifest, per-refit training feature hash, NPZ parameters/posteriors and saved target/clock. Reuse all 43 models; only the state-to-direction distribution mapping is new.
+training_scope: Complete training feature rows with full future-21-day outcome and target mature_at strictly before refit cutoff. Retain the training posterior from that same fit. Save separate distribution artifacts and cutoff identities.
+probabilities: Weighted empirical future-variance distribution per state, with shrinkage 21 toward unconditional training distribution. For today's current variance v, decrease is future variance below 0.64*v, increase above 1.44*v, stable between. Implementation compares sqrt(future/current) to 0.8 and 1.2 for boundary consistency.
+prediction: Largest class probability; within 1e-12 of the maximum, prefer stable then decrease then increase. Three hidden states are not named direction classes.
+primary: Mean zero-one loss difference versus always stable, paired bootstrap as recorded in study_plan.yaml; no probability-loss or volatility-loss substitution.
+report: Accuracy, fixed-band class frequencies, per-class precision/recall and confusion matrix. Class-frequency context is descriptive, not a second benchmark selected after results. All class probabilities and paired losses retained.
+calendar: Exactly original common eligible forecast rows; preserve missing/unfinished future windows as NaN in the inference calendar. No new source collection.
+notebook: research/hmm_market_timing/08_hmm_risk_direction.ipynb; short plain-language cells.
+limitations: Reuses historically examined data and fits; results remain exploratory. Winning against always-stable does not isolate HMM information from ordinary mean reversion or other simple classifiers.

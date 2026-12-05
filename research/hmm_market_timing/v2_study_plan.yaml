@@ -1,0 +1,93 @@
+schema_version: 1
+study_id: hmm_probability_portfolio_v2_native
+stage: exploratory_native_currency_approximation
+research_question: Does a training-only probability-blended ETF sleeve with a fixed SPY core and risk/turnover controls reduce drawdown versus SPY and outperform current-label top-three allocation?
+hypothesis: The frozen monthly blend reduces maximum drawdown and time under water versus SPY and improves net CAGR, Sharpe and Calmar versus the matched current-label strategy.
+falsification_criteria: Failure of any primary metric gate; dependence on only 2020 or 2022; improvements reproduced by volatility-capped SPY alone weaken attribution to HMM probabilities.
+time_horizon: One-month probabilities primary; three-month probabilities challenger; neither horizon is optimized further.
+asset_search:
+  studies_checked: [research/studies.yaml, research/hmm_market_timing/HORIZON_COMPARISON.md, research/hmm_market_timing/validation.json, docs/MARKET_REGIME.md, docs/FINAL_REPORT_RESEARCH_REVIEW.md, research/releases/market_regime]
+  paths_checked: [src/signal_backtest/execution.py, src/signal_backtest/market.py, src/signal_backtest/reporting.py, research/market_regime/performance_data.py, research/market_regime/performance_spec.py, research/components.yaml, research/templates]
+  data_catalog_snapshot: v2_data_catalog.csv
+  finding: Reuse original measured ETF identities and frozen native-price inputs; original top-three backtest file is absent. Current-label comparator must be rebuilt transparently; no claim of reproducing the absent GBP strategy.
+data_requirements: v2_data_requirements.yaml
+gap_assessment: v2_gap_assessment.json
+gap_decisions:
+  - User explicitly rejected US ETF replacements and requested original observed native-currency returns with no FX processing for this first check.
+  - Reuse 35 source-verified funds from the original 38-candidate archive. Exclude ETF08, ETF33, ETF39 as previously identity-unverified; no additional performance-selected universe filtering.
+  - Old SPY frame has unfinished 2026-11-25 bar. Stop all strategies at the last common final benchmark date, expected 2026-11-24; do not pretend to cover December.
+  - No source downloads or central data writes; retain old Yahoo adjustment/identity concerns, source inception dates and no pre-inception holdings.
+reuse:
+  reused: [original performance-0.3 source-verified identities and saved prices, existing HMM fitted artifacts and one/three-month projections, research.market_regime.performance_data.bill_returns, research.market_regime.analysis.sharpe, research_library, signal_backtest.provenance.FrozenRun, research_reporting]
+  extended: []
+  added: [native_index_portfolio@1.0.0, training_regime_sleeves@1.0.0]
+  new_implementation_rationale: Existing Backtrader runner requires synchronized OHLCV and next-open fills. The requested first check uses saved adjusted-close-only multi-venue total-return marks and next-valuation-close index execution; implement a clearly restricted index simulator, not a second general broker.
+methodology:
+  universe: Original 35 source-verified ETFs, plus SPY core/benchmark. Universe inherited, retrospective survivor/selection limitations remain.
+  currency_policy: Native-currency adjusted-return blend; no FX conversion or hedge. This is a synthetic return approximation, NOT the base-currency return of an actual unhedged portfolio.
+  primary_outcomes: [maximum_drawdown, fraction_time_under_water, longest_underwater_sessions, cagr, cash_excess_sharpe, calmar, annualized_one_way_turnover]
+  benchmarks: [SPY_buy_and_hold, current_rule_label_top3]
+  diagnostic_controls: [one_month_blend_without_volatility_cap, volatility_capped_SPY, three_month_blend_challenger]
+  constants:
+    spy_core_fraction: 0.50
+    tactical_fraction: 0.50
+    top_k: 3
+    minimum_regime_observations: 250
+    minimum_regime_episodes: 3
+    ranking_metric: training_only_daily_excess_Sharpe
+    tie_break: instrument_id_ascending
+    insufficient_regime_fallback: 100_percent_cash_for_that_regime_sleeve
+    sleeve_weights: equal_weight_selected_three
+    sleeve_refit: each_saved_HMM_refit_using_exact_training_end
+    formation_every_xnys_sessions: 21
+    formation_anchor: first_HMM_origin_2016-04-13
+    volatility_lookback: 21
+    annualized_volatility_ceiling: 0.10
+    leverage_max: 1.0
+    shorting: false
+    no_trade_band_max_absolute_weight_drift: 0.04
+    commission_per_traded_notional: 0.0005
+    slippage_per_traded_notional: 0.0005
+    combined_cost_primary: 0.0010
+    combined_cost_sensitivity: [0.0025, 0.0050]
+    fractional_units: true
+    initial_index_capital: 1.0
+  execution_and_costs:
+    signal_timing: HMM origin probabilities and rule label available before origin XNYS open; portfolio decisions after that date's valuation close use only then-known returns.
+    sleeve_timing: Pair the governing before-open rule label at interval start with return ending on the next valuation date; use only returns with end_date <= saved training_end.
+    fill_timing: Frozen target weights execute at next XNYS valuation close. Old weights earn intervening return; new weights earn only subsequent returns. No same-close decision fills.
+    venue_simplification: ETF native closes are marked as-of XNYS close; source holidays carry last final native mark, but absent/invalid expected native marks are not silently filled. Index transactions at these asynchronous marks approximate execution, not native-venue broker fills.
+    risk_overlay: At monthly formation scale the whole core-plus-sleeve target using its past-21-day covariance. Between formations permit only exposure reductions when current portfolio forecast volatility exceeds 10%; risk reductions bypass the 4pp band. Re-risk only at formation. Recompute known daily risk after any pending fill. Ceiling is an estimate, not a guaranteed realized risk limit.
+    trade_band: On formation dates rebalance the full portfolio only if max absolute target-versus-drifted weight difference including cash exceeds 4pp. Costs apply to all buys and sells; do not deduct cost from cash twice.
+    cash: Reuse original US bill calendar-day accrual as a common cash-yield proxy for all synthetic native sleeves. Not a currency-specific deposit model; this is an explicit first-check simplification.
+    cost_sensitivity: Fixed 25/50bps alternatives, not selected for best results.
+    comparator: Same eligible universe, training ranking, 21-session cadence, execution lag, trade band and cost assumptions; current-label top3 has no core or risk overlay. Additional capped-SPY control isolates generic risk reduction.
+  availability_and_survivorship: No pre-inception fill or full-sample winners. All held positions require valid marks; input gaps that prevent valuation block execution rather than manufacture returns. Quote-scale constants cancel in percentage returns.
+  validation_and_robustness:
+    - Freeze plan/code/input identities before equity curves. Preserve v1 and horizon studies unchanged.
+    - All strategies use exactly the same contiguous evaluation calendar, first origin through final valid shared benchmark date. No convenient start-date selection after results.
+    - Verify training_cutoff < held-out origin and every ranked return ends within training; preserve every per-regime fit ranking and selection.
+    - Report annual, persistent-rule-regime episode, 2020 and 2022 calendar-year diagnostics; include entry wealth in drawdowns and unresolved underwater durations.
+    - Report leave-2020-out and leave-2022-out diagnostics without re-fitting or claiming independent OOS confirmation.
+    - Attribution is limited unless the blend improves on capped SPY; no parameter-grid optimization.
+  success_gates:
+    max_drawdown_relative_reduction_vs_spy_at_least: 0.20
+    underwater_fraction_relative_reduction_vs_spy_at_least: 0.20
+    net_cagr_sharpe_calmar_vs_rule: all_strictly_higher
+    crash_years: lower_within_year_drawdown_than_SPY_in_both_2020_and_2022
+    single_year_dependence: CAGR_advantage_over_rule_remains_positive_after_excluding_2020_and_after_excluding_2022_separately
+  exploratory_vs_confirmatory: Historical hypothesis, horizon and original ETF universe already inspected. This is an exploratory construction check with intentionally omitted FX; no validated actual unhedged portfolio claim.
+components:
+  - {name: training_regime_sleeves, version: '1.0.0', parameters: {minimum_observations: 250, minimum_episodes: 3, top_k: 3}}
+  - {name: native_index_portfolio, version: '1.0.0', parameters: {cost_fraction: 0.001, trade_band: 0.04, volatility_lookback: 21, volatility_ceiling: 0.10, rebalance_every: 21}}
+fitted_models: []
+fitted_artifact_policy: Reuse 43 original fitted HMM artifacts. Save separate per-refit regime sleeve weights, rank diagnostics, cutoff and training hashes; never overwrite old fitted artifacts.
+reproduction_command: PYTHONPATH=src:. .venv-hmm312/bin/python -m research.hmm_market_timing.portfolio_v2
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md
+pre_outcome_data_audit_decision:
+  date: '2026-12-04'
+  missing_evaluation_valuation_dates: ['2025-10-24', '2025-12-22', '2026-03-06']
+  policy: Remove dates with invalid expected marks in any already-started candidate from EVERY strategy before calculating returns. Use actual endpoint price ratios over the omitted dates and compound cash accrual over the same intervals. Do not interpolate, reset wealth, remove a realized loss or start all funds at the newest inception.
+  training_grid: Same rule also removes invalid active marks in earlier training history. Pre-inception cells remain unavailable; not a reason to shorten the whole sample.
+  cadence_precision: Rebalance every 21 shared valid valuation observations; with three omitted evaluation dates this is an approximate monthly cadence, not exactly 21 XNYS dates. Volatility lookback likewise uses 21 shared valid marks.
+  risk_history_fallback: If a proposed held-asset covariance lacks all 21 valid returns, use cash until the next formation; record the event. This is a fixed safety convention, not learned imputation.

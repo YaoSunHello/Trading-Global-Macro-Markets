@@ -1,0 +1,304 @@
+study_id: market_regime_brief_20261201
+stage: dated_update_no_method_change
+assessment_cutoff: '2026-12-01T23:59:59Z'
+retrieval_date: '2026-12-02'
+reuse:
+- DetectorSpec 1.2-S1
+- data.load_data
+- marketregime.detect
+- monthly_delivery.combine_scores
+- yao_a4_report@1.0.0
+- regime_brief chart/table helpers
+baseline: research/market_regime/actual_runs/20261125T231059Z-6fbd7372
+asset_search:
+- research/studies.yaml
+- research/components.yaml
+- research/releases/market_regime
+- docs/MONTHLY_REPORTING.md
+- docs/THEMED_MARKET_REPORTS.md
+- regime_briefs/2026-11-28-v2
+refresh_reason: Extend fixed detector inputs beyond 25 November; target Yahoo/FRED
+  only. Yahoo disabled in default registry but explicitly used by authorized existing
+  regime workflow; enable per request only. No full backfill needed.
+validation:
+- source freshness
+- fixed source clocks
+- accepted label prefix unchanged
+- no estimates
+- source lineage and hashes
+- offline numerical reproduction
+- PDF visual inspection
+limitations:
+- Retrieval after assessment date means reconstruction, not a historical live call.
+- No ETF performance refresh required for regime-only brief.
+profile:
+  version: '1.2'
+  semantics: 1.2-S1
+  long_window: 200
+  ratio_window: 55
+  z_min: 504
+  z_window: 1260
+  stress_window: 252
+  vol_window: 21
+  growth_mean_window: 63
+  dead_band: 0.25
+  clip: 4.0
+  std_floor: 1.0e-12
+  growth_min: 2
+  inflation_min: 2
+  stress_min: 3
+  dwell: 5
+  stress_threshold: 2.0
+  stress_off: 5
+  inputs:
+  - series_id: SPX.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: IXIC.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: XLY.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: XLP.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: HG.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: GC.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: VIX.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: US.TREASURY.CMT.10Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: US.BREAKEVEN.5Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: US.CREDIT.BAA10Y.SPREAD
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: detector
+  - series_id: OIL.BRENT.SPOT
+    provider: fred
+    rule: brent_seven_days
+    max_stale: 12
+    calendars:
+    - US_BANK
+    - UK_BANK
+    role: detector
+  - series_id: US.TREASURY.CMT.2Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.TBILL.3M.DISCOUNT
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.BREAKEVEN.10Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.BREAKEVEN.5Y5Y_FWD
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.TIPS.REAL.CMT.5Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.TIPS.REAL.CMT.10Y
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.FED_FUNDS.TARGET.SINGLE
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.FED_FUNDS.TARGET.UPPER
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: DXY.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: USD.BROAD.INDEX
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.CREDIT.HY.OAS
+    provider: fred
+    rule: fred_next_session_18
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.FINANCIAL_CONDITIONS.NFCI
+    provider: fred
+    rule: vintage_only
+    max_stale: 12
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.CPI.ALL_ITEMS.SA
+    provider: fred
+    rule: vintage_only
+    max_stale: 75
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: US.CPI.CORE.SA
+    provider: fred
+    rule: vintage_only
+    max_stale: 75
+    calendars:
+    - US_BANK
+    role: context
+  - series_id: VIX3M.close
+    provider: yahoo
+    rule: yahoo_midnight
+    max_stale: 5
+    calendars:
+    - US_BANK
+    role: context
+  regimes:
+  - UNDEFINED
+  - GOLDILOCKS
+  - OVERHEATING
+  - STAGFLATION
+  - EARLY_RECESSION
+  - LATE_RECESSION
+  features:
+    g_spx:
+    - SPX.close
+    g_ixic:
+    - IXIC.close
+    g_cycdef:
+    - XLY.close
+    - XLP.close
+    g_cugold:
+    - HG.close
+    - GC.close
+    i_breakeven:
+    - US.BREAKEVEN.5Y
+    i_oil: &id001
+    - OIL.BRENT.SPOT
+    s_vix:
+    - VIX.close
+    s_rates:
+    - US.TREASURY.CMT.10Y
+    s_oil: *id001
+    s_credit:
+    - US.CREDIT.BAA10Y.SPREAD
+  price_field: close
+  std_ddof: 1
+  availability: PIT=max(original,rule); ingestion_only=approved rule, reconstructed,
+    PIT=false
+  vintage_date: next ET midnight after realtime_start; real published_at never moved
+    earlier
+  windows: valid original observations; ratios on intersecting dates; no carried observations
+  G63: new contributor identity tuple, including membership changes; equal scores
+    not deduplicated
+  staleness: XNYS index minus left-search of usable_ts ET date; stale iff age>limit
+  missing: source-calendar nulls are nonpublication; other explicit nulls invalidate;
+    no resurrection
+  fed_hiking: as-of SINGLE through 2008-12-15 then UPPER; change over 63 XNYS sessions>=0.25pp
+  reset: axis, regime persistence and stress reset after any UNDEFINED; retain G history
+  outliers: never filter Silver OUTLIER; clip axis z only; max stress unclipped
+  feature_formulas:
+    g_spx: z(log(SPX/MA200))
+    g_ixic: z(log(IXIC/MA200))
+    g_cycdef: z(log((XLY/XLP)/MA55))
+    g_cugold: z(log((HG/GC)/MA55))
+    i_breakeven: z(BE5-MA200(BE5))
+    i_oil: z(log(Brent/MA200))
+    s_vix: z252(VIX level)
+    s_rates: z252(std21(diff(10Y yield in bp)))
+    s_oil: z252(std21(diff(log(Brent))))
+    s_credit: z252(BAA10Y level)
+  vintage_initialization: A released backfilled curve initializes native rolling features
+    immediately; emit nothing before the genuine release. Later revisions recompute
+    current features, never past emitted labels.
+  estimated_inputs: Exclude all stored estimates, even after creation, in this diagnostic
+  USD_selection_rule: Prefer DXY.close iff live fetch, positivity, no XNYS gaps beyond
+    source holidays, and finality pass; otherwise USD.BROAD.INDEX. Correlation is
+    informational, never a gate.
+  recession_mean: requires full G63 history for weak/low split
+  return_pairing: L(t) uses before-open data; paired only with close(t)->close(t+1)
+  sample_end: last completed session with all three axis minima; retain undefined
+    rows in exports
+  limitations: reconstructed market history; Yahoo close remains split-restated; no
+    performance

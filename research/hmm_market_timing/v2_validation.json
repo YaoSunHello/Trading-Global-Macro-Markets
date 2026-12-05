@@ -1,0 +1,19 @@
+{
+  "status": "executed_exploratory_native_currency_approximation",
+  "notebook": "03_hmm_portfolio_v2_native.ipynb",
+  "notebook_sha256": "897cb2c325c59d60e2fea01e9948a76da5ccafdb3b894edca491ef17bb73ba73",
+  "findings_sha256": "759e23e946d8a7ef70552d5b1162f4ed1630421c3d7bfca8ab0a6eb24e9e303e",
+  "run": "v2_experiments/20261204T120144593139Z",
+  "executed_code_cells": 6,
+  "error_outputs": 0,
+  "artifact_hashes_verified": 59,
+  "engineering_tests_passed": 11,
+  "training_cutoffs_verified": true,
+  "all_strategy_dates_identical": true,
+  "next_valuation_lag_verified": true,
+  "earlier_notebooks_unchanged": true,
+  "fx_conversion": false,
+  "actual_unhedged_account": false,
+  "all_success_gates_passed": false,
+  "visual_review": "portfolio_comparison.png inspected: legible lines/labels/source caption, local licensed fonts and existing palette"
+}

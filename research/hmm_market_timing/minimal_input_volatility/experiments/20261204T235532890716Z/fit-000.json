@@ -1,0 +1,111 @@
+{
+  "fit_id": "fit-000",
+  "seed": 43,
+  "diagnostics": [
+    {
+      "seed": 7,
+      "log_likelihood": -17068.365899056433,
+      "iterations": 20,
+      "last_gain": 0.009907279447361361,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 19,
+      "log_likelihood": -17068.36359018771,
+      "iterations": 17,
+      "last_gain": 0.006620888543693582,
+      "accepted": true,
+      "warnings": []
+    },
+    {
+      "seed": 43,
+      "log_likelihood": -17068.363455525916,
+      "iterations": 21,
+      "last_gain": 0.0065297661822114605,
+      "accepted": true,
+      "warnings": []
+    }
+  ],
+  "training_start": "2000-01-03 00:00:00",
+  "training_end": "2016-06-15 00:00:00",
+  "training_hash": "cd4b357f4e3c9185082f7119259a3d8e806fb40818c61e745c60a3c22527f76c",
+  "feature_order": [
+    "spx_return",
+    "nasdaq_return",
+    "xly_return",
+    "xlp_return",
+    "copper_return",
+    "gold_return",
+    "brent_return",
+    "vix_level",
+    "yield10_change_bp",
+    "breakeven5_change_bp",
+    "credit_change_bp"
+  ],
+  "cutoff": "2016-06-16 20:01:00+00:00",
+  "mature_training_rows": 1239,
+  "latest_target_maturity": "2016-06-16 04:00:00+00:00",
+  "state_risk": {
+    "risk": [
+      0.03659204342368721,
+      0.01733214461902043,
+      0.029610195253593367
+    ],
+    "weight": [
+      276.6265953884153,
+      684.9374288855845,
+      277.4359757259998
+    ],
+    "groups": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        0
+      ]
+    ],
+    "low_occupancy": [
+      false,
+      false,
+      false
+    ],
+    "pool": 0.024549095563644385
+  },
+  "sequence_lengths": [
+    12,
+    3,
+    2,
+    82,
+    24,
+    23,
+    31,
+    69,
+    18,
+    102,
+    2,
+    9,
+    8,
+    23,
+    1,
+    60,
+    1,
+    137,
+    19,
+    20,
+    83,
+    122,
+    20,
+    229,
+    21,
+    41,
+    17,
+    27,
+    54
+  ],
+  "evaluation_start": "2016-06-16 00:00:00",
+  "evaluation_end": "2016-09-14 00:00:00"
+}
