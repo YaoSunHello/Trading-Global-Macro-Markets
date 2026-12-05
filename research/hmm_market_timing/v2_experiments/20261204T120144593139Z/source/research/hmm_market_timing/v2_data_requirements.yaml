@@ -1,0 +1,300 @@
+study_id: hmm_probability_portfolio_v2_native
+availability_policy: Reuse named frozen input archive; no acquisition or FX conversion.
+  Native-currency synthetic-return approximation.
+data:
+- series_id: UCITS_ETF01.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2010-09-15'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF02.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2014-07-02'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF03.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2007-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF04.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2014-06-02'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF05.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2009-09-28'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF06.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2009-09-28'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF09.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2014-10-06'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF10.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2011-10-14'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF11.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2014-10-06'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF12.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2014-10-06'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF13.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2012-12-03'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF14.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF15.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2024-01-08'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF16.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF17.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF18.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF19.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF20.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF21.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF22.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF23.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-07-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF24.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-11-03'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF25.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-06-02'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF26.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-12-11'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF27.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2015-01-21'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF28.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-12-11'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF29.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-06-05'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF30.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2006-12-08'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF31.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2009-03-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF32.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2008-02-18'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF34.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2003-05-16'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF35.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2009-03-09'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF36.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2011-09-14'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF37.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2013-10-17'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: UCITS_ETF38.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2013-07-29'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Original eligible ETF; no pre-inception fill; training and volatility warm-up.
+- series_id: SPY.adj_close
+  provider: yahoo
+  field: adj_close
+  start: '2000-01-01'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 0
+  purpose: Core and analytical benchmark.
+- series_id: US.TBILL.3M.DISCOUNT
+  provider: fred
+  field: value
+  start: '2000-01-01'
+  end: '2026-11-24'
+  require_pit: false
+  end_tolerance_days: 5
+  purpose: Original reconstructed bill cash yield proxy.

@@ -1,0 +1,11 @@
+{
+  "sessions": 6771,
+  "complete_sessions": 3936,
+  "filled_cells": 124,
+  "fits": 43,
+  "scored_rows": 5293,
+  "actual_feature_end": "2026-12-03",
+  "data_requested_end": "2026-12-03",
+  "allocation_tested": false,
+  "validation_status": "exploratory_not_approved"
+}

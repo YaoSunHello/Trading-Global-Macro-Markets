@@ -1,0 +1,2599 @@
+[
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-000",
+    "artifact": "10y_2states-fit-000.npz",
+    "artifact_sha256": "cfa00de1758565c73ff21e6c66f555c4c45304295a2f4bf869f9a27b522b9217",
+    "training_start": "2006-04-07",
+    "training_end": "2016-04-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "e3468090d790e1342e541b576e1245353e913ba7d1ee6f5925cd9c50c5ba51f0",
+    "training_complete_rows": 1260,
+    "sequence_lengths": [
+      494,
+      766
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -14054.257046157312,
+        "iterations": 7,
+        "last_gain": 0.001774444303009659,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -14054.257063131985,
+        "iterations": 8,
+        "last_gain": 0.007758815701890853,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -14054.257059406638,
+        "iterations": 6,
+        "last_gain": 0.009085467805562075,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2016-04-13",
+    "evaluation_end": "2016-07-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-001",
+    "artifact": "10y_2states-fit-001.npz",
+    "artifact_sha256": "83b8a4f28cfdad8362ba5c487e92e5ac906f13d9c9f4d70b3da70824460093da",
+    "training_start": "2006-07-10",
+    "training_end": "2016-07-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "ccb40ef8e4602fd945c0d98cd075a1a1b915ab6b805b316eef2ea605273095b6",
+    "training_complete_rows": 1323,
+    "sequence_lengths": [
+      494,
+      829
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -15154.638726974536,
+        "iterations": 7,
+        "last_gain": 0.002823904969773139,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -15154.638728644619,
+        "iterations": 9,
+        "last_gain": 0.0025671639377833344,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -15154.63885888465,
+        "iterations": 10,
+        "last_gain": 0.005039111045334721,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2016-07-13",
+    "evaluation_end": "2016-10-10"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-002",
+    "artifact": "10y_2states-fit-002.npz",
+    "artifact_sha256": "513b13fb406ac63bcd25fb51e1a03624c91afd0a7b8bb41fd54eccf9b2e685f9",
+    "training_start": "2006-10-06",
+    "training_end": "2016-10-10",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "2c8f2a06a72e0f3f3ea6db6d5f77e5387dc41396b68de481efb87a425060c05f",
+    "training_complete_rows": 1386,
+    "sequence_lengths": [
+      494,
+      892
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -15863.749657681234,
+        "iterations": 9,
+        "last_gain": 0.006185071582876844,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -15863.749784856598,
+        "iterations": 9,
+        "last_gain": 0.00840843558034976,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -15863.749648490986,
+        "iterations": 10,
+        "last_gain": 0.006062262093109894,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2016-10-11",
+    "evaluation_end": "2017-01-10"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-003",
+    "artifact": "10y_2states-fit-003.npz",
+    "artifact_sha256": "ca7a9a1083db66125a8599c5bb10d64f5bd85262b86326d5c2b8492defdaec80",
+    "training_start": "2007-01-09",
+    "training_end": "2017-01-10",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "b36509c1f438af58a9e8c48192568dc23c5ffa871db7da72830bd7261fcdafde",
+    "training_complete_rows": 1449,
+    "sequence_lengths": [
+      494,
+      955
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -16775.017381565503,
+        "iterations": 10,
+        "last_gain": 0.005333916742529254,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -16775.01746056728,
+        "iterations": 10,
+        "last_gain": 0.005818690788146341,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -16775.01748974213,
+        "iterations": 8,
+        "last_gain": 0.005933386135438923,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2017-01-11",
+    "evaluation_end": "2017-04-11"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-004",
+    "artifact": "10y_2states-fit-004.npz",
+    "artifact_sha256": "12b64fdcb96591ee41e2da775792922d89883777c2290972e25b5a8f592a0fa0",
+    "training_start": "2007-04-11",
+    "training_end": "2017-04-11",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "aea73865c58dda54737fed83dd51788288238a861b68cbe4503b481d7df09c29",
+    "training_complete_rows": 1512,
+    "sequence_lengths": [
+      494,
+      1018
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -17503.38712513243,
+        "iterations": 9,
+        "last_gain": 0.004598191866534762,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -17503.38839064272,
+        "iterations": 13,
+        "last_gain": 0.008317013594933087,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -17503.38775616537,
+        "iterations": 12,
+        "last_gain": 0.005289448672556318,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2017-04-12",
+    "evaluation_end": "2017-07-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-005",
+    "artifact": "10y_2states-fit-005.npz",
+    "artifact_sha256": "c8d3df79108bbd833af1e1f44878d3e39e23840630b9938f8dbb27b62d68fb3b",
+    "training_start": "2007-07-11",
+    "training_end": "2017-07-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "df8cae1e2ad1466a7300f7c36db5ca59490ae34026f30f672ece3c51ff1dd2f6",
+    "training_complete_rows": 1575,
+    "sequence_lengths": [
+      494,
+      1081
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -18205.18656907086,
+        "iterations": 10,
+        "last_gain": 0.003674243431305513,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -18205.18650607082,
+        "iterations": 11,
+        "last_gain": 0.0030058609154366422,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -18205.186459607332,
+        "iterations": 8,
+        "last_gain": 0.0026161697569477838,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2017-07-13",
+    "evaluation_end": "2017-10-10"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-006",
+    "artifact": "10y_2states-fit-006.npz",
+    "artifact_sha256": "14663c30bd75abecdda44ee37ebab9c40e16c2c1778c5037d276ad3c0147a855",
+    "training_start": "2007-10-09",
+    "training_end": "2017-10-10",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "9d42462878b20072a24db20645addd5fce900a42616ba80e4346802477ab700e",
+    "training_complete_rows": 1638,
+    "sequence_lengths": [
+      494,
+      1144
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -18922.361584640486,
+        "iterations": 7,
+        "last_gain": 0.0015500381705351174,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -18922.170029516652,
+        "iterations": 10,
+        "last_gain": 0.008986597833427368,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -18922.361932509266,
+        "iterations": 9,
+        "last_gain": 0.00638736401378992,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2017-10-11",
+    "evaluation_end": "2018-01-10"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-007",
+    "artifact": "10y_2states-fit-007.npz",
+    "artifact_sha256": "d983a1cd2f02b762cdebcca61975f6ea76ac32a3dddb96b7bac79068f660a8ad",
+    "training_start": "2008-01-09",
+    "training_end": "2018-01-10",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "d9c8f3d066b8d729e888501215ff215b5648e89d8705670a3f9674b921bb5730",
+    "training_complete_rows": 1701,
+    "sequence_lengths": [
+      494,
+      1207
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -19625.973518038292,
+        "iterations": 10,
+        "last_gain": 0.004589832209603628,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -19625.79237123873,
+        "iterations": 9,
+        "last_gain": 0.00774788398121018,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -19625.97599192911,
+        "iterations": 7,
+        "last_gain": 0.00984571810477064,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2018-01-11",
+    "evaluation_end": "2018-04-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-008",
+    "artifact": "10y_2states-fit-008.npz",
+    "artifact_sha256": "a9aaa891ebd454dee6f6a7f95c5759a455e9b4c1dc85a5e79cdc0e7e7824ce99",
+    "training_start": "2008-04-10",
+    "training_end": "2018-04-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "59b63c66fd4dd406c4a0414d1bd82d7365aec33a55461c6c52c5dd4d21bf0fab",
+    "training_complete_rows": 1764,
+    "sequence_lengths": [
+      494,
+      1270
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -20739.25673565773,
+        "iterations": 10,
+        "last_gain": 0.004467412305530161,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -20739.265810078174,
+        "iterations": 9,
+        "last_gain": 0.008872897284163628,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -20780.196411615078,
+        "iterations": 10,
+        "last_gain": 0.005293982816510834,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2018-04-13",
+    "evaluation_end": "2018-07-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-009",
+    "artifact": "10y_2states-fit-009.npz",
+    "artifact_sha256": "fafb3e391d1ef0289b843db11bafac14fb05eec8fb3b2d4f15fe3b4a1609aa3c",
+    "training_start": "2008-07-10",
+    "training_end": "2018-07-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "6438f8d860285068471631fff6b64df9c7ecdfae7c04047b27e9124e8f7b244c",
+    "training_complete_rows": 1827,
+    "sequence_lengths": [
+      494,
+      1333
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -21792.39091404438,
+        "iterations": 9,
+        "last_gain": 0.006325543199636741,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -21747.278391867872,
+        "iterations": 11,
+        "last_gain": 0.005560391593462555,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -21752.208058375207,
+        "iterations": 8,
+        "last_gain": 0.005515939257747959,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2018-07-13",
+    "evaluation_end": "2018-10-10"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-010",
+    "artifact": "10y_2states-fit-010.npz",
+    "artifact_sha256": "fbb55ff62915ca1f474dfc4916a3d79dd2575f5a8dbcdc1a4b1db109888b6b40",
+    "training_start": "2008-10-08",
+    "training_end": "2018-10-10",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "3fc0a54eb0dcb52c74d6d9f329faf11c55983bae1198d69556e2535e48abf95b",
+    "training_complete_rows": 1890,
+    "sequence_lengths": [
+      494,
+      1396
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -22605.376660963728,
+        "iterations": 10,
+        "last_gain": 0.003588752450013999,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -22589.793533155644,
+        "iterations": 14,
+        "last_gain": 0.00467298129296978,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -22594.85686981478,
+        "iterations": 8,
+        "last_gain": 0.0050159122511104215,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2018-10-11",
+    "evaluation_end": "2019-01-11"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-011",
+    "artifact": "10y_2states-fit-011.npz",
+    "artifact_sha256": "99ec12f0404bb8c3638fe77aade3f89cb15273b55a609c0760878193255f7af7",
+    "training_start": "2009-01-08",
+    "training_end": "2019-01-11",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "8d65a0c8e57da4c94725b1c7380e86bd0baabb784ddc6726e331e9e3d386317b",
+    "training_complete_rows": 1952,
+    "sequence_lengths": [
+      494,
+      1455,
+      3
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -22835.79945567569,
+        "iterations": 11,
+        "last_gain": 0.004622705269866856,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -22838.426737190555,
+        "iterations": 10,
+        "last_gain": 0.003528979475959204,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -22835.79953479403,
+        "iterations": 10,
+        "last_gain": 0.006510449446068378,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2019-01-14",
+    "evaluation_end": "2019-04-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-012",
+    "artifact": "10y_2states-fit-012.npz",
+    "artifact_sha256": "e159ece77d142e03e07aec358b801cd743b2c78c1922a4cd83e8e53308ec7159",
+    "training_start": "2009-04-09",
+    "training_end": "2019-04-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "7c2717bb8b764839fc7fd96acd2e79f7b2622a2d68fac605561c2a18ce55da1e",
+    "training_complete_rows": 2015,
+    "sequence_lengths": [
+      494,
+      1455,
+      66
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -23620.748175764198,
+        "iterations": 15,
+        "last_gain": 0.0025115797652688343,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -23620.748385039507,
+        "iterations": 15,
+        "last_gain": 0.007039097297820263,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -23620.74821022923,
+        "iterations": 13,
+        "last_gain": 0.0031091506061784457,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2019-04-15",
+    "evaluation_end": "2019-07-15"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-013",
+    "artifact": "10y_2states-fit-013.npz",
+    "artifact_sha256": "7be22a6e46e99528c0b1d326f0e64be174038efc80fb0e53e506d1bfff719404",
+    "training_start": "2009-07-10",
+    "training_end": "2019-07-15",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "1809b3274f2bfaae56f4940dfdfdaaec57740ac4686462b4bce1cc4833213e7a",
+    "training_complete_rows": 2078,
+    "sequence_lengths": [
+      494,
+      1455,
+      129
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -24450.217601441345,
+        "iterations": 13,
+        "last_gain": 0.004150606040639104,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -24450.217692908584,
+        "iterations": 15,
+        "last_gain": 0.006923721866769483,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -24450.21758000272,
+        "iterations": 11,
+        "last_gain": 0.0036536918305500876,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2019-07-16",
+    "evaluation_end": "2019-10-11"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-014",
+    "artifact": "10y_2states-fit-014.npz",
+    "artifact_sha256": "3a34c2ce0f7094b4a2c60acf3bceec75960051c4b25a77e371925c0e8bf4f9b4",
+    "training_start": "2009-10-08",
+    "training_end": "2019-10-11",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "962f93359066a630d6c4e89d29d5126f1f889d5b3d7339dd5b1e46bbecb7eb9b",
+    "training_complete_rows": 2141,
+    "sequence_lengths": [
+      494,
+      1455,
+      192
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -25310.97240497414,
+        "iterations": 7,
+        "last_gain": 0.007749192478513578,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -25310.97216407793,
+        "iterations": 14,
+        "last_gain": 0.0023376829085464124,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -25310.97241687239,
+        "iterations": 8,
+        "last_gain": 0.007518695252656471,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2019-10-14",
+    "evaluation_end": "2020-01-13"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-015",
+    "artifact": "10y_2states-fit-015.npz",
+    "artifact_sha256": "6995952e1142342d57458e0d7a75651938be89bf809a3fed4edacdf3e602c383",
+    "training_start": "2010-01-08",
+    "training_end": "2020-01-13",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "c207bc751e2787065d5eddb1a31b35936d74f9e2182023a638445f5f5cb8a660",
+    "training_complete_rows": 2204,
+    "sequence_lengths": [
+      494,
+      1455,
+      255
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -26072.86314696517,
+        "iterations": 9,
+        "last_gain": 0.005349865372409113,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -26072.86321364136,
+        "iterations": 13,
+        "last_gain": 0.0061906413138785865,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -26072.862889302978,
+        "iterations": 9,
+        "last_gain": 0.0034312158059037756,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2020-01-14",
+    "evaluation_end": "2020-04-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-016",
+    "artifact": "10y_2states-fit-016.npz",
+    "artifact_sha256": "94e9c5aae1f4690a88a2dd48716fee0d37533d27af3d034150e6838cf545b7ec",
+    "training_start": "2010-04-12",
+    "training_end": "2020-04-14",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "c2e8f84d4a5e19b6da0f0dac42f1a0afc451761413007a65e61613360e90cc28",
+    "training_complete_rows": 2267,
+    "sequence_lengths": [
+      494,
+      1455,
+      318
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -26154.773800091516,
+        "iterations": 7,
+        "last_gain": 0.0028725099909934215,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -26154.77382494571,
+        "iterations": 8,
+        "last_gain": 0.006158914573461516,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -26154.77377543365,
+        "iterations": 7,
+        "last_gain": 0.0033898445581144188,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2020-04-15",
+    "evaluation_end": "2020-07-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-017",
+    "artifact": "10y_2states-fit-017.npz",
+    "artifact_sha256": "c9eb5bbb7fabca7fe3bb1af001687172d3782710efc01bcac4417e8b60bd4d61",
+    "training_start": "2010-07-12",
+    "training_end": "2020-07-14",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "33ed5ad3eae67e088a9389843f5e6aa457bd5e55dce3b31f64ff1fc99752c316",
+    "training_complete_rows": 2330,
+    "sequence_lengths": [
+      494,
+      1455,
+      381
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -26802.161666591903,
+        "iterations": 12,
+        "last_gain": 0.0023165617494669277,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -26802.16165325269,
+        "iterations": 13,
+        "last_gain": 0.002084397623548284,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -26802.161946287873,
+        "iterations": 8,
+        "last_gain": 0.008032246434595436,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2020-07-15",
+    "evaluation_end": "2020-10-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-018",
+    "artifact": "10y_2states-fit-018.npz",
+    "artifact_sha256": "d207903c9628ead69f2d86e40d94542ba6d75cb779b3323482f3febd2158b5bd",
+    "training_start": "2010-10-08",
+    "training_end": "2020-10-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "28d97cea4839c1a672d341b1b4f5107b6b746c2cc0d871fe804f165e29b834e9",
+    "training_complete_rows": 2393,
+    "sequence_lengths": [
+      494,
+      1455,
+      444
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -27658.56283190674,
+        "iterations": 11,
+        "last_gain": 0.0033970336298807524,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -27658.56276997469,
+        "iterations": 12,
+        "last_gain": 0.0027906164177693427,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -27658.56284915666,
+        "iterations": 9,
+        "last_gain": 0.003490744133159751,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2020-10-13",
+    "evaluation_end": "2021-01-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-019",
+    "artifact": "10y_2states-fit-019.npz",
+    "artifact_sha256": "5b9a8fe3022fdd4d4667978dca08e83dba26afdf9af99ef9ad530728e5d1a7af",
+    "training_start": "2011-01-07",
+    "training_end": "2021-01-12",
+    "first_usable_training_date": "2011-04-07",
+    "training_hash": "edf85808409f7d35ad8a4542f4bc5eaebf3931f184b088272f33643c9cd09953",
+    "training_complete_rows": 2456,
+    "sequence_lengths": [
+      494,
+      1455,
+      507
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -28567.10456349313,
+        "iterations": 9,
+        "last_gain": 0.0010224433135590516,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -28567.104665648745,
+        "iterations": 9,
+        "last_gain": 0.009865878397249617,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -28567.104589628903,
+        "iterations": 9,
+        "last_gain": 0.0031984958914108574,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": false,
+    "evaluation_start": "2021-01-13",
+    "evaluation_end": "2021-04-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-020",
+    "artifact": "10y_2states-fit-020.npz",
+    "artifact_sha256": "7bdb50c792f2f4c2291f3ac27f8015d6d28545cc75554be2a3715664f7adb27e",
+    "training_start": "2011-04-08",
+    "training_end": "2021-04-14",
+    "first_usable_training_date": "2011-04-08",
+    "training_hash": "daa6e6f46df11bfc8d7cc8c27078ad358e2e72c1bd67b7c75f7cb116362c1b92",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      493,
+      1455,
+      570
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29411.70274021638,
+        "iterations": 8,
+        "last_gain": 0.0022274913208093494,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29412.181979879526,
+        "iterations": 12,
+        "last_gain": 0.006047549130016705,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29411.702884875194,
+        "iterations": 8,
+        "last_gain": 0.008379128124943236,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2021-04-15",
+    "evaluation_end": "2021-07-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-021",
+    "artifact": "10y_2states-fit-021.npz",
+    "artifact_sha256": "fc74aad0d599681f7eff24993fe39d646029ecf345cbcc9f9c4531046c7e72e5",
+    "training_start": "2011-07-11",
+    "training_end": "2021-07-14",
+    "first_usable_training_date": "2011-07-11",
+    "training_hash": "e41002a52d28baf27eab6ced485f8fc7e3fb7b80f06a32c640350c64124e8a6d",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      430,
+      1455,
+      633
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29390.569492896713,
+        "iterations": 9,
+        "last_gain": 0.0020447747156140395,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29390.569564358124,
+        "iterations": 19,
+        "last_gain": 0.0029063693691568915,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29390.569613025073,
+        "iterations": 7,
+        "last_gain": 0.004791254057636252,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2021-07-15",
+    "evaluation_end": "2021-10-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-022",
+    "artifact": "10y_2states-fit-022.npz",
+    "artifact_sha256": "4de527d4591e80ebad33339424e2c3f144329a3ed16f093d8235d4d38e01b116",
+    "training_start": "2011-10-07",
+    "training_end": "2021-10-12",
+    "first_usable_training_date": "2011-10-07",
+    "training_hash": "838f8d2cc4a90a55c888836cb8f14e30c9bdf3836488a653ca9d19a033b54730",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      367,
+      1455,
+      696
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29390.669985227123,
+        "iterations": 17,
+        "last_gain": 0.003373332816408947,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29390.670171990405,
+        "iterations": 18,
+        "last_gain": 0.0052119305182714015,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29390.669968896018,
+        "iterations": 9,
+        "last_gain": 0.003213501891877968,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2021-10-13",
+    "evaluation_end": "2022-01-11"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-023",
+    "artifact": "10y_2states-fit-023.npz",
+    "artifact_sha256": "82de67dfdd609a5532111713d8ceac72fe803e9f310c833468f50ae3e6d6db36",
+    "training_start": "2012-01-09",
+    "training_end": "2022-01-11",
+    "first_usable_training_date": "2012-01-09",
+    "training_hash": "8eec4e5ccedff79711982c4e8585066a06b4bf4cadc032711e62014e4163d779",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      304,
+      1455,
+      759
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29284.15832011281,
+        "iterations": 21,
+        "last_gain": 0.006406571563275065,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29284.158098096294,
+        "iterations": 31,
+        "last_gain": 0.00603533554385649,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29284.159623485284,
+        "iterations": 26,
+        "last_gain": 0.008682802974362858,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2022-01-12",
+    "evaluation_end": "2022-04-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-024",
+    "artifact": "10y_2states-fit-024.npz",
+    "artifact_sha256": "267a171b76042d8364ee5dc6c686192a45cdca9d12e4280791e74bcb5217d9ee",
+    "training_start": "2012-04-10",
+    "training_end": "2022-04-12",
+    "first_usable_training_date": "2012-04-10",
+    "training_hash": "971e680cb0b91513641201f8f02acda021384d109babbc5af8c6284296a5b84a",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      241,
+      1455,
+      822
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29264.106985818078,
+        "iterations": 22,
+        "last_gain": 0.00929911462662858,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29258.612371094303,
+        "iterations": 8,
+        "last_gain": 0.003172414821165148,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29264.10469347908,
+        "iterations": 23,
+        "last_gain": 0.007779566669341875,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2022-04-13",
+    "evaluation_end": "2022-07-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-025",
+    "artifact": "10y_2states-fit-025.npz",
+    "artifact_sha256": "4fc7f45cdc487b57b10215d82fb3af04d890dd615ca70a770e4c852d09732c94",
+    "training_start": "2012-07-10",
+    "training_end": "2022-07-14",
+    "first_usable_training_date": "2012-07-10",
+    "training_hash": "60d0faee66c7bb930e88536d938ef33f1337c2a15616644ca071c6da320af3cf",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      178,
+      1455,
+      885
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -28923.306865180173,
+        "iterations": 25,
+        "last_gain": 0.00856527465293766,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -28923.306673410993,
+        "iterations": 26,
+        "last_gain": 0.006556613403517986,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -28923.30666213659,
+        "iterations": 20,
+        "last_gain": 0.006441541823733132,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2022-07-15",
+    "evaluation_end": "2022-10-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-026",
+    "artifact": "10y_2states-fit-026.npz",
+    "artifact_sha256": "34cbb197f6d10d4ddbf748729b8efbed488ad185472c350e0a3d3db821f16b1b",
+    "training_start": "2012-10-08",
+    "training_end": "2022-10-12",
+    "first_usable_training_date": "2012-10-08",
+    "training_hash": "4f2e647a1c7f6b70e3efb6f435f250bd617896fd54298dd1c887f8afcdef1070",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      115,
+      1455,
+      948
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -28921.662432767873,
+        "iterations": 20,
+        "last_gain": 0.004293833848350914,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -28921.662381030335,
+        "iterations": 21,
+        "last_gain": 0.0031260410687536933,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -28921.66248940897,
+        "iterations": 20,
+        "last_gain": 0.005558181612286717,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2022-10-13",
+    "evaluation_end": "2023-01-12"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-027",
+    "artifact": "10y_2states-fit-027.npz",
+    "artifact_sha256": "c1916216f17a80b43a2efdf34b8e2345efc729a5cbb0d92166e18dacc0be3995",
+    "training_start": "2013-01-10",
+    "training_end": "2023-01-12",
+    "first_usable_training_date": "2013-01-10",
+    "training_hash": "1eb2890e649c4cbc6ba996d56123963813ea4890fb9f8f564cfee5a6c6e1986f",
+    "training_complete_rows": 2518,
+    "sequence_lengths": [
+      52,
+      1455,
+      1011
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29080.488558816316,
+        "iterations": 19,
+        "last_gain": 0.004206813398923259,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29080.488507361646,
+        "iterations": 20,
+        "last_gain": 0.003350275343109388,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29080.488896298648,
+        "iterations": 14,
+        "last_gain": 0.009705643373308703,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2023-01-13",
+    "evaluation_end": "2023-04-14"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-028",
+    "artifact": "10y_2states-fit-028.npz",
+    "artifact_sha256": "50e37827c0534c8be389e13408fc46ab189a0492e646a0d5d91d0078cdbf1251",
+    "training_start": "2013-04-12",
+    "training_end": "2023-04-14",
+    "first_usable_training_date": "2013-04-12",
+    "training_hash": "8cb3f06f00e8b7b9ed008216f50026ddccc0d0a888cfb879bdc4e0d6b8d336a0",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1445,
+      1074
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29349.21618335369,
+        "iterations": 15,
+        "last_gain": 0.004205201246804791,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29349.216217141005,
+        "iterations": 20,
+        "last_gain": 0.005709430937713478,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29349.216292750145,
+        "iterations": 19,
+        "last_gain": 0.009199822376103839,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2023-04-17",
+    "evaluation_end": "2023-07-17"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-029",
+    "artifact": "10y_2states-fit-029.npz",
+    "artifact_sha256": "84776a8b157b8e59a6284c08a2261f02736fb19c9eacd2f0e0f09c4bc1c92fa0",
+    "training_start": "2013-07-12",
+    "training_end": "2023-07-17",
+    "first_usable_training_date": "2013-07-12",
+    "training_hash": "47f3a476c750d156d6e61e480d1ee1900a5a279d4c25a20043f9f2054e773463",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1382,
+      1137
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29344.48576603681,
+        "iterations": 28,
+        "last_gain": 0.008795679608738283,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29344.485796915753,
+        "iterations": 29,
+        "last_gain": 0.009167424570478033,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29344.48546150206,
+        "iterations": 7,
+        "last_gain": 0.0074050836119567975,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2023-07-18",
+    "evaluation_end": "2023-10-13"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-030",
+    "artifact": "10y_2states-fit-030.npz",
+    "artifact_sha256": "837174a436f219da395993fe12e381c157949590eb6368e54cc93905d1058a33",
+    "training_start": "2013-10-10",
+    "training_end": "2023-10-13",
+    "first_usable_training_date": "2013-10-10",
+    "training_hash": "a0ca671724c3deb5e1ed1f90cc34e419803ec69e5434e434156bb3e61a822cf2",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1319,
+      1200
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29231.54007497444,
+        "iterations": 20,
+        "last_gain": 0.0034626021661097184,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29231.540074607325,
+        "iterations": 12,
+        "last_gain": 0.0029665146284969524,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29231.540182839577,
+        "iterations": 7,
+        "last_gain": 0.006578099622856826,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2023-10-16",
+    "evaluation_end": "2024-01-16"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-031",
+    "artifact": "10y_2states-fit-031.npz",
+    "artifact_sha256": "836af8c4e34f83f91966ad8826fdcd39e541be03da7fad697f62ee2110d8e196",
+    "training_start": "2014-01-10",
+    "training_end": "2024-01-16",
+    "first_usable_training_date": "2014-01-10",
+    "training_hash": "184b47db17f8a249841554755684030274da8fb13ec8901e76840c07fa1fd023",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1256,
+      1263
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29384.595163782527,
+        "iterations": 17,
+        "last_gain": 0.0035214392337366007,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29384.595901997964,
+        "iterations": 8,
+        "last_gain": 0.008022390844416805,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29384.596139564288,
+        "iterations": 9,
+        "last_gain": 0.0067018145200563595,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2024-01-17",
+    "evaluation_end": "2024-04-16"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-032",
+    "artifact": "10y_2states-fit-032.npz",
+    "artifact_sha256": "7e40b88c1127e201878ad8ace13a5c7897f380c246e8cde712997f4378f24042",
+    "training_start": "2014-04-11",
+    "training_end": "2024-04-16",
+    "first_usable_training_date": "2014-04-11",
+    "training_hash": "bef18d6899cf08a0a90c5d4a50a0468da1ab2faa99d2b2a68068fbcdde8f39c2",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1193,
+      1326
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29230.871650853085,
+        "iterations": 10,
+        "last_gain": 0.003929331844119588,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29230.871936458658,
+        "iterations": 17,
+        "last_gain": 0.005861913836270105,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29230.871550917294,
+        "iterations": 7,
+        "last_gain": 0.0031415520716109313,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2024-04-17",
+    "evaluation_end": "2024-07-17"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-033",
+    "artifact": "10y_2states-fit-033.npz",
+    "artifact_sha256": "69dfdfff6b470bf8b967fa48488653816d96474930da3b11919fd87d5b08709a",
+    "training_start": "2014-07-14",
+    "training_end": "2024-07-17",
+    "first_usable_training_date": "2014-07-14",
+    "training_hash": "f91d3b5cb7c08228904ff6db5fe236cddf120b1c6eb55643a15bfb59b12650ed",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1130,
+      1389
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29078.40155631496,
+        "iterations": 16,
+        "last_gain": 0.005009718468500068,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29078.402483076858,
+        "iterations": 19,
+        "last_gain": 0.009048059648193885,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29078.401344846745,
+        "iterations": 19,
+        "last_gain": 0.004181193868134869,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2024-07-18",
+    "evaluation_end": "2024-10-15"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-034",
+    "artifact": "10y_2states-fit-034.npz",
+    "artifact_sha256": "f45e339bf5e221202300b1bb956528157dedc92961d500b2fcd88b0fd64561f3",
+    "training_start": "2014-10-10",
+    "training_end": "2024-10-15",
+    "first_usable_training_date": "2014-10-10",
+    "training_hash": "dbb53528f073c950a4dc4797a71e6175f4f7897305a44089040ada3db92ec5fb",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1067,
+      1452
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29114.81790083988,
+        "iterations": 16,
+        "last_gain": 0.009409797967236955,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29114.43808249663,
+        "iterations": 14,
+        "last_gain": 0.00823283178760903,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29114.815853298976,
+        "iterations": 17,
+        "last_gain": 0.007317720410355832,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2024-10-16",
+    "evaluation_end": "2025-01-16"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-035",
+    "artifact": "10y_2states-fit-035.npz",
+    "artifact_sha256": "9b8dd79ccc908df5053e3939470831fe560902fcd214a503cc830afbfa438108",
+    "training_start": "2015-01-12",
+    "training_end": "2025-01-16",
+    "first_usable_training_date": "2015-01-12",
+    "training_hash": "62df902e84fa5dfc09f8b6af19896f5a8d423dfdb0a6111c120d67468c4cfbb5",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      1004,
+      1515
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29325.984465331654,
+        "iterations": 13,
+        "last_gain": 0.008082579803158296,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29325.983169366176,
+        "iterations": 15,
+        "last_gain": 0.005532007195142796,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29324.671185052448,
+        "iterations": 13,
+        "last_gain": 0.005985806514217984,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2025-01-17",
+    "evaluation_end": "2025-04-17"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-036",
+    "artifact": "10y_2states-fit-036.npz",
+    "artifact_sha256": "09186b9ae41a159ee06f218f3292eaef6d093161def060a8af60dba033f1252d",
+    "training_start": "2015-04-14",
+    "training_end": "2025-04-17",
+    "first_usable_training_date": "2015-04-14",
+    "training_hash": "7cd5879ae3238a6a0f3d46b3b9ba90cd0a575159a2112f39169eb5f5d883a6aa",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      941,
+      1578
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 19,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29434.006387339687,
+        "iterations": 38,
+        "last_gain": 0.006553598250320647,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29434.0061265241,
+        "iterations": 40,
+        "last_gain": 0.0053225504962028936,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29434.006467517844,
+        "iterations": 39,
+        "last_gain": 0.006942150364920963,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2025-04-21",
+    "evaluation_end": "2025-07-21"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-037",
+    "artifact": "10y_2states-fit-037.npz",
+    "artifact_sha256": "86256abb30ccefc5ef676f36629941f9b91ac7779528ac879b9d728c5c60a883",
+    "training_start": "2015-07-14",
+    "training_end": "2025-07-21",
+    "first_usable_training_date": "2015-07-14",
+    "training_hash": "727c960e377adea3a4e56ca4f1e9475052b215062b69c9d9af05eb7862aa78f5",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      878,
+      1641
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29360.772070404346,
+        "iterations": 13,
+        "last_gain": 0.00240597461379366,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29360.772303252903,
+        "iterations": 14,
+        "last_gain": 0.008534172906365711,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29360.772061136453,
+        "iterations": 7,
+        "last_gain": 0.0035820857701764908,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2025-07-22",
+    "evaluation_end": "2025-10-17"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-038",
+    "artifact": "10y_2states-fit-038.npz",
+    "artifact_sha256": "a63bfcb834c970a4c0d4645aee5431fa414dc5ba60cfba4692f613ba9453ff1d",
+    "training_start": "2015-10-12",
+    "training_end": "2025-10-17",
+    "first_usable_training_date": "2015-10-12",
+    "training_hash": "93b535a57a3aab0f574a96feab26748ad37034c7a1c24337a335255ae5420271",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      815,
+      1704
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29516.644505837343,
+        "iterations": 7,
+        "last_gain": 0.005000863882742124,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29516.647450816818,
+        "iterations": 16,
+        "last_gain": 0.006155210085125873,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29516.556923808712,
+        "iterations": 6,
+        "last_gain": 0.009974086500733392,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2025-10-20",
+    "evaluation_end": "2026-01-20"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-039",
+    "artifact": "10y_2states-fit-039.npz",
+    "artifact_sha256": "e73ee67c758f94aab7915f66cafa005725ffdfdc25b539cedf52d41bcff8c1c8",
+    "training_start": "2016-01-12",
+    "training_end": "2026-01-20",
+    "first_usable_training_date": "2016-01-12",
+    "training_hash": "e03c63bc1041f4581b79a38360d4dc1b869c079e3405153faa99d42c35b4f0f6",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      752,
+      1767
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29470.626201460043,
+        "iterations": 8,
+        "last_gain": 0.007427878790622344,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29470.626000918826,
+        "iterations": 13,
+        "last_gain": 0.004539239787845872,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29470.62600048369,
+        "iterations": 8,
+        "last_gain": 0.004545546522422228,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2026-01-21",
+    "evaluation_end": "2026-04-21"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-040",
+    "artifact": "10y_2states-fit-040.npz",
+    "artifact_sha256": "f55b23b9751b90a00157bce99f38357fd84ba3b0369b0715779338d447aeca47",
+    "training_start": "2016-04-13",
+    "training_end": "2026-04-21",
+    "first_usable_training_date": "2016-04-13",
+    "training_hash": "ec1a9082894f1db982f52f89e753bbdbf23db23012f282115202538985c1d943",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      689,
+      1830
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 7,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29692.719662244104,
+        "iterations": 8,
+        "last_gain": 0.004989989254681859,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29692.720003333023,
+        "iterations": 13,
+        "last_gain": 0.006088963004003745,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29692.71971581321,
+        "iterations": 10,
+        "last_gain": 0.005416076794062974,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2026-04-22",
+    "evaluation_end": "2026-07-22"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-041",
+    "artifact": "10y_2states-fit-041.npz",
+    "artifact_sha256": "9428a69d9e97029c2aafcc935aba2a741cc0ce5a826fb4ffcb8ea650be7f9f61",
+    "training_start": "2016-07-13",
+    "training_end": "2026-07-22",
+    "first_usable_training_date": "2016-07-13",
+    "training_hash": "186510d8b7bd7eb5c2255f09734d49d597d94dd5ef79bdae74965d8a0fa45ff5",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      626,
+      1893
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29678.188384894293,
+        "iterations": 8,
+        "last_gain": 0.0061115624448575545,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29678.188363467605,
+        "iterations": 16,
+        "last_gain": 0.0056422991801809985,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29678.188120104012,
+        "iterations": 7,
+        "last_gain": 0.0009902131678245496,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2026-07-23",
+    "evaluation_end": "2026-10-20"
+  },
+  {
+    "variant": "10y_2states",
+    "fit_id": "fit-042",
+    "artifact": "10y_2states-fit-042.npz",
+    "artifact_sha256": "db0d070e7777002709219963b29dbdac7592442673e009f5161daf5c12dd85bf",
+    "training_start": "2016-10-11",
+    "training_end": "2026-10-20",
+    "first_usable_training_date": "2016-10-11",
+    "training_hash": "1a9b65bf6bca25e72b52e4b8f0a2eb2b19cdfdcf00b0c5d49f229e25b1fe7c68",
+    "training_complete_rows": 2519,
+    "sequence_lengths": [
+      563,
+      1956
+    ],
+    "preprocessing_fit_scope": "complete_training_rows_only",
+    "feature_order": [
+      "g_spx",
+      "g_ixic",
+      "g_cycdef",
+      "g_cugold",
+      "i_breakeven",
+      "i_oil",
+      "s_vix",
+      "s_rates",
+      "s_oil",
+      "s_credit"
+    ],
+    "seed": 43,
+    "window": 2520,
+    "states": 2,
+    "diagnostics": [
+      {
+        "seed": 7,
+        "log_likelihood": -29790.52747153961,
+        "iterations": 11,
+        "last_gain": 0.008826432178466348,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 19,
+        "log_likelihood": -29790.527299764515,
+        "iterations": 27,
+        "last_gain": 0.007578106757136993,
+        "accepted": true,
+        "warnings": []
+      },
+      {
+        "seed": 43,
+        "log_likelihood": -29790.526350248445,
+        "iterations": 7,
+        "last_gain": 0.0020563935177051462,
+        "accepted": true,
+        "warnings": []
+      }
+    ],
+    "full_nominal_window_after_feature_inception": true,
+    "evaluation_start": "2026-10-21",
+    "evaluation_end": "2026-11-24"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "training_regime_sleeves",
+  "version": "1.0.0",
+  "parameters": {
+    "minimum_observations": 250,
+    "minimum_episodes": 3,
+    "top_k": 3
+  },
+  "entrypoint": "research_library.portfolio:training_regime_sleeves",
+  "implementation_sha256": "f3c7b5ccb17e964896970eee6acc8720615a627dee0b33152b7735dbf32e61b6",
+  "definition_files": {},
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

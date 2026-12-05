@@ -1,0 +1,130 @@
+{
+  "sha256": "d14b78bef128c51d2ccd2d9fe339bf9aef07ff866778911f6becfcab938a1940",
+  "payload": {
+    "code": {
+      "dependencies": {
+        "backtrader": "not installed",
+        "duckdb": "2.0.1",
+        "macrodb": "0.1.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "pyarrow": "26.0.1"
+      },
+      "dirty": true,
+      "git_head": "5ddda43019e4c875eced09f734543fa525200ad5",
+      "pipeline_sources": {
+        "src/signal_backtest/__init__.py": "147385090cb663a187de211a47072ce7e057b86193cfe400135b9795f999eaef",
+        "src/signal_backtest/__main__.py": "03579a0ce33e80e193d3306868f75e342533b2e17ee8a32fa7e66bcf6ec71a7b",
+        "src/signal_backtest/evaluation.py": "510d19657d0437582cce1a4a8a191dfad22cc86b835a5dcd3bb838a692ed4ed1",
+        "src/signal_backtest/example.py": "f20effc04684cf367e8f9b55603717e9efc23ac5ecb3f19fd825c3a30f4d487a",
+        "src/signal_backtest/execution.py": "d7c80d1b2ffc544fec5ab12e466db36cb5d9f6013b49cd226c98595d34763650",
+        "src/signal_backtest/inputs.py": "6d0f788f2cb8cf71b9c7822abf930fb4e3227c063da2d9ba5bcd58b0f61333d6",
+        "src/signal_backtest/market.py": "0b7fe6f5332534fbdc2e54755f39e4352688333787e987b8de9d355d26a01625",
+        "src/signal_backtest/pipeline.py": "77a2c4807f8b65628505a3086a6f7c93c894875c546ff5e4117a8a16482f72ef",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "src/signal_backtest/reporting.py": "124ecd9c0ee2a17848d9c48c16979c2f8d528ba31b21ab3197486cd662afcd36",
+        "src/signal_backtest/signals.py": "55145240b8d3113e19c716a97d1a69125a7bf9657fab6c825b6b7d0ba8dbb79d",
+        "src/signal_backtest/sizing.py": "103c627d6474418e8b37890378659c7340508e6cf250dd1aadc3d6ba8d1af3f9"
+      },
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "configuration": {
+      "allocation_tested": false,
+      "bootstrap_block": 126,
+      "bootstrap_draws": 6000,
+      "bootstrap_seed": 20261204,
+      "dependencies": {
+        "hmmlearn": "0.3.3",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1"
+      },
+      "horizons": [
+        1,
+        5,
+        21,
+        63,
+        126
+      ],
+      "minimum_year_origins": 100,
+      "outcome": "future rule category, not next transition time",
+      "selection": "maximum minimum Brier skill against persistence/frequency on common origins",
+      "sensitivity_blocks": [
+        63,
+        252
+      ],
+      "simultaneous_confidence": 0.995,
+      "source_run": "research/hmm_market_timing/experiments/20261204T105839062209Z",
+      "source_sha256": {
+        "research/components.yaml": "dbff171848fb0a9b7ba080b4a38c88045d87cb55612ce8608ad684abfa32386d",
+        "research/hmm_market_timing/data_requirements.yaml": "3ead022b6f296d87a516dc17081231cafcc0283e97d13adf3cb19252a20e6d8f",
+        "research/hmm_market_timing/horizon_comparison.py": "d2244f7805d309c506ebcfc8ece4439ab5d922fd8eb561b3a1f9ff065969150f",
+        "research/hmm_market_timing/horizon_data_catalog.csv": "27b47bd9b5bf237511c2a84a1f241a238c7226121ed877521fbc7ba9e762ca17",
+        "research/hmm_market_timing/horizon_gap_assessment.json": "38ec920e14a74f77ca9a8a9eb5fd8fddc8d17cddd6565a3c05be500d540c8282",
+        "research/hmm_market_timing/horizon_study_plan.yaml": "1d17d1c685cb5a19de72a232a2225b560809b43623c8fe545d0d0fac835ee5b8",
+        "src/research_library/__init__.py": "2b24c2461949007f1ca7b32d9aa7f3ebd0eac2d9507bc8bdfe161ab501a1164d",
+        "src/research_library/hmm.py": "ebee3c8b4c85133088298f0290fec4f1e5f54949c34d1966ee5161187f25b0e9",
+        "src/research_library/validation.py": "427f2a4deca4fe5b9d16dafe9e694aefeaa128fcddf1e90e7bc1c1652c8af88c",
+        "src/research_reporting/__init__.py": "89582134f7419c56a43ef6de8319981dc38e5efb9f4294b587e968519c7e2edc",
+        "src/signal_backtest/provenance.py": "679a89d8913626eb28bc7eca5b0d3ce1a8373e8f82b8df80450a08bb21b3115f",
+        "yao-secret-theme.md": "6a0b325e7c3405cabe4fd83e8793b3d8b1c2826ef5f2bf20a9c1868f6b4e03ed"
+      },
+      "status": "exploratory_not_approved",
+      "support": "both simultaneous loss-difference upper bounds <0 and >=60% yearly wins against both"
+    },
+    "frozen_at": "2026-12-04T11:21:12.460386+00:00",
+    "inputs": {
+      "fits": {
+        "fit-000.npz": "389102eddb92703d274f5c969f8857a19c69f392467c890f3b715c793d4fc480",
+        "fit-001.npz": "85672709def9eb7b77bc8dbdf30c14249ed953f27dd08716767a7bbbe51987a7",
+        "fit-002.npz": "b036e07850c8274b925366f39da7f0d0876822b920816729e61c5c1e140c0e92",
+        "fit-003.npz": "f09f57ad8b8df5d3557ee3bca2d583fa5a2849b35c479f6315e1ffb0fbc3b46f",
+        "fit-004.npz": "0dd91012b2b9a84c1fbd2685378a57e6f9a0bdc72cb857d542c4b79803ba9dfc",
+        "fit-005.npz": "3b5572f82c30b25091d5fec3b06ada111b8b18c01e340f8c1deab434335b94c7",
+        "fit-006.npz": "85e61438ae894ced60cebccc834948407ad5a4bcba8372ceb28af5324635a087",
+        "fit-007.npz": "7433088d939158577a0467c43da52dacb891577aa9e988ea2fb5d94681f3ac95",
+        "fit-008.npz": "a28aecfd29b1f13fc750b38ccec2a800501951936ebe30b8ae271a1980fa6915",
+        "fit-009.npz": "0ecda8ed2844589e2be39d555d14c1c9daa80000ee8f02e221385008586007e1",
+        "fit-010.npz": "bfb52199e6bba32832cc672dfb3a971f3488ecd0c207e2e07c6b4b2cb232c1a9",
+        "fit-011.npz": "9cd4da81e1a92b06ed4c0df022ff8e8e5fc4a4b0a701024d0bf0f5eb7f389b71",
+        "fit-012.npz": "a65bd307c689acb455cba129be37ccd76dcfd0a89f4aaa3560fa820f28853d82",
+        "fit-013.npz": "e6168bf5762b0959ec038e6d773dc791a613fd3f39902e22368ca597001da77d",
+        "fit-014.npz": "4efd88674b4f95dfea50a31fe50fbae5d915bc0767b0d22a3dd97c9d707c5da5",
+        "fit-015.npz": "483621f7cd6b0ab6d4580d81acf835e6b0293ef79b70a5ab225512cf585a29a0",
+        "fit-016.npz": "b7aed3a977b6ed6c51da29472f3994e4bad75491896db70513871e1967ec6eed",
+        "fit-017.npz": "e5890446f7449c51714b755fe49f04f6dab3e19cbdb42eb289b6d20bf95bcc2d",
+        "fit-018.npz": "70908219ba11059ccc6d7ccf90d939930e76ea912c8bef88f746cc07a1a0f6f4",
+        "fit-019.npz": "65da05e48f2b01ab7ae7a05d4c74e257a15d6d71fd26bbbaa399c0f067618b77",
+        "fit-020.npz": "8bdca5156fd7fc07e558ce42eb1d8940691d8c7a6d850b0c256ed272158243e9",
+        "fit-021.npz": "6483872e94ad88a6a1321d9112750efb9cb7de53c2dd0c887a4325b24715ea81",
+        "fit-022.npz": "bcfc8497f7722d0c5643ec82ff4b72731576dc271dd74508a28f264886ebaf8f",
+        "fit-023.npz": "2857fff31f3bb6caf251d5b7ba7463983e55ad0c19e5075449aa16a964d980c2",
+        "fit-024.npz": "da74574788398ec6a8e0ccd43fb63a34a13d69173d39839cc20f12fbc80e60cf",
+        "fit-025.npz": "1d02af01bb2ae9899d2786d3ff426d79e9aa29157d600ffbc271c95f62dcada7",
+        "fit-026.npz": "32b24a26e073055b070a009052cb4864ef53939d763b0391ca9b98f9dc87119b",
+        "fit-027.npz": "798e2e09a30de2db2897ac2e2976c1bfca44e4b7a5d3b00d41f43ba344d48f4b",
+        "fit-028.npz": "be6db391d55da26643be7b1fdb568bcd9b6d2109509b57e8ce15a7ce1ef56e93",
+        "fit-029.npz": "37277af88a968f9d4bbf396a2d8cc5d3457a9134a2d75051e7bcb48511eb7803",
+        "fit-030.npz": "7151c94592a9669ac597a8ece8123bb0cd0192338d6354e5cff8435c551b6c1c",
+        "fit-031.npz": "2cbc6c0684147fd7c288ecf48f584f7b196d2cebf37de559f624b56068bc7eb6",
+        "fit-032.npz": "3c7fef8c156bbf9ea4122b8f8fef31471be3b596708e8b8449986607d3f6e3fe",
+        "fit-033.npz": "7d084b8181f91c3300c8fec7213ce11913b00acf133e86c72f17a490a2ca8dd7",
+        "fit-034.npz": "8a782d725f4b904e5a383591f4684323b0c0719d786901288cc1e86dcadb40f9",
+        "fit-035.npz": "89f05c2115002ee4aab34e75eeece751c56b1333b0a051c51cb02a3d467d7650",
+        "fit-036.npz": "f324792277cee380b92a7054e5ae8c1efff691600dec0ee8cbc821e3458fc25a",
+        "fit-037.npz": "2e1ce78c3aa03125c80e4a0dbe386f2c682eb75e6e5c367e956261879ac067a4",
+        "fit-038.npz": "fef21f59ff5a12605b7e53bcc4b4d7d67796edac3a2404bc67f2d643033759e0",
+        "fit-039.npz": "c9fea4f80e2c08db3df21e335b44b9ca05fa12e56cea5039559317e950809b22",
+        "fit-040.npz": "4f6118f12f55eb9ba48a2a5d6bf0a88456d4a0a9459456904c93b88a1d751b7f",
+        "fit-041.npz": "a8b847694ab309c5559c592cf2bc90ae77ef806124eb6b4abe729f76e7171dfa",
+        "fit-042.npz": "420cd18cf9d6d6708b1818e5a98cd2658346a64fb2238e831a82cd6987ad22bc"
+      },
+      "forecasts": "ead9ca657d20647001a011513b42e37860df028f9a98c5a35c8e99eb0672d6e3",
+      "labels": "9c87b4c6714e6bfc6a719c86135f210c2b9272849b5f4ef018018afef7e57dea",
+      "schedule": "b7174183716607cefba3efb24e60c278394260784332a9d22b8397ae048281d5",
+      "source_artifact_manifest": "4f94551c7898cf5f2a198597a17474611c33829523fdd14d629939c06293cc2b",
+      "source_spec": "9077532b3e79460867e5bb614953e0829a4c7af3a534c74295edab99e3b13c22"
+    }
+  }
+}

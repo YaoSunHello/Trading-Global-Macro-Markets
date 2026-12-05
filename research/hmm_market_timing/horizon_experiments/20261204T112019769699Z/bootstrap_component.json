@@ -1,0 +1,16 @@
+{
+  "name": "paired_block_mean",
+  "version": "1.0.0",
+  "parameters": {
+    "block_length": 126,
+    "draws": 6000,
+    "seed": 20261204,
+    "confidence": 0.95
+  },
+  "entrypoint": "research_library.validation:paired_block_mean",
+  "implementation_sha256": "427f2a4deca4fe5b9d16dafe9e694aefeaa128fcddf1e90e7bc1c1652c8af88c",
+  "definition_files": {},
+  "dependencies": {
+    "numpy": "2.5.5"
+  }
+}
