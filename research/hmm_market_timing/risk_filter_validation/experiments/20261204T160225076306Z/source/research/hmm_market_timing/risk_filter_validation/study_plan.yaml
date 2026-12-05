@@ -1,0 +1,211 @@
+schema_version: 1
+study_id: hmm_input_risk_validation_v1
+stage: design_only_exploratory_not_executed
+research_question: Do causal HMM probabilities add information about subsequent risk in the original input markets
+  beyond volatility and trend, and recognize sustained risk changes with a better delay/false-alarm trade-off?
+hypothesis: At the 21-session horizon, adding canonicalized HMM probabilities lowers SPX forward-variance QLIKE
+  and high-volatility-event Brier loss versus the same model with all ten original HMM features and fixed volatility/trend
+  controls, without HMM probabilities.
+falsification_criteria: No incremental paired loss improvement, unstable state-to-risk mapping, excessive unmatched
+  alarms, dependence on one episode, or gains disappearing under mature-target training and dependence-aware inference.
+time_horizon: One month primary (21 XNYS sessions); one week (5) secondary. Longer horizons remain outside this
+  study.
+asset_search:
+  studies_checked:
+  - research/studies.yaml
+  - research/hmm_market_timing/HORIZON_COMPARISON.md
+  - research/hmm_market_timing/DIAGNOSTIC_RESULTS.md
+  - research/releases/market_regime
+  paths_checked:
+  - research/components.yaml
+  - src/research_library/hmm.py
+  - src/research_library/validation.py
+  - src/research_library/turning_points.py
+  - research/hmm_market_timing/run.py
+  - research/hmm_market_timing/data.py
+  - config/catalog.yaml
+  - config/providers.yaml
+  finding: Existing saved fits/filter and source versions suffice for a first audit. Previous tests cover economic
+    labels and portfolio diagnostics, not incremental forward input-risk forecasts.
+  data_catalog_snapshot: data_catalog.csv
+data_requirements: data_requirements.yaml
+gap_assessment: gap_assessment.json
+gap_decisions:
+- Read-only central inventory only; no collection authorized or needed for the design.
+- Reuse exact original frozen experiment 20261204T105839062209Z after verifying hashes; saved finality, missing
+  archives and reconstructed availability limitations persist.
+- Assess each future target on its native calendar and unit; no forward fill of outcome returns or release innovations.
+- Coverage flags are unresolved pending interval-level execution audit, not cleared by this plan.
+reuse:
+  reused:
+  - causal_hmm_filter@1.0.0
+  - bounded_feature_carry@1.0.0
+  - paired_block_mean@1.0.0
+  - retrospective_turning_points@1.0.0 (optional descriptive only)
+  - research.hmm_market_timing.run._fit
+  - signal_backtest.provenance.FrozenRun
+  extended: []
+  added: []
+  new_implementation_rationale: Design only. Reuse existing implementations; any new reusable target/event/scoring
+    implementation must be registered and tested before execution.
+methodology:
+  universe: Original ten features and eleven underlying source series; no new ETF universe.
+  primary_outcomes:
+  - 'SPX 21-session forward variance QLIKE: HMM-augmented minus all-input baseline'
+  - 'SPX 21-session high-volatility event Brier: HMM-augmented minus all-input baseline'
+  benchmarks:
+  - 'PRIMARY: all ten exact HMM features plus fixed volatility/trend controls, without HMM probabilities'
+  - training-only unconditional risk
+  - 21-day realized variance persistence
+  - HAR-style daily/weekly/monthly variance model
+  - same risk models with trailing return and 50/200-day trend
+  - existing rule detector (secondary label benchmark)
+  execution_and_costs: No portfolio run in this phase. Conditional future risk is not a return or alpha claim; later
+    position-sizing tests require executable total-return vehicles and identical risk budgets/costs.
+  availability_and_survivorship: Before-open decision clock inherited from original study; strict filtered probabilities.
+    Source historical revisions, futures rolls and reconstructed releases disclosed.
+  validation_and_robustness:
+  - See FRAMEWORK.md for exact targets, mature-label fitting, event matching, inference and capability gates.
+  - 'No untouched historical holdout remains: prior study outcomes have been seen. This is exploratory historical
+    OOS; prospectively frozen future data needed for confirmation.'
+  - Mechanical contracts in state_identity_policy, matched_information_set and forecast_targets_and_losses are authoritative;
+    no post-outcome horizon/loss/baseline substitution.
+  exploratory_vs_confirmatory: Design only; no measured capability or approval implied.
+components:
+- name: causal_hmm_filter
+  version: 1.0.0
+  parameters: {}
+- name: bounded_feature_carry
+  version: 1.0.0
+  parameters:
+    limit: 1
+- name: paired_block_mean
+  version: 1.0.0
+  parameters: {}
+fitted_models: []
+fitted_artifact_policy: Reuse original separate fit artifacts, hashes/scalers/feature order/training dates. Save
+  separate risk-calibration models and seeds, mature-target cutoff, nested folds, event thresholds and prediction
+  timestamps at execution.
+reproduction_command: No numerical runner yet; design and read-only inventory only.
+promotion_criteria: docs/REUSE_FIRST_RESEARCH.md
+protocol_revision: v1-design-r2
+state_identity_policy:
+  scope: Per outer refit and independently inside every inner fold; never compare raw state numbers.
+  calibration_rows: Contiguous original training calendar, original current-fit causal filtered posteriors, complete
+    mature 21-session SPX targets ending strictly before the refit information cutoff.
+  state_risk_formula: 'v_k = (sum_i q_ik*y_i + 21*v_pool)/(sum_i q_ik + 21); v_pool is the mean of the same mature
+    training targets. Units: annualized variance.'
+  minimum_effective_weight: 21
+  low_occupancy_policy: Keep state; shrink using formula. Mark sum_i q_ik < 21 as low occupancy. If no mature rows
+    or nonfinite estimates exist, entire refit is unavailable; no test-informed fallback.
+  canonical_order: Sort ascending by tuple (v_k, unscaled emission means in fixed feature order, unscaled diagonal
+    variances in fixed feature order). Exact identical tuple ties are pooled by summing probabilities, padding unused
+    canonical slots with zeros.
+  continuous_score: s_t = sum_k q_tk*v_k; invariant under simultaneous state permutation. Use for risk interpretation,
+    not raw argmax IDs.
+  forecast_covariates: All five canonical risk-ranked probabilities with ridge/L2 regularization; no arbitrarily
+    omitted reference state. Exact-tie pooled slots retain fixed five-column shape.
+  refit_boundary_policy: Save old/new mapping and scores on the boundary; tag warning entries caused by a refit
+    separately. No numeric-state ID spell across refits is a market event.
+  primary_horizon_for_ranking: 21
+  secondary_horizon_policy: Reuse 21-session risk ordering for 5-session comparisons; horizon-specific risk-score
+    coefficients use only mature targets for that horizon.
+  invariance_check: Permute fitted state parameters, posterior columns and transition rows/columns jointly; canonical
+    forecasts and continuous scores must agree to numerical tolerance.
+matched_information_set:
+  fixed_feature_order:
+  - g_spx
+  - g_ixic
+  - g_cycdef
+  - g_cugold
+  - i_breakeven
+  - i_oil
+  - s_vix
+  - s_rates
+  - s_oil
+  - s_credit
+  feature_contract: Exact original emitted feature values and versions, not independently reconstructed alternatives.
+    Same 200/55-observation trend windows, 21-observation volatility windows, 1260/min504 growth-inflation standardization
+    and 252-observation stress standardization.
+  common_controls:
+  - SPX realized variance over 1, 5 and 21 completed daily returns
+  - SPX trailing 21-day log return
+  - log(SPX MA50 / SPX MA200)
+  primary_baseline: Fixed ridge log-variance / L2 logistic event model on all ten original features plus common
+    controls.
+  primary_augmented: Identical model, training dates, preprocessing and controls, plus five canonical HMM probability
+    columns.
+  availability: Identical before-open cutoff, source versions, release lags, feature carry, scaler training dates,
+    calibration training window, target maturity and common eligible scoring rows.
+  history_access: Both may use the full same expanding training history and feature construction warm-up. HMM encodes
+    sequential history; the baseline has current feature snapshots and explicit lags. Improvement is incremental
+    value of this HMM representation over these specified models, not proof of superiority over every non-HMM sequence
+    model.
+  simple_baselines: Unconditional, RV persistence, HAR and price moving averages remain practical references only;
+    beating a price-only comparator cannot establish HMM model advantage.
+forecast_targets_and_losses:
+  clock: Origin t is before XNYS open; features restricted to original available information. No close(t) data enters
+    predictors.
+  horizons:
+    primary: 21
+    secondary:
+    - 5
+    excluded:
+    - 1
+    - 63
+    - 126
+  return_index: r_(t+j)=log(P_close(t+j)/P_close(t+j-1)), j=1,...,h. First interval close(t)->close(t+1), last close(t+h-1)->close(t+h).
+    No open-to-close(t) return included.
+  variance_target: y_t,h = (252/h)*sum_(j=1..h) r_(t+j)^2; require every expected native close, no filled outcome
+    returns.
+  high_volatility_event: I[y_t,h > c_T,h], c_T,h = empirical 80th percentile (linear quantile interpolation) of
+    the same complete mature training forward-variance targets; frozen per refit and horizon.
+  co_primary:
+  - horizon: 21
+    target: annualized forward realized variance
+    loss: QLIKE = y/v - log(y/v) - 1
+    comparison: augmented minus all-input baseline
+  - horizon: 21
+    target: high-volatility event
+    loss: Brier = (p-event)^2
+    comparison: augmented minus all-input baseline
+  secondary_scores:
+  - horizon: 5
+    target: variance and high-volatility event
+    loss:
+    - QLIKE
+    - Brier
+    status: exploratory; cannot replace failed primary results
+  - horizon:
+    - 5
+    - 21
+    target: high-volatility event
+    loss: binary log loss = -event*log(p)-(1-event)*log(1-p)
+    status: supporting only
+  - horizon:
+    - 5
+    - 21
+    target: within-window maximum drawdown <= -0.10
+    loss: Brier
+    status: secondary event model with same fixed matched covariates; report event counts
+  drawdown_definition: W_0=1; W_j=exp(sum_(l=1..j) r_(t+l)); DD=min_(j=0..h)[W_j/max_(l=0..j)W_l-1].
+  unscored_descriptive_targets:
+  - 'downside semivariance: (252/h)*sum min(r,0)^2'
+  - continuous maximum drawdown
+  - negative window return
+  - other input-series risk measures and feature changes
+  quantile_loss: No quantile forecast or pinball claim in v1. Requires a separately frozen quantile model and alpha
+    in a later protocol.
+  numerical_conventions:
+    variance_floor: 1.0e-12
+    log_score_probability_clip:
+    - 1.0e-12
+    - 0.999999999999
+    clip_policy: Only log score uses clipped probabilities; Brier uses original probabilities. Log all applications.
+  multiplicity: 'Two co-primary mean-loss differences: marginal 95% and Bonferroni 97.5% intervals; both adjusted
+    upper bounds must be <0 for joint primary success. No horizon/loss substitution.'
+design_amendment:
+  date: '2026-12-04'
+  reason: User requested deterministic label-switching handling, matched inputs/lookbacks and machine-readable target/loss
+    contracts before execution.
+  status: Design frozen for these mechanical choices; not an executed study or approved release.
