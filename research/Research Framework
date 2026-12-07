@@ -1,0 +1,264 @@
+# Quantitative Investment Research Framework
+
+**Research question:** Which cross-asset financial indicators provide economically interpretable, statistically robust, and incremental information about the returns, volatility, and downside risk of the S&P 500 and Nasdaq 100?
+
+**Research process:** Economic hypotheses → Statistical testing → Predictive validation → Investment application.
+
+## 1. Define exactly what you want to explain
+
+An asset's *explanatory power* can refer to three distinct research questions:
+
+| Research question | Meaning | Example |
+|---|---|---|
+| Contemporaneous explanation | Which assets move alongside the S&P 500? | Do credit spreads and equities react to the same shocks? |
+| Predictive information | Which asset movements help forecast future S&P 500 behaviour? | Does widening credit spread precede an equity decline? |
+| Causal relationship | Does a change in one variable actually cause equities to move? | Does an unexpected monetary policy tightening cause equity prices to fall? |
+
+These questions are not interchangeable. For example, even if Bitcoin returns explain 40% of the variation in Nasdaq returns in a contemporaneous regression, that does not mean Bitcoin predicts tomorrow's Nasdaq returns. Both markets might be responding to changes in liquidity at the same time.
+
+**Recommended focus:** Make predictive information the primary objective, while studying contemporaneous relationships first to understand possible economic mechanisms.
+
+## Step 1. Build an economically motivated universe of candidate assets
+
+Start with economic drivers rather than screening hundreds of assets at random.
+
+| Economic driver | Candidate indicators | Hypothesised relationship |
+|---|---|---|
+| Monetary policy | US 2Y Treasury yield, Fed funds futures | Higher expected policy rates may pressure equity valuations. |
+| Discount rates | US 10Y Treasury yield, 10Y real yield | Higher real yields may negatively affect growth equities. |
+| Credit conditions | US HY OAS, IG OAS | Widening spreads may signal deteriorating risk appetite. |
+| Market volatility | VIX, VIX term structure | Rising implied volatility may indicate market stress. |
+| Liquidity and currencies | DXY, funding spreads | Dollar strength or tighter funding conditions may pressure risky assets. |
+| Speculative risk appetite | Bitcoin, Ethereum | Crypto weakness may precede broader risk-off episodes. |
+
+Also include **baseline predictors**: the S&P 500's and Nasdaq's own past returns, equity momentum, and realised equity volatility. An external indicator should demonstrate incremental predictive information beyond these benchmarks.
+
+Choose transformations according to economic meaning:
+
+- **Bitcoin:** log returns, momentum, drawdowns.
+- **Treasury yields:** changes in yield, rather than percentage returns.
+- **Credit spreads:** changes in option-adjusted spreads.
+- **VIX:** level, changes, or term structure.
+
+## Step 2. Formulate testable hypotheses
+
+Document the economic rationale, research hypothesis, and null hypothesis *before* running tests.
+
+### Hypothesis A: Bitcoin leads Nasdaq during risk-off periods
+
+- **Economic reasoning:** Bitcoin trades continuously and may react quickly to speculative risk appetite.
+- **Research hypothesis:** Negative Bitcoin momentum is associated with lower subsequent Nasdaq returns or greater downside risk.
+- **Null hypothesis:** Bitcoin momentum provides no incremental information after controlling for Nasdaq's historical information.
+
+### Hypothesis B: Credit spreads predict equity downside risk
+
+- **Economic reasoning:** Credit markets reflect financing conditions, default risk, and risk appetite.
+- **Research hypothesis:** Widening high-yield credit spreads predict higher subsequent equity downside risk.
+- **Null hypothesis:** Credit spread changes provide no incremental information beyond equity-market indicators.
+
+### Hypothesis C: Real yields explain Nasdaq performance
+
+- **Economic reasoning:** Growth equity valuations can be sensitive to the discount rates applied to distant expected cash flows.
+- **Research hypothesis:** Rising US real yields are associated with weaker Nasdaq returns, potentially depending on the monetary policy regime.
+
+The hypotheses capture distinct mechanisms: **risk sentiment**, **credit and financing conditions**, and **valuation/discount rates**.
+
+## Step 3. Construct a consistent historical dataset
+
+Begin with daily observations, then transform or aggregate according to the forecasting horizon.
+
+| Parameter | Initial specification |
+|---|---|
+| Target markets | S&P 500 and Nasdaq 100 |
+| Data frequency | Daily |
+| Historical period | 2015 to latest available |
+| Prediction horizons | 1, 5, 20, and 60 trading days |
+| Candidate universe | Approximately 15–25 indicators |
+| Initial training period | 2015–2019 |
+| Validation period | 2020–2022 |
+| Final out-of-sample test | 2023 onward |
+
+These are starting specifications, not optimised choices; availability varies by indicator.
+
+**Data-quality checklist:** missing observations; differing market close times; weekend crypto trading; holidays; point-in-time availability; revisions to economic data; and publication delays.
+
+For Bitcoin, explicitly establish which price was observable **before** the relevant US equity decision. Otherwise, the study may introduce look-ahead bias.
+
+## Step 4. Examine contemporaneous explanatory relationships
+
+### Test A: Correlation
+
+For indicator $X_i$, calculate:
+
+$$
+\rho_i = \operatorname{Corr}(X_{i,t}, R_{SPX,t})
+$$
+
+Examine Pearson and Spearman correlations, rolling correlations, and stress-period correlations. Do not rank indicators solely by absolute correlation: a common factor may drive both variables.
+
+### Test B: Explanatory regression
+
+$$
+R_{SPX,t} = \alpha + \beta_i X_{i,t} + \epsilon_t
+$$
+
+Here $R_{SPX,t}$ is the daily S&P 500 return, $X_{i,t}$ is the indicator, $\beta_i$ is the estimated association, and in-sample $R^2$ measures the proportion of return variation accounted for by the model.
+
+| Indicator | Illustrative $R^2$ |
+|---|---:|
+| Bitcoin returns | 0.15 |
+| HY credit spread changes | 0.28 |
+| US 10Y real yield changes | 0.12 |
+| DXY returns | 0.09 |
+
+*All figures above are hypothetical.* Credit spreads have the highest contemporaneous $R^2$ in this illustration, but that does **not** establish superior forecasting power.
+
+## Step 5. Test whether indicators lead equity markets
+
+### Test A: Lead-lag analysis
+
+$$
+\rho_i(h) = \operatorname{Corr}(X_{i,t}, R_{SPX,t\rightarrow t+h})
+$$
+
+where the forward log return is:
+
+$$
+R_{SPX,t\rightarrow t+h} = \ln\left(\frac{P_{t+h}}{P_t}\right)
+$$
+
+- $h=1$: next trading day.
+- $h=5$: approximately next week.
+- $h=20$: approximately next month.
+
+This produces a predictive correlation profile. Strong same-day correlation need not imply meaningful correlation with future returns.
+
+### Test B: Predictive regression
+
+$$
+R_{t\rightarrow t+h} = \alpha + \beta X_{i,t} + \epsilon_{t+h}
+$$
+
+Evaluate whether $\beta$ is statistically and economically meaningful, then assess **incremental** information against a baseline.
+
+**Baseline model:**
+
+$$
+M_0:\quad R_{t\rightarrow t+h} = \alpha + \gamma' Z_t + \epsilon_{t+h}
+$$
+
+$Z_t$ includes observable equity momentum, recent returns, and realised volatility.
+
+**Augmented model:**
+
+$$
+M_1:\quad R_{t\rightarrow t+h} = \alpha + \gamma' Z_t + \beta X_{i,t} + \epsilon_{t+h}
+$$
+
+**Key question:** Does adding $X_i$ improve the baseline? For overlapping forward returns, use autocorrelation-robust inference (for example HAC standard errors), with non-overlapping observations as a robustness check where practical.
+
+## Step 6. Test whether relationships are stable
+
+### A. Rolling-window analysis
+
+Estimate predictive relationships in 1-, 3-, and 5-year rolling windows. Track coefficients, significance, explanatory power, and predictive performance.
+
+### B. Market regime analysis
+
+Test high/low volatility, rising/falling rates, widening/tightening spreads, and bull/bear equity environments. Define regimes using only information observable at the decision date.
+
+### C. Nonlinear relationships
+
+A small Bitcoin decline may carry little information, while a large drawdown accompanied by widening credit spreads might indicate broader stress. Consider threshold effects, quantile regressions, logistic downside-event models, and interaction terms. Start with simple models before machine learning.
+
+## Step 7. Evaluate genuine out-of-sample predictive power
+
+Use walk-forward testing:
+
+1. Train on 2015–2019; predict 2020.
+2. Train on 2015–2020; predict 2021.
+3. Train on 2015–2021; predict 2022.
+4. Continue forward.
+
+Feature selection, model design, and tuning must not use future evaluation data.
+
+| Prediction target | Suitable metrics |
+|---|---|
+| Future equity returns | Out-of-sample $R^2$, RMSE |
+| Return direction | Balanced accuracy, ROC-AUC |
+| Large equity drawdowns | Precision, recall, PR-AUC |
+| Future volatility | Forecast error, QLIKE |
+| Portfolio risk reduction | Maximum drawdown, volatility, expected shortfall |
+
+For return forecasts, compare the augmented model with the baseline:
+
+$$
+R^2_{OOS} = 1 - \frac{\sum_t (y_t - \hat y_{M_1,t})^2}{\sum_t (y_t - \hat y_{M_0,t})^2}
+$$
+
+If $R^2_{OOS}>0$, the augmented model has lower aggregate squared forecast error over the evaluation period. This alone does not prove statistical significance or investment value.
+
+**Multiple-testing warning:** Testing 25 indicators over four horizons creates at least 100 candidate relationships. Use false-discovery-rate controls and a genuinely untouched final test period to reduce false discoveries.
+
+## Step 8. Translate predictive information into investment value
+
+Only after predictive validation should you evaluate applications:
+
+- **Strategy A: Risk-on/risk-off allocation.** Reduce equity exposure when signals indicate elevated downside risk.
+- **Strategy B: Dynamic equity allocation.** Adjust Nasdaq exposure according to predicted returns or downside probabilities.
+- **Strategy C: Portfolio risk management.** Retain strategic equity exposure but adjust hedging or risk budgets.
+
+A statistically significant predictor does not automatically generate a profitable strategy. Assess transaction costs, turnover, signal delays, missed upside, regime performance, threshold sensitivity, and portfolio risk.
+
+Compare each approach with buy-and-hold **and** a simpler strategy using only the target equity market's own historical information.
+
+## 9. Formulate an honest research conclusion
+
+Do not rank indicators solely by correlation or in-sample $R^2$. Assess explanation, prediction, stability, and investment relevance separately.
+
+| Indicator | Contemporaneous explanation | Predictive power | Stability | Investment usefulness |
+|---|---|---|---|---|
+| Bitcoin momentum | Moderate | Weak | Unstable | Limited |
+| HY credit spreads | Strong | Moderate | Relatively stable | Promising |
+| Real yield changes | Moderate | Weak | Regime-dependent | Conditional |
+| VIX term structure | Strong | Moderate for downside risk | Regime-dependent | Promising |
+
+*This table is hypothetical and is not an empirical finding.*
+
+**Example of a defensible conclusion:**
+
+> High-yield credit spreads demonstrate stronger incremental predictive information about subsequent S&P 500 downside risk than Bitcoin momentum across the tested horizons. However, their ability to forecast average equity returns remains limited. The evidence suggests credit spreads may be more useful for identifying elevated-risk environments than for predicting return direction. The relationship is regime-sensitive, and its economic value in an investment strategy requires further validation.
+
+A sound conclusion distinguishes what the evidence demonstrates, what it does not establish, potential uses, and remaining tests.
+
+## 10. Organise the project into five research modules
+
+| Module | Research objective | Deliverable |
+|---|---|---|
+| 1. Economic hypotheses | Identify candidates and justify relevance | Hypothesis register |
+| 2. Explanatory analysis | Understand contemporaneous relationships | Correlation and regression analysis |
+| 3. Predictive analysis | Test lead-lag and incremental information | Predictive model comparison |
+| 4. Robustness testing | Assess stability across time, regimes, and specifications | Robustness assessment |
+| 5. Investment application | Test whether information improves decisions | Walk-forward strategy evaluation |
+
+A modular Python framework can reuse the same workflow across target assets, predictors, and horizons.
+
+## 11. Refine the research around three dependent variables
+
+Rather than asking only which assets best explain the S&P 500 or Nasdaq, distinguish:
+
+$$
+\begin{aligned}
+Y_1 &= \text{Future equity returns} \\
+Y_2 &= \text{Future equity volatility} \\
+Y_3 &= \text{Future equity downside risk}
+\end{aligned}
+$$
+
+An indicator may be poor at predicting tomorrow's return direction but useful for estimating the probability of a large decline over the coming month. These are distinct research questions requiring different tests and metrics.
+
+### Final research question
+
+> Which cross-asset financial indicators provide statistically robust, economically interpretable, and incremental predictive information about the future returns, volatility, and downside risk of the S&P 500 and Nasdaq 100 across forecasting horizons and market regimes?
+
+**Research principle:** Begin with a focused, economically motivated set of indicators; use transparent statistical models; demand incremental out-of-sample evidence; and only then assess investment usefulness.
