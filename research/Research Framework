@@ -1,264 +1,283 @@
-# Quantitative Investment Research Framework
+# Systematic Investment Research Framework — Version 2.0
 
-**Research question:** Which cross-asset financial indicators provide economically interpretable, statistically robust, and incremental information about the returns, volatility, and downside risk of the S&P 500 and Nasdaq 100?
+**Purpose:** A general-purpose, evidence-led process for developing, testing, and evaluating systematic investment ideas, whether they originate from economic intuition, market relationships, risk premia, or structural market mechanisms.
 
-**Research process:** Economic hypotheses → Statistical testing → Predictive validation → Investment application.
+**Core principle:** A strategy need not begin with a statistically significant relationship between asset A and asset B. It should begin with a clear, quantifiable proposition about an economic mechanism, and progress toward credible evidence of investment value.
 
-## 1. Define exactly what you want to explain
+> **Research sequence:** Economic intuition → Falsifiable hypothesis → Measurable signal and payoff → Research design → Empirical testing → Economic and statistical validation → Out-of-sample evaluation → Implementation and monitoring.
 
-An asset's *explanatory power* can refer to three distinct research questions:
+## 1. What changed from Version 1?
 
-| Research question | Meaning | Example |
+Version 1 was primarily a **cross-asset relationship discovery framework**: identify assets that co-move with, lead, or causally influence the S&P 500 or Nasdaq, then investigate predictive and investment applications. That remains a valid research programme, but it is **not** a universal prerequisite for systematic trading research.
+
+Version 2 starts with a **potential source of investment value** and selects statistical tests appropriate to that mechanism. Relationship discovery is one optional research stream, not a compulsory gateway to strategy construction.
+
+| Dimension | Version 1 | Version 2 |
 |---|---|---|
-| Contemporaneous explanation | Which assets move alongside the S&P 500? | Do credit spreads and equities react to the same shocks? |
-| Predictive information | Which asset movements help forecast future S&P 500 behaviour? | Does widening credit spread precede an equity decline? |
-| Causal relationship | Does a change in one variable actually cause equities to move? | Does an unexpected monetary policy tightening cause equity prices to fall? |
+| Starting point | Relationship between financial variables | Quantifiable economic intuition or investment opportunity |
+| Central question | Does A explain, predict, or cause B? | Why might this rule earn a return or improve a decision? |
+| Research objects | Cross-asset indicators and target outcomes | Signals, payoffs, positions, risks, costs, and benchmarks |
+| Validation | Correlation, regression, lead-lag, causality | Mechanism-specific evidence plus strategy-level tests |
+| End point | Predictive information and possible strategy | Evidence-backed investment value, or a disciplined rejection |
 
-These questions are not interchangeable. For example, even if Bitcoin returns explain 40% of the variation in Nasdaq returns in a contemporaneous regression, that does not mean Bitcoin predicts tomorrow's Nasdaq returns. Both markets might be responding to changes in liquidity at the same time.
+## 2. Define the research objective and what counts as success
 
-**Recommended focus:** Make predictive information the primary objective, while studying contemporaneous relationships first to understand possible economic mechanisms.
+Decide whether the objective is:
 
-## Step 1. Build an economically motivated universe of candidate assets
+1. **Market understanding:** explain co-movement, predictability, or causal transmission.
+2. **Return generation:** earn a repeatable positive net return.
+3. **Risk-premium capture:** systematically earn compensation for bearing an identifiable risk.
+4. **Alpha generation:** earn abnormal returns beyond appropriate risk exposures and costs.
+5. **Risk-management value:** improve downside risk, drawdown, or portfolio efficiency, even if absolute return falls.
 
-Start with economic drivers rather than screening hundreds of assets at random.
+These are related but **not interchangeable**. A positive net return is not automatically alpha; a lower drawdown is not automatically alpha; a statistically significant relationship is not automatically tradable.
 
-| Economic driver | Candidate indicators | Hypothesised relationship |
+**Define before testing:** target assets, horizon, trading frequency, investable instruments, leverage limits, risk budget, benchmark, costs, and primary success metric.
+
+## 3. Stage 1 — Articulate the economic intuition
+
+Ask: **Why should this opportunity exist, and why might it persist despite competition?**
+
+| Potential mechanism | Economic intuition | Candidate systematic approach |
 |---|---|---|
-| Monetary policy | US 2Y Treasury yield, Fed funds futures | Higher expected policy rates may pressure equity valuations. |
-| Discount rates | US 10Y Treasury yield, 10Y real yield | Higher real yields may negatively affect growth equities. |
-| Credit conditions | US HY OAS, IG OAS | Widening spreads may signal deteriorating risk appetite. |
-| Market volatility | VIX, VIX term structure | Rising implied volatility may indicate market stress. |
-| Liquidity and currencies | DXY, funding spreads | Dollar strength or tighter funding conditions may pressure risky assets. |
-| Speculative risk appetite | Bitcoin, Ethereum | Crypto weakness may precede broader risk-off episodes. |
+| Behavioural underreaction | Information diffuses gradually | Time-series or cross-sectional momentum |
+| Behavioural overreaction | Temporary overshooting reverses | Short-horizon reversal |
+| Risk compensation | Investors pay to transfer undesirable risks | Carry or volatility-risk-premium strategies |
+| Structural constraints | Mandates, benchmark rules, or funding needs affect prices | Relative value or flow-based strategies |
+| Liquidity provision | Immediate execution is valuable | Market making or liquidity provision |
+| Fundamental mispricing | Price differs from an economically grounded valuation | Value or fundamental signals |
+| Information transmission | One market may reveal information before another | Cross-asset forecasting or tactical allocation |
 
-Also include **baseline predictors**: the S&P 500's and Nasdaq's own past returns, equity momentum, and realised equity volatility. An external indicator should demonstrate incremental predictive information beyond these benchmarks.
+**Research deliverable:** a one-page *mechanism memo* covering: economic rationale, expected payoff, counterparty or source of compensation, conditions under which it should work, conditions under which it should fail, and a plausible reason the opportunity has not been fully arbitraged away.
 
-Choose transformations according to economic meaning:
+Avoid assuming every return source is a mispricing. Some strategies deliberately earn compensation for taking risk.
 
-- **Bitcoin:** log returns, momentum, drawdowns.
-- **Treasury yields:** changes in yield, rather than percentage returns.
-- **Credit spreads:** changes in option-adjusted spreads.
-- **VIX:** level, changes, or term structure.
+## 4. Stage 2 — Formulate a falsifiable investment hypothesis
 
-## Step 2. Formulate testable hypotheses
+Translate the intuition into an observable claim and specify what would contradict it.
 
-Document the economic rationale, research hypothesis, and null hypothesis *before* running tests.
+**Example A: Momentum**
 
-### Hypothesis A: Bitcoin leads Nasdaq during risk-off periods
+- **Intuition:** Investors underreact to new information.
+- **Hypothesis:** Assets with positive medium-term momentum have more favourable subsequent conditional return distributions over a specified horizon.
+- **Null:** The proposed momentum signal provides no economically useful improvement over the selected benchmark after costs.
+- **Possible refutation:** The effect disappears out of sample or is explained by costs and exposures.
 
-- **Economic reasoning:** Bitcoin trades continuously and may react quickly to speculative risk appetite.
-- **Research hypothesis:** Negative Bitcoin momentum is associated with lower subsequent Nasdaq returns or greater downside risk.
-- **Null hypothesis:** Bitcoin momentum provides no incremental information after controlling for Nasdaq's historical information.
+**Example B: Volatility risk premium**
 
-### Hypothesis B: Credit spreads predict equity downside risk
+- **Intuition:** Investors pay to transfer crash or volatility risk.
+- **Hypothesis:** A defined short-option portfolio earns a positive expected premium for bearing those risks, subject to material tail losses.
+- **Null:** Net risk-adjusted performance does not exceed the relevant benchmark or compensation for the risk taken.
+- **Possible refutation:** Premiums are consumed by hedging and execution costs, or tail losses make the risk-adjusted payoff unattractive.
 
-- **Economic reasoning:** Credit markets reflect financing conditions, default risk, and risk appetite.
-- **Research hypothesis:** Widening high-yield credit spreads predict higher subsequent equity downside risk.
-- **Null hypothesis:** Credit spread changes provide no incremental information beyond equity-market indicators.
+**Example C: Cross-asset credit signal**
 
-### Hypothesis C: Real yields explain Nasdaq performance
+- **Intuition:** Credit conditions may deteriorate before equity downside risk is fully reflected in prices.
+- **Hypothesis:** Changes in high-yield spreads improve forecasts of subsequent equity downside risk beyond equity-only predictors.
+- **Null:** No incremental forecasting or decision value beyond the equity-only baseline.
 
-- **Economic reasoning:** Growth equity valuations can be sensitive to the discount rates applied to distant expected cash flows.
-- **Research hypothesis:** Rising US real yields are associated with weaker Nasdaq returns, potentially depending on the monetary policy regime.
+**Hypothesis register fields:** identifier; mechanism; asset universe; measurable claim; target horizon; null and alternative; primary test; baseline; predicted sign or shape; invalidation criteria; known confounders.
 
-The hypotheses capture distinct mechanisms: **risk sentiment**, **credit and financing conditions**, and **valuation/discount rates**.
+## 5. Stage 3 — Construct measurable signals and an investable payoff
 
-## Step 3. Construct a consistent historical dataset
-
-Begin with daily observations, then transform or aggregate according to the forecasting horizon.
-
-| Parameter | Initial specification |
-|---|---|
-| Target markets | S&P 500 and Nasdaq 100 |
-| Data frequency | Daily |
-| Historical period | 2015 to latest available |
-| Prediction horizons | 1, 5, 20, and 60 trading days |
-| Candidate universe | Approximately 15–25 indicators |
-| Initial training period | 2015–2019 |
-| Validation period | 2020–2022 |
-| Final out-of-sample test | 2023 onward |
-
-These are starting specifications, not optimised choices; availability varies by indicator.
-
-**Data-quality checklist:** missing observations; differing market close times; weekend crypto trading; holidays; point-in-time availability; revisions to economic data; and publication delays.
-
-For Bitcoin, explicitly establish which price was observable **before** the relevant US equity decision. Otherwise, the study may introduce look-ahead bias.
-
-## Step 4. Examine contemporaneous explanatory relationships
-
-### Test A: Correlation
-
-For indicator $X_i$, calculate:
+A **signal** is an observable measurement; a **strategy** is a rule mapping information into positions, costs, and realised returns.
 
 $$
-\rho_i = \operatorname{Corr}(X_{i,t}, R_{SPX,t})
+X_t = f(\mathcal I_t), \qquad w_t = g(X_t, \mathcal C_t)
 $$
 
-Examine Pearson and Spearman correlations, rolling correlations, and stress-period correlations. Do not rank indicators solely by absolute correlation: a common factor may drive both variables.
+where $\mathcal I_t$ is the information available at decision time and $\mathcal C_t$ represents portfolio and trading constraints.
 
-### Test B: Explanatory regression
+Illustrations:
 
-$$
-R_{SPX,t} = \alpha + \beta_i X_{i,t} + \epsilon_t
-$$
+- **Momentum:** $MOM_t=P_t/P_{t-252}-1$, with explicit treatment of distributions, corporate actions, and any skip-month convention.
+- **Pairs trading:** $S_t=\log P_{A,t}-\beta\log P_{B,t}$, with an estimated hedge ratio and executable leg sizes.
+- **Credit-risk signal:** a lagged change or standardised widening of high-yield OAS.
+- **Options carry:** a specified option portfolio with strike, tenor, delta, collateral, margin, and hedging rules.
 
-Here $R_{SPX,t}$ is the daily S&P 500 return, $X_{i,t}$ is the indicator, $\beta_i$ is the estimated association, and in-sample $R^2$ measures the proportion of return variation accounted for by the model.
+Define signal observation time, decision time, execution time, sizing, rebalancing, exits, risk limits, and transaction-cost model. Never use information published or observed after the trade decision.
 
-| Indicator | Illustrative $R^2$ |
-|---|---:|
-| Bitcoin returns | 0.15 |
-| HY credit spread changes | 0.28 |
-| US 10Y real yield changes | 0.12 |
-| DXY returns | 0.09 |
+**Research deliverable:** an unambiguous, reproducible strategy specification.
 
-*All figures above are hypothetical.* Credit spreads have the highest contemporaneous $R^2$ in this illustration, but that does **not** establish superior forecasting power.
+## 6. Stage 4 — Pre-design the experiment and data pipeline
 
-## Step 5. Test whether indicators lead equity markets
+Before examining final test results, specify:
 
-### Test A: Lead-lag analysis
+- **Data:** source, timestamp, point-in-time availability, survivorship treatment, adjustments, revisions, and missing observations.
+- **Sample:** research/development period, validation period, untouched final test period; account for changing market structure.
+- **Prediction/payoff horizon:** matched to the economic mechanism and turnover.
+- **Baselines:** cash or financing rate, buy-and-hold, relevant factor exposure, and simple competing rules.
+- **Primary outcome:** e.g. net factor-adjusted return, out-of-sample forecasting loss, or downside-risk reduction at comparable exposure.
+- **Inference plan:** confidence intervals, dependence-aware standard errors or bootstrap, multiple-testing treatment, and minimum economically meaningful effect.
+- **Implementation:** bid-ask spread, fees, slippage, market impact, financing, borrow, collateral, capacity, and operational constraints.
 
-$$
-\rho_i(h) = \operatorname{Corr}(X_{i,t}, R_{SPX,t\rightarrow t+h})
-$$
+**Important:** Exploratory analysis is allowed, but label it exploratory. Do not reuse an extensively searched test sample as if it were untouched confirmation.
 
-where the forward log return is:
+## 7. Stage 5 — Choose empirical tests appropriate to the mechanism
 
-$$
-R_{SPX,t\rightarrow t+h} = \ln\left(\frac{P_{t+h}}{P_t}\right)
-$$
+No single regression is mandatory for every strategy.
 
-- $h=1$: next trading day.
-- $h=5$: approximately next week.
-- $h=20$: approximately next month.
-
-This produces a predictive correlation profile. Strong same-day correlation need not imply meaningful correlation with future returns.
-
-### Test B: Predictive regression
-
-$$
-R_{t\rightarrow t+h} = \alpha + \beta X_{i,t} + \epsilon_{t+h}
-$$
-
-Evaluate whether $\beta$ is statistically and economically meaningful, then assess **incremental** information against a baseline.
-
-**Baseline model:**
-
-$$
-M_0:\quad R_{t\rightarrow t+h} = \alpha + \gamma' Z_t + \epsilon_{t+h}
-$$
-
-$Z_t$ includes observable equity momentum, recent returns, and realised volatility.
-
-**Augmented model:**
-
-$$
-M_1:\quad R_{t\rightarrow t+h} = \alpha + \gamma' Z_t + \beta X_{i,t} + \epsilon_{t+h}
-$$
-
-**Key question:** Does adding $X_i$ improve the baseline? For overlapping forward returns, use autocorrelation-robust inference (for example HAC standard errors), with non-overlapping observations as a robustness check where practical.
-
-## Step 6. Test whether relationships are stable
-
-### A. Rolling-window analysis
-
-Estimate predictive relationships in 1-, 3-, and 5-year rolling windows. Track coefficients, significance, explanatory power, and predictive performance.
-
-### B. Market regime analysis
-
-Test high/low volatility, rising/falling rates, widening/tightening spreads, and bull/bear equity environments. Define regimes using only information observable at the decision date.
-
-### C. Nonlinear relationships
-
-A small Bitcoin decline may carry little information, while a large drawdown accompanied by widening credit spreads might indicate broader stress. Consider threshold effects, quantile regressions, logistic downside-event models, and interaction terms. Start with simple models before machine learning.
-
-## Step 7. Evaluate genuine out-of-sample predictive power
-
-Use walk-forward testing:
-
-1. Train on 2015–2019; predict 2020.
-2. Train on 2015–2020; predict 2021.
-3. Train on 2015–2021; predict 2022.
-4. Continue forward.
-
-Feature selection, model design, and tuning must not use future evaluation data.
-
-| Prediction target | Suitable metrics |
-|---|---|
-| Future equity returns | Out-of-sample $R^2$, RMSE |
-| Return direction | Balanced accuracy, ROC-AUC |
-| Large equity drawdowns | Precision, recall, PR-AUC |
-| Future volatility | Forecast error, QLIKE |
-| Portfolio risk reduction | Maximum drawdown, volatility, expected shortfall |
-
-For return forecasts, compare the augmented model with the baseline:
-
-$$
-R^2_{OOS} = 1 - \frac{\sum_t (y_t - \hat y_{M_1,t})^2}{\sum_t (y_t - \hat y_{M_0,t})^2}
-$$
-
-If $R^2_{OOS}>0$, the augmented model has lower aggregate squared forecast error over the evaluation period. This alone does not prove statistical significance or investment value.
-
-**Multiple-testing warning:** Testing 25 indicators over four horizons creates at least 100 candidate relationships. Use false-discovery-rate controls and a genuinely untouched final test period to reduce false discoveries.
-
-## Step 8. Translate predictive information into investment value
-
-Only after predictive validation should you evaluate applications:
-
-- **Strategy A: Risk-on/risk-off allocation.** Reduce equity exposure when signals indicate elevated downside risk.
-- **Strategy B: Dynamic equity allocation.** Adjust Nasdaq exposure according to predicted returns or downside probabilities.
-- **Strategy C: Portfolio risk management.** Retain strategic equity exposure but adjust hedging or risk budgets.
-
-A statistically significant predictor does not automatically generate a profitable strategy. Assess transaction costs, turnover, signal delays, missed upside, regime performance, threshold sensitivity, and portfolio risk.
-
-Compare each approach with buy-and-hold **and** a simpler strategy using only the target equity market's own historical information.
-
-## 9. Formulate an honest research conclusion
-
-Do not rank indicators solely by correlation or in-sample $R^2$. Assess explanation, prediction, stability, and investment relevance separately.
-
-| Indicator | Contemporaneous explanation | Predictive power | Stability | Investment usefulness |
-|---|---|---|---|---|
-| Bitcoin momentum | Moderate | Weak | Unstable | Limited |
-| HY credit spreads | Strong | Moderate | Relatively stable | Promising |
-| Real yield changes | Moderate | Weak | Regime-dependent | Conditional |
-| VIX term structure | Strong | Moderate for downside risk | Regime-dependent | Promising |
-
-*This table is hypothetical and is not an empirical finding.*
-
-**Example of a defensible conclusion:**
-
-> High-yield credit spreads demonstrate stronger incremental predictive information about subsequent S&P 500 downside risk than Bitcoin momentum across the tested horizons. However, their ability to forecast average equity returns remains limited. The evidence suggests credit spreads may be more useful for identifying elevated-risk environments than for predicting return direction. The relationship is regime-sensitive, and its economic value in an investment strategy requires further validation.
-
-A sound conclusion distinguishes what the evidence demonstrates, what it does not establish, potential uses, and remaining tests.
-
-## 10. Organise the project into five research modules
-
-| Module | Research objective | Deliverable |
+| Mechanism | Relevant empirical questions | Example tests |
 |---|---|---|
-| 1. Economic hypotheses | Identify candidates and justify relevance | Hypothesis register |
-| 2. Explanatory analysis | Understand contemporaneous relationships | Correlation and regression analysis |
-| 3. Predictive analysis | Test lead-lag and incremental information | Predictive model comparison |
-| 4. Robustness testing | Assess stability across time, regimes, and specifications | Robustness assessment |
-| 5. Investment application | Test whether information improves decisions | Walk-forward strategy evaluation |
+| Cross-asset co-movement | Do variables move together? | Correlation, rolling regression, factor controls |
+| Cross-asset forecasting | Does $X_t$ improve forecasts of future $Y$? | Lagged predictive regressions, incremental out-of-sample $R^2$ |
+| Causal transmission | Does a shock to X cause Y to change? | Event study with credible identification, natural experiments |
+| Relative-value convergence | Does a spread revert, and is convergence tradable? | Cointegration/stationarity, conditional convergence, holding-period P&L |
+| Momentum or reversal | Does a signal condition the payoff distribution? | Portfolio sorts, predictive tests, strategy returns, regime checks |
+| Risk premium / carry | Is expected compensation sufficient for risks borne? | Payoff decomposition, stress testing, factor and tail-risk analysis |
+| Liquidity provision | Does compensation exceed adverse selection and costs? | Fill-level P&L, inventory risk, execution simulations |
 
-A modular Python framework can reuse the same workflow across target assets, predictors, and horizons.
+**Three distinct cross-asset questions remain useful when relevant:**
 
-## 11. Refine the research around three dependent variables
+1. **Contemporaneous:** Does $X_t$ co-move with $Y_t$?
+2. **Predictive:** Does observable $X_t$ help forecast $Y_{t+h}$ beyond a baseline?
+3. **Causal:** Does an identified exogenous change in X cause a response in Y?
 
-Rather than asking only which assets best explain the S&P 500 or Nasdaq, distinguish:
+None is universally necessary to originate a strategy. Correlation does not prove prediction; prediction does not prove causality; causality does not guarantee a tradable delay.
+
+## 8. Stage 6 — Translate the mechanism into economic P&L
+
+Evaluate an executable, time-aligned position series rather than interpreting a statistical coefficient as portfolio return.
+
+A simplified accounting identity is:
 
 $$
-\begin{aligned}
-Y_1 &= \text{Future equity returns} \\
-Y_2 &= \text{Future equity volatility} \\
-Y_3 &= \text{Future equity downside risk}
-\end{aligned}
+R^{net}_{p,t+1}=R^{gross}_{p,t+1}-C^{trading}_{t+1}-C^{financing}_{t+1}-C^{other}_{t+1}
 $$
 
-An indicator may be poor at predicting tomorrow's return direction but useful for estimating the probability of a large decline over the coming month. These are distinct research questions requiring different tests and metrics.
+Costs must be expressed on a consistent portfolio-return basis, with leverage and collateral handled explicitly.
 
-### Final research question
+Assess:
 
-> Which cross-asset financial indicators provide statistically robust, economically interpretable, and incremental predictive information about the future returns, volatility, and downside risk of the S&P 500 and Nasdaq 100 across forecasting horizons and market regimes?
+- Expected net return and distribution, not just average gross return.
+- Volatility, drawdown, expected shortfall, skewness, and crash exposure.
+- Turnover, holding period, trade frequency, concentration, and capacity.
+- Dependence on funding, short availability, execution quality, and market regimes.
+- Opportunity cost and performance versus a suitable passive or factor benchmark.
 
-**Research principle:** Begin with a focused, economically motivated set of indicators; use transparent statistical models; demand incremental out-of-sample evidence; and only then assess investment usefulness.
+**Example: Mean-reverting spread.** A statistically stationary spread can still be unprofitable if convergence is slow, position sizing is wrong, transaction costs are high, or the relationship breaks during stress. Test conditional **net trade P&L**, not just spread stationarity.
+
+## 9. Stage 7 — Validate statistical evidence without confusing it with alpha
+
+Separate four claims:
+
+| Claim | Question | Evidence |
+|---|---|---|
+| Statistical relationship | Is the pattern inconsistent with a specified null? | Appropriate tests and uncertainty intervals |
+| Economic significance | Is the effect large enough to matter? | Effect sizes, net costs, realistic capacity |
+| Trading profitability | Does the implementable rule earn positive net returns? | Strategy-level performance and uncertainty |
+| Alpha | Are returns abnormal relative to relevant risks and benchmarks? | Net factor-adjusted returns and robust inference |
+
+For example, evaluate:
+
+$$
+R^{net}_{strategy,t}-R_{f,t}
+=\alpha+\sum_{k=1}^{K}\beta_k F_{k,t}+\epsilon_t
+$$
+
+A positive estimated $\alpha$ is **model-dependent** and must be assessed with uncertainty, costs, data-mining adjustments, and out-of-sample evidence. A statistically insignificant signal coefficient in one model does not automatically invalidate every strategy; a significant coefficient does not automatically imply alpha.
+
+Use dependence-aware inference, confidence intervals, sensitivity to factor choice, and corrections for multiple comparisons where relevant.
+
+## 10. Stage 8 — Challenge robustness and generalisability
+
+Test **pre-specified, economically sensible** variations:
+
+1. Different sample periods and rolling/expanding windows.
+2. Market regimes identified using information available at the time.
+3. Alternative but defensible signal definitions and horizons.
+4. Transaction-cost, slippage, borrow, financing, and market-impact stress.
+5. Parameter stability and neighbouring parameter values.
+6. Concentration by asset, event, market, or a few exceptional trades.
+7. Structural breaks, tail events, and changes in market microstructure.
+8. Alternative benchmarks and risk-factor models.
+
+Robustness analysis should test fragility, not become an unlimited search for a better backtest.
+
+## 11. Stage 9 — Conduct genuinely out-of-sample validation
+
+Use a chronological, walk-forward protocol. For example:
+
+1. Estimate using 2015–2019; evaluate 2020.
+2. Re-estimate using 2015–2020; evaluate 2021.
+3. Re-estimate using 2015–2021; evaluate 2022.
+4. Continue forward with only past information.
+
+Treat these dates as illustrative. Use purging or embargo where overlapping labels and training windows could leak information. Keep a **final holdout** untouched until the research specification is frozen; a sequence of walk-forward tests used repeatedly to choose the winner is itself development data.
+
+Compare the strategy with the benchmark using the **pre-selected objective**, including statistical uncertainty and realistic costs. A positive historical Sharpe ratio is not proof of persistent alpha.
+
+## 12. Stage 10 — Decide, implement, and monitor
+
+Conclude with a decision rather than only charts:
+
+- **Reject:** economic mechanism or observed payoff not supported.
+- **Revise and retest:** plausible mechanism, but evidence is weak or implementation is impractical. Any revised specification requires new validation.
+- **Paper trade:** credible but insufficient evidence or operational readiness.
+- **Deploy with controls:** sufficient evidence, defined capacity, risk limits, ownership, and monitoring.
+
+For implementation, specify live signal checks, exposure and leverage limits, liquidity/borrow constraints, kill switches, transaction-cost monitoring, model drift, review cadence, and criteria for suspending or retiring the strategy.
+
+## 13. Two legitimate research pathways
+
+### Pathway A: Relationship-led research
+
+**Example:** Can high-yield credit spread widening predict future S&P 500 downside risk?
+
+1. Economic story: deteriorating credit conditions may precede broader risk-off behaviour.
+2. Specify the observable spread signal and future downside target.
+3. Test contemporaneous association for context, then incremental predictive information against an equity-only baseline.
+4. Check stability and genuine out-of-sample performance.
+5. Only then test whether a defensive allocation rule improves net portfolio outcomes.
+
+### Pathway B: Strategy-led research
+
+**Example:** Can a diversified time-series momentum strategy capture persistent trends?
+
+1. Economic story: behavioural underreaction or other mechanisms may create trends.
+2. Define momentum, asset universe, portfolio sizing, and exits.
+3. Test the resulting payoff distribution, costs, drawdowns, and risk exposures.
+4. Challenge parameter sensitivity, market dependence, and multiple-testing risk.
+5. Evaluate out of sample and decide whether the result is risk-premium capture, alpha, or neither.
+
+**Neither pathway must pass through a statistically significant A-to-B price regression.** Both must ultimately survive disciplined empirical scrutiny.
+
+## 14. Research deliverables and decision gates
+
+| Stage | Deliverable | Gate to proceed |
+|---|---|---|
+| 1–2. Intuition and hypothesis | Mechanism memo + hypothesis register | Clear, falsifiable, economically plausible |
+| 3. Signal and strategy | Executable rule specification | No ambiguous timing, sizing, or execution assumptions |
+| 4. Research design | Data specification + preregistered test plan | Valid data, benchmarks, metrics, holdout |
+| 5. Empirical investigation | Mechanism-specific statistical results | Evidence relevant to proposed payoff |
+| 6–7. Economic/statistical validation | Net P&L and risk-adjusted assessment | Plausible economic magnitude and uncertainty |
+| 8–9. Robustness/OOS | Sensitivity and holdout report | Generalisation not dependent on cherry-picked conditions |
+| 10. Decision | Research conclusion and implementation plan | Explicit deploy, paper-trade, revise, or reject decision |
+
+## 15. Standard research conclusion template
+
+> **Hypothesis:** [State the proposed mechanism and measurable investment claim.]
+>
+> **Evidence:** [Describe the primary empirical result, effect size, uncertainty, and relevant benchmark.]
+>
+> **Economic interpretation:** [Explain whether the outcome is consistent with the hypothesised mechanism, risk compensation, or an alternative explanation.]
+>
+> **Implementation:** [Summarise net performance, costs, capacity, leverage, and key risks.]
+>
+> **Robustness:** [Report out-of-sample evidence, regime sensitivity, and specification dependence.]
+>
+> **Limits:** [State what has not been established, including any causal or alpha claim.]
+>
+> **Decision:** [Reject / revise / paper trade / deploy, with explicit conditions.]
+
+## 16. Final principles
+
+1. **Start with a quantifiable economic intuition, not a preferred statistical test.**
+2. **Choose tests to match the mechanism and the investment payoff.**
+3. **Distinguish explanation, prediction, causation, profitability, risk premia, and alpha.**
+4. **A significant relationship is neither necessary for idea generation nor sufficient for alpha.**
+5. **An attractive backtest is a hypothesis to scrutinise, not proof of future returns.**
+6. **Judge an executable strategy after costs, risks, uncertainty, and genuine out-of-sample evaluation.**
+7. **A defensible rejection is a successful research outcome.**
+
+**Working definition:** Quantitative investment research is the disciplined translation of economic reasoning into measurable, falsifiable propositions, followed by empirical evaluation of whether the resulting insights deliver robust, implementable investment value.
