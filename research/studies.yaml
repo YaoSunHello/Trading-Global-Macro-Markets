@@ -136,3 +136,14 @@ studies:
     reuse_record: research/hmm_market_timing/direction_classification/study_plan.yaml
     reusable_assets: [src/research_library/risk_direction.py, src/research_library/validation.py]
     approved_releases: []
+
+  - study_id: regime_next_month_classification_v1
+    question: Can inputs known today predict the rule-based market regime 21 trading days ahead better than persistence?
+    code: research/risk regime classification
+    study_plan: research/risk regime classification/study_plan.yaml
+    methodology: research/risk regime classification/ML_PROBLEM_DEFINITION.md
+    findings: research/risk regime classification/experiments/20261205T105707Z/results.csv
+    status: exploratory_H0_not_rejected
+    reuse_record: research/risk regime classification/study_plan.yaml
+    reusable_assets: [src/research_library/regime_forecast.py, src/research_library/validation.py]
+    approved_releases: []

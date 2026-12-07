@@ -456,3 +456,17 @@ components:
     assumptions: Arrays are correctly time-aligned by caller; labels contain future outcomes and are not live inputs.
     restrictions: No threshold selection using test outcomes.
     example: "resolve_component('risk_direction_labels','1.0.0')(current_variances=vnow, future_variances=vfuture)"
+
+  - name: regime_forecast_walk_forward
+    version: '1.0.0'
+    kind: validation_protocol
+    purpose: Build next-regime rows (regime today, age, regime 21 sessions later) and run a quarterly walk-forward classifier against persistence.
+    entrypoint: research_library.regime_forecast:walk_forward
+    inputs: {rows: 'Output of regime_dataset', models: 'dict of name to classifier factory'}
+    parameters: {min_train: 750, horizon: 21}
+    outputs: Predicted regime per model plus persistence on each scored session; ties go to today's regime.
+    dependencies: [numpy, pandas]
+    validation: {status: engineering_tests_not_statistical_approval, evidence: [tests/test_regime_forecast.py]}
+    assumptions: Labels are a stored point-in-time series; the caller aligns features and labels on one session calendar.
+    restrictions: Targets contain future outcomes and are not live inputs; no tuning on test outcomes.
+    example: "from research_library.regime_forecast import regime_dataset, walk_forward"
