@@ -1,0 +1,66 @@
+study_id: regime_next21_classification_v2
+status: draft_2026-12-07   # awaiting owner approval; research approval only, never authorization for live trading
+supersedes_scope_of: study_plan.yaml   # v1 plan and its results are kept unchanged
+question: Given the information available at the open of session t, how well can any predictive model classify the rule-based market regime 21 trading sessions later?
+
+# Deliberately no assumptions about regime dynamics (stickiness, switching costs, penalties).
+# Whether regimes persist is an empirical result to measure, not a premise of the design.
+task:
+  type: multi-class classification (five named regimes)
+  tag: regime label at the open of session t+21
+  horizon_sessions: 21
+  forecast_time: open of session t (every input and today's regime use data usable strictly before that open)
+
+data_workflow:   # one notebook, 02_regime_next21_training_dataset.ipynb
+  1_raw: read-only MacroDB snapshots through research/market_regime data.load_data (no downloads)
+  2_features: ten native z-score features from the rule-based detector (g_spx, g_ixic, g_cycdef, g_cugold, i_breakeven, i_oil, s_vix, s_rates, s_oil, s_credit)
+  3_rule_detection: detector v1.3 (v1.2 plus Brent treated as a reconstructed input like the others; research/market_regime/brent_v13.py)
+  4_training_table: one row per session t = features(t) + today's regime(t) + age(t, audit only) -> tag regime(t+21)
+inputs:
+  model_input_default: [10 features, today's regime one-hot x5]
+  regime_age: stored in the table; NOT in the default input (it is a function of label history and is a persistence assumption in disguise). May be added as a pre-declared ablation and kept only if it helps out of sample.
+  forbidden: future labels, future features, anything stamped after the open of t
+
+models:
+  rule: any predictive model may be used (linear, tree ensembles, boosting, neural, probabilistic, ensembles). Each is a frozen configuration, declared before the test period is looked at.
+  benchmarks: [persistence (tag = today's regime), class-frequency prior, any model you must beat to claim value]
+  reporting: every model tried is reported, not only the best
+
+error_controls:   # what to guard against; thresholds are set before outcomes
+  leakage:
+    - row-level audit that every input is usable before the open of t and the tag is exactly 21 sessions ahead
+    - preprocessing (scaling, imputation, selection, resampling) fitted on training rows only
+    - purge and embargo: rows whose tag date reaches the test window are removed from training (labels overlap 21 sessions)
+    - the rule-based labels are themselves outputs of a state machine on these features; report how much of any skill is the detector's own mechanics
+  overfitting:
+    - few independent regime episodes versus 3,800+ overlapping rows: effective sample size is the episode count, not the row count
+    - walk-forward (expanding window) evaluation, plus a final holdout never used for model choice
+    - complexity limited or tuned only inside training folds (nested/time-ordered); report training versus out-of-sample gap
+    - multiple-testing control across all models and variants tried (e.g. Holm or a reality-check bootstrap)
+  underfitting:
+    - compare against a richer model; check training score, learning curves, and whether a simple model already reaches the benchmark
+  bias_and_imbalance:
+    - class imbalance: report per-class precision/recall, balanced accuracy, macro-F1, and confusion matrices, not accuracy alone
+    - probability quality: log loss, Brier score, calibration curves
+    - non-stationarity and regime-sample bias: report by year and by regime episode; crises (2008, 2020, 2022) may drive results
+    - label-timing bias: first labels depend on a 504-session z-score warm-up and a 63-session growth average
+  data_quality:
+    - every row uses at least one reconstructed (non-genuine-PIT) input, so no fully point-in-time subset exists; compare the period before 2011-04-07 (Brent reconstructed) with the period after (Brent genuine) as the available robustness split
+    - features are not point-in-time revised-history clean; this is disclosed, not corrected
+
+evaluation:
+  primary: out-of-sample log loss and balanced accuracy versus persistence and the class prior, with paired block bootstrap intervals (block >= 21, sensitivity 63 and 126)
+  secondary: per-class and per-year metrics, calibration, confusion matrices, disagreement with persistence at regime-change dates
+  decision_rule: declared before the test period; a model is credited only if it beats persistence with uncertainty that excludes zero after multiplicity control and the result survives the holdout
+
+assumption_register:   # claims this plan does NOT make
+  - regimes are sticky or not sticky
+  - transitions are costly or penalised
+  - any particular model family is appropriate
+
+reuse:
+  reused: [research/market_regime load_data / detect (v1.2 code unchanged), src/research_library/regime_forecast.py regime_dataset, validation.py paired_forecast_loss_test]
+  new: [research/market_regime/brent_v13.py, 02_regime_next21_training_dataset.ipynb]
+  reason_new: v1 used sealed labels starting 2011-04-07 and frozen smoothed HMM features; v2 rebuilds from raw snapshots with an earlier label start and a documented, reproducible path
+data_gap: none; no download. v1.3 labels start 2005-10-25 (limited by 5-year breakeven); the 2000 start would need a new spec decision.
+limitations: [v1.3 not sealed or reviewed, history already examined by v1, few regime episodes so low power, reconstructed inputs before 2011]

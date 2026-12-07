@@ -367,3 +367,17 @@ def test_frozen_spec_and_run_seal_reject_overwrite_or_tampering(tmp_path):
     with pytest.raises(ValueError, match="artifact changed"):
         verify_run(run)
     run.chmod(0o755)
+
+
+def test_v13_marks_only_pre_archive_first_batch_brent_as_reconstructed(schedule):
+    from research.market_regime.brent_v13 import reconstruct_early_brent
+    dates = pd.to_datetime(["2005-01-03", "2011-04-05"])
+    f = source("OIL.BRENT.SPOT", dates, [50., 120.], pit=True)
+    f["realtime_start"] = pd.Timestamp("2011-04-06")
+    f["availability_ts"] = pd.Timestamp("2011-04-06")
+    out, n = reconstruct_early_brent(f)
+    assert n == 1
+    assert list(out.pit_reliable) == [False, True]
+    p, _ = prepare_versions(out, InputSpec("OIL.BRENT.SPOT", "fred", "brent_seven_days", 12), schedule, calendars())
+    assert p.usable_ts.iloc[0] == pd.Timestamp("2005-01-10T05:00Z")
+    assert p.reconstructed.iloc[0] and not p.reconstructed.iloc[1]

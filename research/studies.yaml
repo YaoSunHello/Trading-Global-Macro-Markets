@@ -147,3 +147,13 @@ studies:
     reuse_record: research/risk regime classification/study_plan.yaml
     reusable_assets: [src/research_library/regime_forecast.py, src/research_library/validation.py]
     approved_releases: []
+  - study_id: regime_next21_classification_v2
+    question: How well can any predictive model classify the rule-based market regime 21 sessions ahead from today's features and regime?
+    code: research/risk regime classification
+    study_plan: research/risk regime classification/study_plan_v2.yaml
+    methodology: research/risk regime classification/02_regime_next21_training_dataset.ipynb
+    findings: research/risk regime classification/datasets/regime_next21_v13/manifest.json
+    status: draft_dataset_built_no_models_fitted
+    reuse_record: research/risk regime classification/study_plan_v2.yaml
+    reusable_assets: [src/research_library/regime_forecast.py, research/market_regime/brent_v13.py]
+    approved_releases: []
