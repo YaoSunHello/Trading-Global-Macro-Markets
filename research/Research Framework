@@ -1,283 +1,252 @@
-# Systematic Investment Research Framework — Version 2.0
+# Systematic Investment Research Framework
 
-**Purpose:** A general-purpose, evidence-led process for developing, testing, and evaluating systematic investment ideas, whether they originate from economic intuition, market relationships, risk premia, or structural market mechanisms.
+## Purpose and guiding principle
 
-**Core principle:** A strategy need not begin with a statistically significant relationship between asset A and asset B. It should begin with a clear, quantifiable proposition about an economic mechanism, and progress toward credible evidence of investment value.
+Quantitative investment research translates economic intuition into measurable, falsifiable hypotheses, then evaluates whether an implementable investment process delivers robust value. A statistically significant relationship between two asset prices is **not a prerequisite** for originating a strategy. Tests must fit the proposed economic mechanism.
 
-> **Research sequence:** Economic intuition → Falsifiable hypothesis → Measurable signal and payoff → Research design → Empirical testing → Economic and statistical validation → Out-of-sample evaluation → Implementation and monitoring.
+**Workflow:** Economic intuition → Hypothesis → Signal and strategy specification → Research design → Empirical investigation → Economic and statistical validation → Robustness → Out-of-sample evaluation → Implementation decision.
 
-## 1. What changed from Version 1?
+## 1. Define the research objective
 
-Version 1 was primarily a **cross-asset relationship discovery framework**: identify assets that co-move with, lead, or causally influence the S&P 500 or Nasdaq, then investigate predictive and investment applications. That remains a valid research programme, but it is **not** a universal prerequisite for systematic trading research.
+Specify which outcome matters before analysing data:
 
-Version 2 starts with a **potential source of investment value** and selects statistical tests appropriate to that mechanism. Relationship discovery is one optional research stream, not a compulsory gateway to strategy construction.
-
-| Dimension | Version 1 | Version 2 |
+| Objective | Core question | Example success measure |
 |---|---|---|
-| Starting point | Relationship between financial variables | Quantifiable economic intuition or investment opportunity |
-| Central question | Does A explain, predict, or cause B? | Why might this rule earn a return or improve a decision? |
-| Research objects | Cross-asset indicators and target outcomes | Signals, payoffs, positions, risks, costs, and benchmarks |
-| Validation | Correlation, regression, lead-lag, causality | Mechanism-specific evidence plus strategy-level tests |
-| End point | Predictive information and possible strategy | Evidence-backed investment value, or a disciplined rejection |
+| Market understanding | What explains or predicts market behaviour? | Incremental predictive accuracy |
+| Return generation | Can the strategy earn positive net returns? | Net return relative to a benchmark |
+| Risk-premium capture | Does it earn compensation for bearing a defined risk? | Net return and risk exposure decomposition |
+| Alpha | Does it earn returns beyond appropriate risk compensation? | Net factor-adjusted alpha with uncertainty |
+| Risk management | Does it improve portfolio outcomes? | Drawdown, expected shortfall, utility at comparable exposure |
 
-## 2. Define the research objective and what counts as success
+Positive returns, risk reduction, and alpha are different claims. Specify the asset universe, horizon, instruments, capital constraints, benchmark, and decision criterion.
 
-Decide whether the objective is:
+## 2. Identify an economic mechanism
 
-1. **Market understanding:** explain co-movement, predictability, or causal transmission.
-2. **Return generation:** earn a repeatable positive net return.
-3. **Risk-premium capture:** systematically earn compensation for bearing an identifiable risk.
-4. **Alpha generation:** earn abnormal returns beyond appropriate risk exposures and costs.
-5. **Risk-management value:** improve downside risk, drawdown, or portfolio efficiency, even if absolute return falls.
+Ask **why should the opportunity exist, and why might it persist?**
 
-These are related but **not interchangeable**. A positive net return is not automatically alpha; a lower drawdown is not automatically alpha; a statistically significant relationship is not automatically tradable.
-
-**Define before testing:** target assets, horizon, trading frequency, investable instruments, leverage limits, risk budget, benchmark, costs, and primary success metric.
-
-## 3. Stage 1 — Articulate the economic intuition
-
-Ask: **Why should this opportunity exist, and why might it persist despite competition?**
-
-| Potential mechanism | Economic intuition | Candidate systematic approach |
+| Mechanism | Economic intuition | Candidate strategy |
 |---|---|---|
-| Behavioural underreaction | Information diffuses gradually | Time-series or cross-sectional momentum |
-| Behavioural overreaction | Temporary overshooting reverses | Short-horizon reversal |
-| Risk compensation | Investors pay to transfer undesirable risks | Carry or volatility-risk-premium strategies |
-| Structural constraints | Mandates, benchmark rules, or funding needs affect prices | Relative value or flow-based strategies |
-| Liquidity provision | Immediate execution is valuable | Market making or liquidity provision |
-| Fundamental mispricing | Price differs from an economically grounded valuation | Value or fundamental signals |
-| Information transmission | One market may reveal information before another | Cross-asset forecasting or tactical allocation |
+| Behavioural underreaction | Information is incorporated gradually | Momentum |
+| Behavioural overreaction | Prices overshoot temporarily | Reversal |
+| Risk compensation | Investors pay to transfer undesirable risks | Carry or volatility-risk-premium capture |
+| Structural constraints | Mandates or funding needs affect prices | Relative value or flow-based strategies |
+| Liquidity provision | Investors pay for immediate execution | Market making |
+| Fundamental mispricing | Prices deviate from plausible fundamental value | Value investing |
+| Information transmission | One market reveals information before another | Cross-asset tactical allocation |
 
-**Research deliverable:** a one-page *mechanism memo* covering: economic rationale, expected payoff, counterparty or source of compensation, conditions under which it should work, conditions under which it should fail, and a plausible reason the opportunity has not been fully arbitraged away.
+**Deliverable:** A mechanism memo describing the proposed payoff, source of compensation, why it could persist, conditions for success, and failure scenarios. Not every return source represents mispricing; some are compensation for risk.
 
-Avoid assuming every return source is a mispricing. Some strategies deliberately earn compensation for taking risk.
+## 3. Formulate a falsifiable hypothesis
 
-## 4. Stage 2 — Formulate a falsifiable investment hypothesis
+Specify an observable prediction, null hypothesis, horizon, relevant controls, and evidence that would contradict the idea.
 
-Translate the intuition into an observable claim and specify what would contradict it.
+### Example A: Momentum
 
-**Example A: Momentum**
+- **Intuition:** Investor underreaction creates price persistence.
+- **Hypothesis:** Positive medium-term momentum identifies a more favourable subsequent return distribution.
+- **Null:** The signal offers no economically useful improvement over a specified benchmark after costs.
+- **Falsification:** The effect vanishes out of sample or is entirely consumed by costs or conventional exposures.
 
-- **Intuition:** Investors underreact to new information.
-- **Hypothesis:** Assets with positive medium-term momentum have more favourable subsequent conditional return distributions over a specified horizon.
-- **Null:** The proposed momentum signal provides no economically useful improvement over the selected benchmark after costs.
-- **Possible refutation:** The effect disappears out of sample or is explained by costs and exposures.
+### Example B: Volatility risk premium
 
-**Example B: Volatility risk premium**
+- **Intuition:** Investors pay to transfer downside and volatility risk.
+- **Hypothesis:** A specified short-option portfolio earns compensation for those risks.
+- **Null:** Net compensation is insufficient relative to the risks borne and the chosen benchmark.
+- **Falsification:** Hedging costs or tail losses eliminate the economic advantage.
 
-- **Intuition:** Investors pay to transfer crash or volatility risk.
-- **Hypothesis:** A defined short-option portfolio earns a positive expected premium for bearing those risks, subject to material tail losses.
-- **Null:** Net risk-adjusted performance does not exceed the relevant benchmark or compensation for the risk taken.
-- **Possible refutation:** Premiums are consumed by hedging and execution costs, or tail losses make the risk-adjusted payoff unattractive.
+### Example C: Cross-asset credit signal
 
-**Example C: Cross-asset credit signal**
+- **Intuition:** Credit stress may reveal deterioration in financial conditions.
+- **Hypothesis:** Widening high-yield spreads improve forecasts of subsequent equity downside risk beyond equity-only predictors.
+- **Null:** No incremental forecasting or decision value.
 
-- **Intuition:** Credit conditions may deteriorate before equity downside risk is fully reflected in prices.
-- **Hypothesis:** Changes in high-yield spreads improve forecasts of subsequent equity downside risk beyond equity-only predictors.
-- **Null:** No incremental forecasting or decision value beyond the equity-only baseline.
+**Deliverable:** Hypothesis register: identifier, mechanism, testable claim, target, horizon, null, primary test, benchmark, confounders, and invalidation conditions.
 
-**Hypothesis register fields:** identifier; mechanism; asset universe; measurable claim; target horizon; null and alternative; primary test; baseline; predicted sign or shape; invalidation criteria; known confounders.
+## 4. Translate the hypothesis into a measurable signal and strategy
 
-## 5. Stage 3 — Construct measurable signals and an investable payoff
-
-A **signal** is an observable measurement; a **strategy** is a rule mapping information into positions, costs, and realised returns.
+A signal is a measurable variable; a strategy maps it into executable positions.
 
 $$
-X_t = f(\mathcal I_t), \qquad w_t = g(X_t, \mathcal C_t)
+X_t=f(\mathcal I_t), \qquad w_t=g(X_t,\mathcal C_t)
 $$
 
-where $\mathcal I_t$ is the information available at decision time and $\mathcal C_t$ represents portfolio and trading constraints.
+Here $\mathcal I_t$ is information observable at the decision time and $\mathcal C_t$ represents constraints.
 
-Illustrations:
+Examples:
 
-- **Momentum:** $MOM_t=P_t/P_{t-252}-1$, with explicit treatment of distributions, corporate actions, and any skip-month convention.
-- **Pairs trading:** $S_t=\log P_{A,t}-\beta\log P_{B,t}$, with an estimated hedge ratio and executable leg sizes.
-- **Credit-risk signal:** a lagged change or standardised widening of high-yield OAS.
-- **Options carry:** a specified option portfolio with strike, tenor, delta, collateral, margin, and hedging rules.
+- **Momentum:** $MOM_t=P_t/P_{t-252}-1$, with a defined lookback and treatment of corporate actions.
+- **Pairs trading:** $S_t=\log P_{A,t}-\beta\log P_{B,t}$, with an estimated hedge ratio and executable leg sizing.
+- **Credit stress:** A lagged change or standardised widening in high-yield option-adjusted spreads.
+- **Option carry:** Defined strike, maturity, delta, collateral, margin, and hedging rules.
 
-Define signal observation time, decision time, execution time, sizing, rebalancing, exits, risk limits, and transaction-cost model. Never use information published or observed after the trade decision.
+Specify timestamps, signal observation, execution, entry and exit, rebalancing, portfolio sizing, risk limits, and transaction costs. Avoid look-ahead bias.
 
-**Research deliverable:** an unambiguous, reproducible strategy specification.
+**Deliverable:** An unambiguous, reproducible strategy rulebook.
 
-## 6. Stage 4 — Pre-design the experiment and data pipeline
+## 5. Design the experiment before testing
 
-Before examining final test results, specify:
+Document:
 
-- **Data:** source, timestamp, point-in-time availability, survivorship treatment, adjustments, revisions, and missing observations.
-- **Sample:** research/development period, validation period, untouched final test period; account for changing market structure.
-- **Prediction/payoff horizon:** matched to the economic mechanism and turnover.
-- **Baselines:** cash or financing rate, buy-and-hold, relevant factor exposure, and simple competing rules.
-- **Primary outcome:** e.g. net factor-adjusted return, out-of-sample forecasting loss, or downside-risk reduction at comparable exposure.
-- **Inference plan:** confidence intervals, dependence-aware standard errors or bootstrap, multiple-testing treatment, and minimum economically meaningful effect.
-- **Implementation:** bid-ask spread, fees, slippage, market impact, financing, borrow, collateral, capacity, and operational constraints.
+1. **Data:** Sources, point-in-time availability, revisions, survivorship, timestamps, missing values, corporate actions.
+2. **Samples:** Development, validation, and genuinely untouched final holdout.
+3. **Horizons:** Forecast and holding periods consistent with the mechanism.
+4. **Benchmarks:** Cash or funding rate, passive exposure, relevant risk factors, and simple competing strategies.
+5. **Primary metric:** Net factor-adjusted return, predictive loss, or risk reduction, as appropriate.
+6. **Statistical plan:** Confidence intervals, serial dependence, multiple-testing controls, and minimum meaningful effect.
+7. **Execution assumptions:** Spread, commissions, slippage, impact, financing, borrowing, leverage, capacity, and collateral.
 
-**Important:** Exploratory analysis is allowed, but label it exploratory. Do not reuse an extensively searched test sample as if it were untouched confirmation.
+Exploratory research is valid, but exploratory results must not be presented as independent confirmation.
 
-## 7. Stage 5 — Choose empirical tests appropriate to the mechanism
+## 6. Select tests appropriate to the mechanism
 
-No single regression is mandatory for every strategy.
-
-| Mechanism | Relevant empirical questions | Example tests |
+| Research mechanism | Main question | Relevant tools |
 |---|---|---|
-| Cross-asset co-movement | Do variables move together? | Correlation, rolling regression, factor controls |
-| Cross-asset forecasting | Does $X_t$ improve forecasts of future $Y$? | Lagged predictive regressions, incremental out-of-sample $R^2$ |
-| Causal transmission | Does a shock to X cause Y to change? | Event study with credible identification, natural experiments |
-| Relative-value convergence | Does a spread revert, and is convergence tradable? | Cointegration/stationarity, conditional convergence, holding-period P&L |
-| Momentum or reversal | Does a signal condition the payoff distribution? | Portfolio sorts, predictive tests, strategy returns, regime checks |
-| Risk premium / carry | Is expected compensation sufficient for risks borne? | Payoff decomposition, stress testing, factor and tail-risk analysis |
-| Liquidity provision | Does compensation exceed adverse selection and costs? | Fill-level P&L, inventory risk, execution simulations |
+| Co-movement | Do variables move together? | Correlation, rolling regression, factor controls |
+| Prediction | Does $X_t$ improve forecasts of future $Y$? | Predictive regression, out-of-sample comparison |
+| Causality | Does an identified shock to X cause Y to change? | Credibly identified event studies or natural experiments |
+| Relative-value convergence | Does a spread revert and is convergence tradable? | Cointegration, stationarity, conditional convergence and trade P&L |
+| Momentum or reversal | Does the signal condition future payoffs? | Portfolio sorts, predictive tests, strategy return distributions |
+| Carry or risk premium | Is compensation sufficient for risks borne? | Payoff decomposition, factor and tail-risk analysis |
+| Liquidity provision | Does compensation exceed adverse selection and costs? | Fill-level P&L and inventory-risk analysis |
 
-**Three distinct cross-asset questions remain useful when relevant:**
+For cross-asset research, distinguish **contemporaneous explanation**, **predictive information**, and **causal relationships**. These are not interchangeable, and none is universally required to originate a strategy.
 
-1. **Contemporaneous:** Does $X_t$ co-move with $Y_t$?
-2. **Predictive:** Does observable $X_t$ help forecast $Y_{t+h}$ beyond a baseline?
-3. **Causal:** Does an identified exogenous change in X cause a response in Y?
+## 7. Test economic viability using executable P&L
 
-None is universally necessary to originate a strategy. Correlation does not prove prediction; prediction does not prove causality; causality does not guarantee a tradable delay.
-
-## 8. Stage 6 — Translate the mechanism into economic P&L
-
-Evaluate an executable, time-aligned position series rather than interpreting a statistical coefficient as portfolio return.
-
-A simplified accounting identity is:
+A statistical coefficient or stationary spread is not a portfolio return. Translate signals into positions and net outcomes:
 
 $$
 R^{net}_{p,t+1}=R^{gross}_{p,t+1}-C^{trading}_{t+1}-C^{financing}_{t+1}-C^{other}_{t+1}
 $$
 
-Costs must be expressed on a consistent portfolio-return basis, with leverage and collateral handled explicitly.
+Express all components on a consistent return basis, including leverage and collateral treatment.
 
-Assess:
+Evaluate:
 
-- Expected net return and distribution, not just average gross return.
+- Expected net return and distribution, not just gross mean return.
 - Volatility, drawdown, expected shortfall, skewness, and crash exposure.
 - Turnover, holding period, trade frequency, concentration, and capacity.
-- Dependence on funding, short availability, execution quality, and market regimes.
-- Opportunity cost and performance versus a suitable passive or factor benchmark.
+- Funding, borrow, execution and operational constraints.
+- Opportunity cost and performance against an appropriate benchmark.
 
-**Example: Mean-reverting spread.** A statistically stationary spread can still be unprofitable if convergence is slow, position sizing is wrong, transaction costs are high, or the relationship breaks during stress. Test conditional **net trade P&L**, not just spread stationarity.
+**Example:** A statistically mean-reverting spread may not generate alpha if convergence is slow, costs are high, or the relationship breaks during stress. The relevant test is conditional **net trade P&L** and its risks.
 
-## 9. Stage 7 — Validate statistical evidence without confusing it with alpha
+## 8. Validate statistical evidence and distinguish alpha
 
-Separate four claims:
+| Claim | What must be established? |
+|---|---|
+| Statistical relationship | Evidence inconsistent with a specified null hypothesis |
+| Economic significance | Effect large enough to matter after realistic costs |
+| Trading profitability | Positive net strategy returns under implementable rules |
+| Alpha | Returns beyond appropriate risk compensation and benchmarks |
 
-| Claim | Question | Evidence |
-|---|---|---|
-| Statistical relationship | Is the pattern inconsistent with a specified null? | Appropriate tests and uncertainty intervals |
-| Economic significance | Is the effect large enough to matter? | Effect sizes, net costs, realistic capacity |
-| Trading profitability | Does the implementable rule earn positive net returns? | Strategy-level performance and uncertainty |
-| Alpha | Are returns abnormal relative to relevant risks and benchmarks? | Net factor-adjusted returns and robust inference |
-
-For example, evaluate:
+One factor-adjusted specification is:
 
 $$
-R^{net}_{strategy,t}-R_{f,t}
-=\alpha+\sum_{k=1}^{K}\beta_k F_{k,t}+\epsilon_t
+R^{net}_{strategy,t}-R_{f,t}=\alpha+\sum_{k=1}^{K}\beta_k F_{k,t}+\epsilon_t
 $$
 
-A positive estimated $\alpha$ is **model-dependent** and must be assessed with uncertainty, costs, data-mining adjustments, and out-of-sample evidence. A statistically insignificant signal coefficient in one model does not automatically invalidate every strategy; a significant coefficient does not automatically imply alpha.
+A positive $\alpha$ estimate is model-dependent, not conclusive proof. Assess its uncertainty, serial dependence, factor sensitivity, and data-mining risk. A significant signal coefficient is not sufficient for alpha; an insignificant coefficient in one model does not automatically invalidate every strategy.
 
-Use dependence-aware inference, confidence intervals, sensitivity to factor choice, and corrections for multiple comparisons where relevant.
+## 9. Challenge robustness
 
-## 10. Stage 8 — Challenge robustness and generalisability
+Test sensible, pre-specified variations:
 
-Test **pre-specified, economically sensible** variations:
+1. Different historical periods and rolling windows.
+2. Market regimes identified using contemporaneously observable information.
+3. Alternative signal definitions and horizons.
+4. Higher costs, slippage, financing and market impact.
+5. Nearby parameter values rather than a single optimal setting.
+6. Concentration in a few trades, assets, or crisis events.
+7. Structural breaks and changing market microstructure.
+8. Alternative benchmarks and risk-factor specifications.
 
-1. Different sample periods and rolling/expanding windows.
-2. Market regimes identified using information available at the time.
-3. Alternative but defensible signal definitions and horizons.
-4. Transaction-cost, slippage, borrow, financing, and market-impact stress.
-5. Parameter stability and neighbouring parameter values.
-6. Concentration by asset, event, market, or a few exceptional trades.
-7. Structural breaks, tail events, and changes in market microstructure.
-8. Alternative benchmarks and risk-factor models.
+Robustness tests should expose fragility, not become an unlimited search for a better backtest.
 
-Robustness analysis should test fragility, not become an unlimited search for a better backtest.
+## 10. Evaluate out of sample
 
-## 11. Stage 9 — Conduct genuinely out-of-sample validation
+Use chronological walk-forward estimation. An illustrative sequence is:
 
-Use a chronological, walk-forward protocol. For example:
+1. Train on 2015–2019; evaluate 2020.
+2. Train on 2015–2020; evaluate 2021.
+3. Train on 2015–2021; evaluate 2022.
+4. Continue using only information available at each decision date.
 
-1. Estimate using 2015–2019; evaluate 2020.
-2. Re-estimate using 2015–2020; evaluate 2021.
-3. Re-estimate using 2015–2021; evaluate 2022.
-4. Continue forward with only past information.
+Use purging or embargo where overlapping labels create leakage. Preserve a final holdout until the specification is frozen; repeated selection based on walk-forward results also constitutes model development.
 
-Treat these dates as illustrative. Use purging or embargo where overlapping labels and training windows could leak information. Keep a **final holdout** untouched until the research specification is frozen; a sequence of walk-forward tests used repeatedly to choose the winner is itself development data.
+Compare against the pre-selected objective, with uncertainty and realistic costs. Positive historical Sharpe ratios do not prove persistent future alpha.
 
-Compare the strategy with the benchmark using the **pre-selected objective**, including statistical uncertainty and realistic costs. A positive historical Sharpe ratio is not proof of persistent alpha.
+## 11. Make an investment decision and establish monitoring
 
-## 12. Stage 10 — Decide, implement, and monitor
+Conclude with one of four decisions:
 
-Conclude with a decision rather than only charts:
+- **Reject:** Mechanism or economic payoff not supported.
+- **Revise:** Plausible but weak evidence or impractical execution; revalidate any changed specification.
+- **Paper trade:** Promising but insufficient evidence or operational readiness.
+- **Deploy with controls:** Evidence and implementation meet pre-established standards.
 
-- **Reject:** economic mechanism or observed payoff not supported.
-- **Revise and retest:** plausible mechanism, but evidence is weak or implementation is impractical. Any revised specification requires new validation.
-- **Paper trade:** credible but insufficient evidence or operational readiness.
-- **Deploy with controls:** sufficient evidence, defined capacity, risk limits, ownership, and monitoring.
+Define monitoring for live signals, leverage, liquidity, borrow, costs, model drift, tail risk, review cadence, kill switches, and retirement conditions.
 
-For implementation, specify live signal checks, exposure and leverage limits, liquidity/borrow constraints, kill switches, transaction-cost monitoring, model drift, review cadence, and criteria for suspending or retiring the strategy.
+## 12. Two valid research pathways
 
-## 13. Two legitimate research pathways
+### Pathway A: Relationship-led
 
-### Pathway A: Relationship-led research
+**Question:** Can high-yield credit spread widening predict future S&P 500 downside risk?
 
-**Example:** Can high-yield credit spread widening predict future S&P 500 downside risk?
+1. Explain why credit stress could transmit to equities.
+2. Define the signal and downside target.
+3. Test incremental predictive information against an equity-only baseline.
+4. Validate stability and out-of-sample forecasting performance.
+5. Test whether a defensive allocation rule improves net portfolio outcomes.
 
-1. Economic story: deteriorating credit conditions may precede broader risk-off behaviour.
-2. Specify the observable spread signal and future downside target.
-3. Test contemporaneous association for context, then incremental predictive information against an equity-only baseline.
-4. Check stability and genuine out-of-sample performance.
-5. Only then test whether a defensive allocation rule improves net portfolio outcomes.
+### Pathway B: Strategy-led
 
-### Pathway B: Strategy-led research
+**Question:** Can diversified time-series momentum capture persistent trends?
 
-**Example:** Can a diversified time-series momentum strategy capture persistent trends?
+1. Explain the possible behavioural or structural mechanism.
+2. Define the asset universe, momentum signal, sizing, and exits.
+3. Evaluate strategy-level returns, costs, risk and exposures.
+4. Challenge parameter sensitivity, regimes, and overfitting.
+5. Evaluate out of sample and distinguish risk-premium capture from alpha.
 
-1. Economic story: behavioural underreaction or other mechanisms may create trends.
-2. Define momentum, asset universe, portfolio sizing, and exits.
-3. Test the resulting payoff distribution, costs, drawdowns, and risk exposures.
-4. Challenge parameter sensitivity, market dependence, and multiple-testing risk.
-5. Evaluate out of sample and decide whether the result is risk-premium capture, alpha, or neither.
+Both pathways require empirical scrutiny, but neither must begin with a statistically significant regression between two different assets.
 
-**Neither pathway must pass through a statistically significant A-to-B price regression.** Both must ultimately survive disciplined empirical scrutiny.
+## 13. Research deliverables and decision gates
 
-## 14. Research deliverables and decision gates
-
-| Stage | Deliverable | Gate to proceed |
+| Phase | Deliverable | Decision gate |
 |---|---|---|
-| 1–2. Intuition and hypothesis | Mechanism memo + hypothesis register | Clear, falsifiable, economically plausible |
-| 3. Signal and strategy | Executable rule specification | No ambiguous timing, sizing, or execution assumptions |
-| 4. Research design | Data specification + preregistered test plan | Valid data, benchmarks, metrics, holdout |
-| 5. Empirical investigation | Mechanism-specific statistical results | Evidence relevant to proposed payoff |
-| 6–7. Economic/statistical validation | Net P&L and risk-adjusted assessment | Plausible economic magnitude and uncertainty |
-| 8–9. Robustness/OOS | Sensitivity and holdout report | Generalisation not dependent on cherry-picked conditions |
-| 10. Decision | Research conclusion and implementation plan | Explicit deploy, paper-trade, revise, or reject decision |
+| Intuition and hypothesis | Mechanism memo; hypothesis register | Clear, falsifiable, plausible |
+| Signal and strategy | Executable rulebook | Timing and sizing unambiguous |
+| Experiment design | Data specification; test plan | Valid data, metrics, benchmarks and holdout |
+| Empirical investigation | Mechanism-specific evidence | Evidence relevant to proposed payoff |
+| Economic and statistical validation | Net P&L, risk and inference | Meaningful magnitude with credible uncertainty |
+| Robustness and out-of-sample | Sensitivity and holdout report | Not dependent on cherry-picked conditions |
+| Investment decision | Conclusion and controls | Reject, revise, paper trade, or deploy |
 
-## 15. Standard research conclusion template
+## 14. Standard conclusion template
 
-> **Hypothesis:** [State the proposed mechanism and measurable investment claim.]
+> **Hypothesis:** [Proposed mechanism and measurable investment claim.]
 >
-> **Evidence:** [Describe the primary empirical result, effect size, uncertainty, and relevant benchmark.]
+> **Evidence:** [Primary result, effect size, uncertainty, and benchmark.]
 >
-> **Economic interpretation:** [Explain whether the outcome is consistent with the hypothesised mechanism, risk compensation, or an alternative explanation.]
+> **Economic interpretation:** [Mechanism, risk compensation, or alternative explanation.]
 >
-> **Implementation:** [Summarise net performance, costs, capacity, leverage, and key risks.]
+> **Implementation:** [Net performance, costs, capacity, leverage, and key risks.]
 >
-> **Robustness:** [Report out-of-sample evidence, regime sensitivity, and specification dependence.]
+> **Robustness:** [Out-of-sample evidence, regime sensitivity, and specification dependence.]
 >
-> **Limits:** [State what has not been established, including any causal or alpha claim.]
+> **Limitations:** [What remains unproven, including any causal or alpha claim.]
 >
-> **Decision:** [Reject / revise / paper trade / deploy, with explicit conditions.]
+> **Decision:** [Reject / revise / paper trade / deploy, with conditions.]
 
-## 16. Final principles
+## 15. Core research principles
 
-1. **Start with a quantifiable economic intuition, not a preferred statistical test.**
-2. **Choose tests to match the mechanism and the investment payoff.**
-3. **Distinguish explanation, prediction, causation, profitability, risk premia, and alpha.**
-4. **A significant relationship is neither necessary for idea generation nor sufficient for alpha.**
-5. **An attractive backtest is a hypothesis to scrutinise, not proof of future returns.**
-6. **Judge an executable strategy after costs, risks, uncertainty, and genuine out-of-sample evaluation.**
-7. **A defensible rejection is a successful research outcome.**
+1. Start with a quantifiable economic intuition, not a preferred statistical technique.
+2. Select empirical tests to match the mechanism and payoff.
+3. Distinguish explanation, prediction, causation, profitability, risk premia, and alpha.
+4. A significant relationship is neither necessary for idea generation nor sufficient for alpha.
+5. A good backtest is evidence to scrutinise, not proof of future returns.
+6. Judge executable strategies after costs, risks, uncertainty, and genuine out-of-sample validation.
+7. A defensible rejection is a successful research outcome.
 
 **Working definition:** Quantitative investment research is the disciplined translation of economic reasoning into measurable, falsifiable propositions, followed by empirical evaluation of whether the resulting insights deliver robust, implementable investment value.
