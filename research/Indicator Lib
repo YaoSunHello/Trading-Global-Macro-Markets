@@ -1,0 +1,161 @@
+Yao, for your systematic investment research, I would distinguish between technical indicator libraries and strategy research/backtesting platforms.
+
+The first calculates indicators such as momentum, moving averages and trend strength. The second lets you test whether trading those indicators actually generates investment value.
+
+1. Recommended Python libraries and trading platforms
+Tool	Type	Trend-following capabilities	Best useTA-Lib	Python library	SMA, EMA, MACD, ADX, momentum, ATR	Standardised indicator calculations
+Pandas TA Classic	Python library	Moving averages, MACD, Aroon, Supertrend	Indicator exploration with pandas
+VectorBT	Python backtesting framework	Moving-average strategies, parameter sweeps, portfolio simulations	Quantitative strategy research
+Backtrader	Python backtesting framework	Crossover, momentum and breakout strategies	Event-driven strategy testing
+TradingView	Charting and trading-analysis platform	Visual indicators, Pine Script strategies	Visual exploration and prototyping
+QuantConnect	Algorithmic trading platform	Momentum, ROC, moving averages, ATR and custom indicators	Backtesting and algorithm deployment
+
+These capabilities are documented by the respective projects.
+
+Official resources
+
+Python indicator libraries
+
+TA-Lib documentation
+TA-Lib momentum indicator catalogue
+Pandas TA Classic GitHub
+
+Backtesting frameworks
+
+VectorBT documentation
+Backtrader strategy examples
+
+Trading platforms
+
+TradingView technical indicators
+QuantConnect momentum indicator
+2. Which technical indicators are relevant to trend following?
+
+I would group them into four categories.
+
+Category	Indicator	What it measures	Example trading ruleTrend direction	200-day SMA	Price relative to its historical average	Long when price exceeds SMA
+	EMA crossover	Short-term versus long-term trend	Long when fast EMA exceeds slow EMA
+	Supertrend	ATR-based trend direction	Follow indicated trend
+Momentum	Rate of Change (ROC)	Return over a specified lookback	Long if 12-month return is positive
+	MACD	Difference between fast and slow EMAs	Long when MACD is positive
+Trend strength	ADX	Strength of directional movement	Apply a trend-strength filter
+	Aroon	Recency of highs and lows	Identify emerging trends
+Risk and position sizing	ATR	Recent trading range and volatility	Scale positions inversely to volatility
+	Rolling volatility	Historical return variability	Target a consistent risk contribution
+
+TA-Lib includes these commonly used momentum and trend indicators, while VectorBT supports moving averages, ATR, ADX and other technical indicators.
+
+An important distinction: ADX and ATR do not independently tell you whether to buy or sell. ADX measures trend strength, while ATR measures price variability.
+
+3. See how these indicators appear on a trading chart
+
+Here is an example of a TradingView chart showing a moving average and MACD.
+
+You can use TradingView to visually investigate:
+
+Whether momentum persists after a signal.
+How frequently moving-average signals reverse.
+Whether an indicator reacts too slowly.
+How the same indicator behaves during trending versus sideways markets.
+
+TradingView also supports custom indicators through Pine Script.
+
+However, visual inspection is exploratory evidence, not proof of predictive ability.
+
+4. Which indicators most closely reproduce the academic trend-following strategy?
+
+This is an important distinction.
+
+The strategy investigated by Moskowitz, Ooi and Pedersen (2012) is time-series momentum.
+
+Its central signal is the asset's own historical return:
+
+MOMi,t=Pi,tPi,t−252−1MOM_{i,t}=\frac{P_{i,t}}{P_{i,t-252}}-1
+
+A simplified trading rule is:
+
+Signali,t={+1MOMi,t>0−1MOMi,t<0Signal_{i,t}= \begin{cases} +1 & MOM_{i,t}>0\\ -1 & MOM_{i,t}<0 \end{cases}
+
+The academic implementation also involves volatility scaling and diversification across markets.
+
+My suggested indicators
+Indicator	Why include it?	Research purpose12-month momentum	Closely represents the academic time-series momentum signal	Primary benchmark
+200-day moving average	Alternative way of identifying longer-term trends	Signal comparison
+50/200-day moving-average crossover	Tests whether shorter-term trend changes improve timing	Alternative specification
+MACD	Measures the relationship between fast and slow trends	Momentum confirmation
+ADX	Measures trend strength	Test whether stronger trends are more persistent
+ATR / realised volatility	Measures risk	Position sizing
+
+I would start with 12-month momentum as the benchmark, rather than treating every technical indicator as an independent trading idea.
+
+Why?
+
+Because moving averages, MACD and rate-of-change indicators often extract overlapping information from the same historical prices.
+
+Adding more indicators does not necessarily add independent predictive information.
+
+5. Example: Calculate trend-following indicators using Python
+
+For your research, TA-Lib is a straightforward starting point.
+
+import numpy as np
+import pandas as pd
+import talib
+
+# df contains historical OHLC price data
+
+close = df["Close"].to_numpy(dtype=float)
+high = df["High"].to_numpy(dtype=float)
+low = df["Low"].to_numpy(dtype=float)
+
+# 1. Time-series momentum
+momentum_252 = close / pd.Series(close).shift(252).to_numpy() - 1
+
+# 2. Long-term trend
+sma_200 = talib.SMA(close, timeperiod=200)
+
+# 3. Moving-average crossover
+sma_50 = talib.SMA(close, timeperiod=50)
+
+# 4. MACD
+macd, macd_signal, macd_hist = talib.MACD(
+    close,
+    fastperiod=12,
+    slowperiod=26,
+    signalperiod=9
+)
+
+# 5. Trend strength
+adx = talib.ADX(high, low, close, timeperiod=14)
+
+# 6. Volatility
+atr = talib.ATR(high, low, close, timeperiod=14)
+
+# Trading signals
+signal_momentum = np.sign(momentum_252)
+
+signal_sma = np.where(close > sma_200, 1, -1)
+
+signal_crossover = np.where(sma_50 > sma_200, 1, -1)
+
+
+TA-Lib documents the indicator functions and their input requirements.
+
+These are signal calculations, not a complete backtest.
+
+For implementation, you would still need to lag signals appropriately, specify execution timing, construct volatility-scaled positions and include transaction costs.
+
+6. My recommendation for your research framework
+
+Given your Python experience and interest in systematic investing, I would use the following combination.
+
+For indicator development: TA-Lib and pandas.
+
+For rapid strategy comparisons: VectorBT.
+
+For visual inspection: TradingView.
+
+For event-driven execution research: Backtrader or QuantConnect.
+
+VectorBT is particularly relevant because it supports testing many indicator settings and assets within a consistent portfolio simulation framework.
+
